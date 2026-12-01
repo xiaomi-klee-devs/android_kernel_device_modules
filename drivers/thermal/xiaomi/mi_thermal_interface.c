@@ -19,10 +19,10 @@
 #include <linux/kernfs.h>
 #include <linux/workqueue.h>
 #include <linux/power_supply.h>
-#include "../../../../../kernel-6.6/drivers/base/base.h"
+#include "../../../../../kernel-6.18/drivers/base/base.h"
 #include "../../power/supply/mtk_charger.h"
 
-#include "../../../../../kernel-6.6/drivers/thermal/thermal_core.h"
+#include "../../../../../kernel-6.18/drivers/thermal/thermal_core.h"
 
 
 #if IS_ENABLED(CONFIG_MI_DISP_NOTIFIER)
