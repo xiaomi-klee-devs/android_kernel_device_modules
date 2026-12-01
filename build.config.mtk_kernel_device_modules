@@ -1,6 +1,6 @@
-DEVICE_MODULES_DIR="kernel_device_modules-6.6"
+DEVICE_MODULES_DIR="kernel_device_modules-6.18"
 # Compile these modules with the GKI kernel
-KERNEL_DIR="kernel-6.6"
+KERNEL_DIR="kernel-6.18"
 # Compute the path of this project relative to KERNEL_DIR
 DEVICE_MODULES_REL_DIR=$(realpath ${DEVICE_MODULES_DIR} --relative-to ${KERNEL_DIR})
 # for builtin support
@@ -24,7 +24,7 @@ ${DEVICE_MODULES_REL_DIR}/arch/arm64/boot/dts/mediatek/xiaomi_mt6899_common.dtb
 "
 
 EXT_MODULES+="
-kernel_device_modules-6.6
+kernel_device_modules-6.18
 ../vendor/mediatek/kernel_modules/connectivity/common
 ../vendor/mediatek/kernel_modules/connectivity/conninfra
 ../vendor/mediatek/kernel_modules/connectivity/connfem

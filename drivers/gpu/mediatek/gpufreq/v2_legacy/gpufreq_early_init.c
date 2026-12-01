@@ -9,7 +9,7 @@
  * Vgpu and vsram will be disabled 30s later after regulator init
  * complete.
  * VGPU buck disable when MFG0/MFG1 still on will result GPU HW behave abnormally.
- * @see kernel-6.6/drivers/regulator/core.c
+ * @see kernel-6.18/drivers/regulator/core.c
  * This will result in gpu check bus idle during probe.
  * So we add a gpufreq early init ko to enable vgpu and vsram at an
  * early time and disable vgpu and vsram until gpufreq probe done.

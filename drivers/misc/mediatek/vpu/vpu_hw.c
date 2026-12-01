@@ -145,7 +145,7 @@ static struct clk *clk_top_syspll_d3_d2;
 
 /* mtcmos */
 #ifndef VPU_MTCMOS_USE_GENPD
-static struct clk *mtcmos_dis;//replace with genpd in kernel-6.6
+static struct clk *mtcmos_dis;//replace with genpd in kernel-6.18
 #endif
 static struct clk *mtcmos_vpu_top;
 /*static struct clk *mtcmos_vpu_core0_dormant;*/

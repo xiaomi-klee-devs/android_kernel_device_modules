@@ -7,7 +7,7 @@ package(
 
 load("//build/bazel_mgk_rules:mgk.bzl", "define_mgk")
 
-mgk_kmi_symbol_list = "//kernel-6.6:android/abi_gki_aarch64_mtk"
+mgk_kmi_symbol_list = "//kernel_device_modules-6.18:android/abi_gki_aarch64_mtk"
 
 filegroup(
         name = "mgk_configs",
@@ -52,7 +52,7 @@ genrule(
 )
 
 # mgk_64_k66
-load("//kernel_device_modules-6.6:kernel/kleaf/mgk_64.bzl",
+load("//kernel_device_modules-6.18:kernel/kleaf/mgk_64.bzl",
      "mgk_64_defconfig",
      "mgk_64_kleaf_modules",
      "mgk_64_kleaf_eng_modules",
