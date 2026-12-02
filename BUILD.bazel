@@ -90,6 +90,13 @@ define_mgk(
     platform_device_userdebug_modules = mgk_64_platform_device_userdebug_modules,
     device_user_modules = mgk_64_device_user_modules,
     platform_device_user_modules = mgk_64_platform_device_user_modules,
+    # External modules that need symbols exported by in-tree device modules.
+    # Exclude them from the *_modules deps to keep the dependency graph
+    # acyclic; those modules opt in with `device_modules_dep = True`.
+    device_modules_dep_ko = [
+        "//vendor/mediatek/kernel_modules/fpsgo_cus:fpsgo_cus",
+        "//vendor/mediatek/kernel_modules/task_turbo_cus:task_turbo_cus",
+    ],
     symbol_list = mgk_kmi_symbol_list,
     dtb_files = ["mediatek/klee.dtb", "mediatek/xiaomi_mt6899_common.dtb"],
 )
