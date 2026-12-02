@@ -263,12 +263,10 @@ config SND_SOC_HFDA80X
 config SND_SMARTPA_AW882XX
 	tristate "SoC Audio for awinic aw882xxseries"
 	depends on I2C
-	help
 
 config SND_SMARTPA_AW882XX_GPIO_CONFIG
 	tristate "SoC Audio for awinic aw882xxseries config reset GPIO"
 	depends on I2C
-	help
 
 config SND_SOC_FRSM
 	tristate "FourSemi Smart PA Driver"
@@ -300,6 +298,4 @@ config SND_SOC_CS40L26
 
 config SND_SOC_VIRTUAL_HAPTIC
 	    tristate "virtual Haptic CODEC"
-    help
-		  
 endmenu

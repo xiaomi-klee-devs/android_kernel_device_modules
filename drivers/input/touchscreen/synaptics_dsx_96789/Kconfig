@@ -12,19 +12,9 @@ menuconfig TOUCHSCREEN_SYNAPTICS_DSX
 
 if TOUCHSCREEN_SYNAPTICS_DSX
 
-choice
-	default TOUCHSCREEN_SYNAPTICS_DSX_I2C
-	prompt "Synaptics DSX bus interface"
-config TOUCHSCREEN_SYNAPTICS_DSX_I2C
-	bool "RMI over I2C"
-	depends on I2C
-config TOUCHSCREEN_SYNAPTICS_DSX_SPI
-	bool "RMI over SPI"
-	depends on SPI_MASTER
-config TOUCHSCREEN_SYNAPTICS_DSX_RMI_HID_I2C
-	bool "HID over I2C"
-	depends on I2C
-endchoice
+# The bus-interface choice and its three symbols are also defined by
+# synaptics_dsx_96851/Kconfig. Defining the same choice twice is an error
+# with the 6.18 Kconfig parser, so only keep them in the other file.
 
 config TOUCHSCREEN_SYNAPTICS_DSX_CORE_96789
 	tristate "Synaptics DSX core driver module"

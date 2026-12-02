@@ -27,7 +27,6 @@ filegroup(
         name = "mgk_dt-bindings",
         srcs = glob([
             "include/dt-bindings/**",
-            "include/dtc/**",
         ]),
 )
 
@@ -36,7 +35,7 @@ genrule(
     srcs = glob([
         "include/uapi/**/*.h",
         "vendor/mediatek/**/include/uapi/**/*.h",
-    ]),
+    ], allow_empty = True),
     outs = ["mtk-uapi-headers.tar.gz"],
     cmd = """
         STAGING_DIR=$(@D)/mtk_uapi_staging

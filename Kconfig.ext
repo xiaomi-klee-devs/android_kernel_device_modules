@@ -136,7 +136,10 @@ source "$(KCONFIG_EXT_PREFIX)/drivers/video/backlight/Kconfig"
 
 
 
-source "$(KCONFIG_EXT_PREFIX)mm/Kconfig"
+# NOTE: Do not source the vendor copy of mm/Kconfig. It duplicates the
+# kernel's own mm/Kconfig, which the 6.18 Kconfig parser rejects (duplicate
+# choice groups). The base kernel copy already provides these options.
+#source "$(KCONFIG_EXT_PREFIX)mm/Kconfig"
 
 config FACTORY_BUILD
 	bool "distiguish factory version from dev version"
