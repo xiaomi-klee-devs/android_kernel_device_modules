@@ -1,11 +1,28 @@
-load("//kernel-6.18:modules.bzl", "get_gki_modules_list")
-load("//kernel-6.18:modules.bzl", "get_kunit_modules_list")
+load("//kernel-6.18:bazel/modules.bzl", "get_gki_modules_superset")
+load("//kernel-6.18:bazel/modules.bzl", "get_kunit_modules_superset")
 
-COMMON_GKI_MODULES_LIST = get_gki_modules_list("arm64") + get_kunit_modules_list("arm64")
+# GKI modules in the 6.18 superset that are not built by MGK's config:
+#   - rust_binder / wrapfd_kunit: MGK does not enable CONFIG_RUST.
+#   - netfs / libarc4: built-in (=y) by MGK's gki_defconfig overlays, not modules.
+# Declaring them in module_outs makes Kleaf fail with "Unable to find ... .ko".
+_MGK_UNBUILT_GKI_MODULES = [
+    "drivers/android/binder/rust_binder.ko",
+    "drivers/android/tests/wrapfd_kunit.ko",
+    "fs/netfs/netfs.ko",
+    "lib/crypto/libarc4.ko",
+]
+
+COMMON_GKI_MODULES_LIST = [
+    m
+    for m in (get_gki_modules_superset("arm64") + get_kunit_modules_superset("arm64"))
+    if m not in _MGK_UNBUILT_GKI_MODULES
+]
 
 mgk_module_outs = COMMON_GKI_MODULES_LIST
 
 mgk_module_ext_outs = [
+    "block/bfq.ko",
+    "drivers/firmware/arm_ffa/ffa-core.ko",
     "drivers/firmware/arm_ffa/ffa-module.ko",
     "drivers/gpu/drm/display/drm_display_helper.ko",
     "drivers/gpu/drm/drm_dma_helper.ko",
@@ -19,14 +36,20 @@ mgk_module_ext_outs = [
     "drivers/iio/buffer/kfifo_buf.ko",
     "drivers/leds/leds-pwm.ko",
     "drivers/media/v4l2-core/v4l2-flash-led-class.ko",
+    "drivers/misc/rpmb-core.ko",
+    "drivers/mmc/core/mmc_block.ko",
     "drivers/net/ethernet/microchip/lan743x.ko",
     "drivers/net/pcs/pcs_xpcs.ko",
     "drivers/perf/arm_dsu_pmu.ko",
     "drivers/power/reset/reboot-mode.ko",
     "drivers/power/reset/syscon-reboot-mode.ko",
+    "drivers/regulator/rt5133-regulator.ko",
+    "drivers/soc/mediatek/mtk-dvfsrc.ko",
+    "drivers/soc/mediatek/mtk-socinfo.ko",
     "drivers/tee/tee.ko",
     "drivers/thermal/thermal-generic-adc.ko",
     "drivers/usb/phy/phy-generic.ko",
+    "lib/polynomial.ko",
     "net/wireless/cfg80211.ko",
     "net/mac80211/mac80211.ko",
 ]

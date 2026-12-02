@@ -7,5 +7,12 @@ DEVICE_MODULES_SYMBOL := $(OUT_DIR)/$(DEVICE_MODULES_REL_DIR)/Module.symvers
 ifneq ($(wildcard $(DEVICE_MODULES_SYMBOL)),)
 EXTRA_SYMBOLS += $(DEVICE_MODULES_SYMBOL)
 else
-EXTRA_SYMBOLS += $(OUT_DIR)/$(subst kernel/,,$(DEVICE_MODULES_REL_DIR))/Module.symvers
+# Under Kleaf the device modules are built as part of kernel_build, so their
+# symbols are already in $(objtree)/Module.symvers, which modpost reads
+# automatically. Only pass the legacy sibling path when it actually exists;
+# otherwise modpost fails on a missing -i argument.
+DEVICE_MODULES_SYMBOL_FALLBACK := $(OUT_DIR)/$(subst kernel/,,$(DEVICE_MODULES_REL_DIR))/Module.symvers
+ifneq ($(wildcard $(DEVICE_MODULES_SYMBOL_FALLBACK)),)
+EXTRA_SYMBOLS += $(DEVICE_MODULES_SYMBOL_FALLBACK)
+endif
 endif
