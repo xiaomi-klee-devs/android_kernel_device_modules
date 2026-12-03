@@ -7,6 +7,7 @@
  * Author: Chunfeng Yun <chunfeng.yun@mediatek.com>
  */
 
+#include <linux/of.h>
 #ifndef _MTU3_DR_H_
 #define _MTU3_DR_H_
 
