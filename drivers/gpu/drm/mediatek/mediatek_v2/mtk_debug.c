@@ -53,6 +53,8 @@
 #include <clk-fmeter.h>
 #include <linux/pm_domain.h>
 #include "mtk_mipi_tx.h"
+#include <linux/vmalloc.h>
+#include <linux/of.h>
 
 #ifdef CONFIG_MI_DISP
 #include "mi_disp/mi_dsi_panel.h"

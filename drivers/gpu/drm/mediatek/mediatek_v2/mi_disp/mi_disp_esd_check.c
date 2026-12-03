@@ -34,6 +34,7 @@
 #include "mi_disp_lhbm.h"
 #include "linux/delay.h"
 #include "mi_disp_esd_check.h"
+#include <linux/vmalloc.h>
 #ifdef CONFIG_MI_DISP_DFS_EVENT
 #include "mi_disp_event.h"
 #endif

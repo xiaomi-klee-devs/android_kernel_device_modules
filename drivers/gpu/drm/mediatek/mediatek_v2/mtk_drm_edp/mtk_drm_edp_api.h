@@ -5,6 +5,7 @@
 
 #ifndef __DRM_EDRTX_API_H__
 #define __DRM_EDRTX_API_H__
+struct platform_driver;
 
 #include <drm/mediatek_drm.h>
 

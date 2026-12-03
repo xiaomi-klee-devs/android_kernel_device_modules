@@ -81,6 +81,8 @@
 #include "mtk-mml-color.h"
 
 #include <soc/mediatek/mmqos.h>
+#include <linux/vmalloc.h>
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_AUTO)
 #include "mtk_drm_auto/mtk_drm_ddp_comp_auto.h"
@@ -22709,8 +22711,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 			 drm_crtc_index(&mtk_crtc->base));
 
 		mtk_crtc->wk_lock =
-			wakeup_source_create(mtk_crtc->wk_lock_name);
-		wakeup_source_add(mtk_crtc->wk_lock);
+			wakeup_source_register(NULL, mtk_crtc->wk_lock_name);
 	}
 
 	/* set bpc by panel info */

@@ -21,6 +21,7 @@
 #include "mtk_dump.h"
 #include "mtk_rect.h"
 #include "mtk_drm_drv.h"
+#include <linux/of.h>
 
 #define DISP_REG_MERGE_CTRL (0x000)
 	#define FLD_MERGE_EN REG_FLD_MSB_LSB(0, 0)
@@ -460,14 +461,14 @@ static int mtk_disp_merge_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int mtk_disp_merge_remove(struct platform_device *pdev)
+static void mtk_disp_merge_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_merge *priv = dev_get_drvdata(&pdev->dev);
 
 	component_del(&pdev->dev, &mtk_disp_merge_component_ops);
 	mtk_ddp_comp_pm_disable(&priv->ddp_comp);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id mtk_disp_merge_driver_dt_match[] = {

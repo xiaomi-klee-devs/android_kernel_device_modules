@@ -22,6 +22,8 @@
 #include "mtk_drm_gem.h"
 #include "mtk-cmdq-ext.h"
 #include "mtk_drm_fb.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #define RETRY_SEC_CMDQ_FLUSH 3
 

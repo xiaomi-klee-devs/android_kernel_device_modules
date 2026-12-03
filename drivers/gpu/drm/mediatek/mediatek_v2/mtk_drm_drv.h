@@ -3,6 +3,9 @@
  * Copyright (c) 2021 MediaTek Inc.
  */
 
+#include <linux/of.h>
+struct platform_driver;
+struct platform_device;
 #ifndef MTK_DRM_DRV_H
 #define MTK_DRM_DRV_H
 

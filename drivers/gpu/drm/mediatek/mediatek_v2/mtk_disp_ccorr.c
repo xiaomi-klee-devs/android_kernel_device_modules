@@ -26,6 +26,7 @@
 #include "mtk_drm_helper.h"
 #include "platform/mtk_drm_platform.h"
 #include "mtk_disp_pq_helper.h"
+#include <linux/of.h>
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_AUTO) && IS_ENABLED(CONFIG_DRM_MTK_R2Y)
 #include "mtk_disp_gamma.h"
 #include "mtk_disp_aal.h"
@@ -1406,7 +1407,7 @@ error_dev_init:
 	return ret;
 }
 
-static int disp_ccorr_remove(struct platform_device *pdev)
+static void disp_ccorr_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_ccorr *priv = dev_get_drvdata(&pdev->dev);
 
@@ -1417,7 +1418,7 @@ static int disp_ccorr_remove(struct platform_device *pdev)
 	if (priv->ddp_comp.id == DDP_COMPONENT_CCORR0)
 		mtk_leds_unregister_notifier(&leds_init_notifier);
 #endif
-	return 0;
+	return;
 }
 
 static const struct mtk_disp_ccorr_data mt6768_ccorr_driver_data = {

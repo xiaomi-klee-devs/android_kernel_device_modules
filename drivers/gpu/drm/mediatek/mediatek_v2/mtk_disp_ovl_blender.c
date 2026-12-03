@@ -35,6 +35,7 @@
 #include "mtk_drm_mmp.h"
 #include "mtk_drm_gem.h"
 #include "platform/mtk_drm_platform.h"
+#include <linux/of.h>
 
 #define DISP_REG_OVL_BLD_STA		(0x000UL)
 	#define ENG_ACTIVE					BIT(0)
@@ -836,8 +837,6 @@ static int mtk_ovl_blender_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *ha
 			(struct mtk_ddp_fb_info *)params;
 
 		mtk_ovl_replace_bootup_mva(comp, handle, params, fb_info);
-		if (priv->data->mmsys_id == MMSYS_MT6989)
-			iommu_dev_disable_feature(comp->dev, IOMMU_DEV_FEAT_BYPASS_S1);
 		#endif
 		break;
 	}
@@ -1380,14 +1379,14 @@ static int mtk_disp_ovl_blender_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int mtk_disp_ovl_blender_remove(struct platform_device *pdev)
+static void mtk_disp_ovl_blender_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_ovl_blender *priv = dev_get_drvdata(&pdev->dev);
 
 	component_del(&pdev->dev, &mtk_disp_ovl_blender_component_ops);
 	mtk_ddp_comp_pm_disable(&priv->ddp_comp);
 
-	return 0;
+	return;
 }
 
 static const struct mtk_disp_ovl_blender_data mt6991_ovl_bldner_driver_data = {

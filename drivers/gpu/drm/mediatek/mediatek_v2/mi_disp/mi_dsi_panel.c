@@ -27,6 +27,7 @@
 #include "mi_panel_ext.h"
 #include "mtk_drm_ddp_comp.h"
 #include "mi_disp_lhbm.h"
+#include <linux/vmalloc.h>
 #ifdef CONFIG_MI_DISP_DFS_EVENT
 #include "mi_disp_event.h"
 #endif

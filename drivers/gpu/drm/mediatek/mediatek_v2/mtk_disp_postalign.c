@@ -18,6 +18,7 @@
 #include "mtk_drm_gem.h"
 #include "mtk_drm_fb.h"
 #include "mtk_drm_drv.h"
+#include <linux/of.h>
 
 #define MT6989_DISP_REG_POSTALIGN0_CFG          0x018
 	#define MT6989_RELAY_MODE                   REG_FLD_MSB_LSB(16, 16)
@@ -198,14 +199,14 @@ static int mtk_disp_postalign_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int mtk_disp_postalign_remove(struct platform_device *pdev)
+static void mtk_disp_postalign_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_postalign *priv = dev_get_drvdata(&pdev->dev);
 
 	component_del(&pdev->dev, &mtk_disp_postalign_component_ops);
 	mtk_ddp_comp_pm_disable(&priv->ddp_comp);
 
-	return 0;
+	return;
 }
 
 static const struct mtk_disp_postalign_data mt6985_postalign_driver_data = {

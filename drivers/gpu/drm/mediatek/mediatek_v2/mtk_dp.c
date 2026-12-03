@@ -3934,7 +3934,7 @@ void mtk_dp_enable_4k60(int enable)
 }
 
 static enum drm_mode_status mtk_dp_conn_mode_valid(struct drm_connector *conn,
-		struct drm_display_mode *mode)
+		const struct drm_display_mode *mode)
 {
 	int plat_limit_array = ARRAY_SIZE(dp_plat_limit);
 #ifndef CONFIG_MTK_DPTX_PATCH_FOR_TABLET_ENABLE
@@ -3943,6 +3943,7 @@ static enum drm_mode_status mtk_dp_conn_mode_valid(struct drm_connector *conn,
 	struct mtk_dp *mtk_dp = mtk_dp_ctx_from_conn(conn);
 	unsigned int bandwidth = mtk_dp->training_info.ubLinkLaneCount *
 		mtk_dp->training_info.ubLinkRate * 27000 * 8 / 24;
+	int clock = mode->clock;
 
 #if DPTX_SUPPORT_DSC
 	// TODO : add DSC rules here
@@ -3956,22 +3957,22 @@ static enum drm_mode_status mtk_dp_conn_mode_valid(struct drm_connector *conn,
 		bandwidth = dp_plat_limit[0].clock;
 
 #ifdef CONFIG_MTK_DPTX_PATCH_FOR_TABLET_ENABLE
-	if (mode->clock == 0)
-		mode->clock
+	if (clock == 0)
+		clock
 		= mode->htotal * mode->vtotal * drm_mode_vrefresh(mode);
 
-	if (mode->clock > bandwidth)
+	if (clock > bandwidth)
 		return MODE_CLOCK_HIGH;
 #endif
 
 	DPTXMSG("Hde:%d,Vde:%d,fps:%d,clk:%d,bandwidth:%d,4k60:%d\n",
-		mode->hdisplay, mode->vdisplay, drm_mode_vrefresh(mode), mode->clock,
+		mode->hdisplay, mode->vdisplay, drm_mode_vrefresh(mode), clock,
 		bandwidth, dp_plat_limit[0].valid);
 
 
-	if (mode->clock > (dp_plat_limit[0].clock + 50000))
+	if (clock > (dp_plat_limit[0].clock + 50000))
 		return MODE_CLOCK_HIGH;
-	if (mode->clock < (dp_plat_limit[plat_limit_array-1].clock - 5000))
+	if (clock < (dp_plat_limit[plat_limit_array-1].clock - 5000))
 		return MODE_CLOCK_LOW;
 
 #ifndef CONFIG_MTK_DPTX_PATCH_FOR_TABLET_ENABLE
@@ -3979,8 +3980,8 @@ static enum drm_mode_status mtk_dp_conn_mode_valid(struct drm_connector *conn,
 		if (mode->hdisplay == 640 && mode->vdisplay == 480)
 			break;
 
-		if (mode->clock == 0)
-			mode->clock
+		if (clock == 0)
+			clock
 			= mode->htotal * mode->vtotal * drm_mode_vrefresh(mode);
 
 		if ((abs(dp_plat_limit[i].vrefresh - drm_mode_vrefresh(mode)) <= 1)
@@ -4002,7 +4003,7 @@ static enum drm_mode_status mtk_dp_conn_mode_valid(struct drm_connector *conn,
 	DPTXMSG("%s xres=%d, yres=%d, refresh=%d, clock=%d\n",
 			__func__, mode->hdisplay, mode->vdisplay,
 			drm_mode_vrefresh(mode),
-			mode->clock);
+			clock);
 	if (0x1fff > 0 && mode->hdisplay > 0x1fff)
 		return MODE_VIRTUAL_X;
 	if (0x1fff > 0 && mode->vdisplay > 0x1fff)
@@ -4685,7 +4686,7 @@ error:
 	return -EPROBE_DEFER;
 }
 
-static int mtk_drm_dp_remove(struct platform_device *pdev)
+static void mtk_drm_dp_remove(struct platform_device *pdev)
 {
 	struct mtk_dp *mtk_dp = platform_get_drvdata(pdev);
 
@@ -4698,7 +4699,7 @@ static int mtk_drm_dp_remove(struct platform_device *pdev)
 	mutex_destroy(&dp_lock);
 	drm_connector_cleanup(&mtk_dp->conn);
 
-	return 0;
+	return;
 }
 
 #ifdef CONFIG_PM_SLEEP
