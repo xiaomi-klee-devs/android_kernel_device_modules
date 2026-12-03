@@ -24,6 +24,7 @@
 #include "ccu_i2c.h"
 #include "ccu_i2c_hw.h"
 #include "kd_camera_feature.h"/*for IMGSENSOR_SENSOR_IDX*/
+#include <linux/of.h>
 /**************************************************************************
  *
  **************************************************************************/
