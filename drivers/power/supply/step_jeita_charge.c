@@ -3098,14 +3098,13 @@ void start_smart_bypass_hold_timer(struct mtk_charger *info)
 	alarm_start(&info->smart_bypass_hold_timer, ktime);
 }
 
-static enum alarmtimer_restart smart_bypass_hold_timer_handler(struct alarm *alarm, ktime_t now)
+static void smart_bypass_hold_timer_handler(struct alarm *alarm, ktime_t now)
 {
 	struct mtk_charger *info = container_of(alarm, struct mtk_charger, smart_bypass_hold_timer);
 
 	// cancel smart_bypass fcc vote to quit bypass mode
 	vote(info->fcc_votable, SMART_BYPASS_VOTE, false, 0);
 
-	return ALARMTIMER_NORESTART;
 }
 
 static void smart_chg_handle_bypass_chg(struct mtk_charger *info)
@@ -3968,13 +3967,12 @@ static void dfx_report_det_work_func(struct work_struct *work)
 	start_dfx_report_timer(info);
 }
 
-static enum alarmtimer_restart dfx_report_timer_handler(struct alarm *alarm, ktime_t now)
+static void dfx_report_timer_handler(struct alarm *alarm, ktime_t now)
 {
 	struct mtk_charger *info = container_of(alarm, struct mtk_charger, dfx_report_timer);
 
 	cancel_delayed_work(&info->dfx_report_det_work);
 	schedule_delayed_work(&info->dfx_report_det_work, msecs_to_jiffies(1000));
-	return ALARMTIMER_NORESTART;
 }
 
 int step_jeita_init(struct mtk_charger *info, struct device *dev)
