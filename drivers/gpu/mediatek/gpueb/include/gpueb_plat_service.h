@@ -5,6 +5,7 @@
 
 #ifndef __GPUEB_PLAT_SERVICE_H__
 #define __GPUEB_PLAT_SERVICE_H__
+struct platform_device;
 
 #define PLT_INIT           0x504C5401
 #define PLT_LOG_ENABLE     0x504C5402

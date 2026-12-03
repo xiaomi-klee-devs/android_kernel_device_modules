@@ -5,6 +5,7 @@
 
 #ifndef __GPUEB_LOGGER_H__
 #define __GPUEB_LOGGER_H__
+struct platform_device;
 
 #include <linux/poll.h>
 

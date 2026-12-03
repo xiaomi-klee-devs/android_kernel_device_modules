@@ -5,6 +5,7 @@
 
 #ifndef __GPUEB_GPUMPU_H__
 #define __GPUEB_GPUMPU_H__
+struct platform_device;
 
 /**************************************************
  * IMPORTANT:
