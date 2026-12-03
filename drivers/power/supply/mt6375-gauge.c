@@ -2933,7 +2933,7 @@ static int mt6375_get_vbat_mon_rpt(struct mt6375_priv *priv, int *vbat)
 	int ret;
 	u16 data;
 
-	psy = devm_power_supply_get_by_phandle(priv->dev, "charger");
+	psy = devm_power_supply_get_by_reference(priv->dev, "charger");
 	if (psy) {
 		ret = power_supply_get_property(psy, POWER_SUPPLY_PROP_CALIBRATE, &val);
 		if (ret >= 0)
@@ -4186,12 +4186,11 @@ out_irq_chip:
 	return ret;
 }
 
-static int mt6375_gauge_remove(struct platform_device *pdev)
+static void mt6375_gauge_remove(struct platform_device *pdev)
 {
 	struct mt6375_priv *priv = platform_get_drvdata(pdev);
 
 	gauge_del_irq_chip(priv);
-	return 0;
 }
 
 static void mt6375_gauge_shutdown(struct platform_device *pdev)
