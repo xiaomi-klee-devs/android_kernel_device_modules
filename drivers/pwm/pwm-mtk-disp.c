@@ -405,7 +405,6 @@ static int mtk_disp_pwm_probe(struct platform_device *pdev)
 		pr_notice("%s mdp->enabled=%d", __func__, mdp->enabled);
 	}
 
-	&pdev->dev = &pdev->dev;
 	chip->ops = &mtk_disp_pwm_ops;
 
 	ret = pwmchip_add(chip);
