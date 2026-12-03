@@ -525,7 +525,7 @@ static void spi_dump_config(struct spi_controller *master, struct spi_message *m
 	spi_debug("chip_config->spi_mode:0x%x\n", spi->mode);
 	spi_debug("chip_config->sample_sel:%d\n", chip_config->sample_sel);
 	spi_debug("chip_config->chip_select:%d,chip_config->pad_sel:%d\n",
-			spi->chip_select, mdata->pad_sel[MTK_SPI_PAD_SEL]);
+			spi_get_chipselect(spi, 0), mdata->pad_sel[MTK_SPI_PAD_SEL]);
 	spi_debug("||**************%s end**************||\n", __func__);
 }
 
@@ -1324,8 +1324,9 @@ static int mtk_spi_setup(struct spi_device *spi)
 		spi->controller_data = spicfg;
 	}
 
-	if (mdata->dev_comp->need_pad_sel && spi->cs_gpiod)
-		gpiod_direction_output(spi->cs_gpiod, !(spi->mode & SPI_CS_HIGH));
+	if (mdata->dev_comp->need_pad_sel && spi_get_csgpiod(spi, 0))
+		gpiod_direction_output(spi_get_csgpiod(spi, 0),
+				       !(spi->mode & SPI_CS_HIGH));
 
 	return 0;
 }
@@ -1946,7 +1947,7 @@ static int mtk_spi_probe(struct platform_device *pdev)
 	return 0;
 
 err_put_master:
-	spi_master_put(master);
+	spi_controller_put(master);
 
 	return ret;
 }
@@ -2087,7 +2088,7 @@ void mt_spi_disable_master_clk(struct spi_device *spidev)
 {
 	struct mtk_spi *ms;
 
-	ms = spi_controller_get_devdata(spidev->master);
+	ms = spi_controller_get_devdata(spidev->controller);
 
 	clk_disable_unprepare(ms->spi_clk);
 }
@@ -2098,7 +2099,7 @@ void mt_spi_enable_master_clk(struct spi_device *spidev)
 	int ret;
 	struct mtk_spi *ms;
 
-	ms = spi_controller_get_devdata(spidev->master);
+	ms = spi_controller_get_devdata(spidev->controller);
 
 	ret = clk_prepare_enable(ms->spi_clk);
 
