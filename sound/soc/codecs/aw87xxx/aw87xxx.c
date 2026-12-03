@@ -53,6 +53,8 @@
 #include "aw87xxx_acf_bin.h"
 #include "aw87xxx_bin_parse.h"
 #include "aw87xxx_dsp.h"
+#include <linux/vmalloc.h>
+#include <linux/of.h>
 
 /*****************************************************************
  * aw87xxx marco
