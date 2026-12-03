@@ -4446,8 +4446,6 @@ static int msdc_drv_probe(struct platform_device *pdev)
 	if (ret)
 		goto host_free;
 
-	mmc->cqe_recovery_reset_always = 1;
-
 	host->base = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(host->base)) {
 		ret = PTR_ERR(host->base);
@@ -4561,7 +4559,7 @@ static int msdc_drv_probe(struct platform_device *pdev)
 	}
 
 	if (!(mmc->caps & MMC_CAP_NONREMOVABLE) &&
-	    !mmc_can_gpio_cd(mmc) &&
+	    !mmc_host_can_gpio_cd(mmc) &&
 	    host->dev_comp->use_internal_cd) {
 		/*
 		 * Is removable but no GPIO declared, so
@@ -5037,15 +5035,11 @@ static int __maybe_unused msdc_resume(struct device *dev)
 static void msdc_vh_mmc_update_mmc_queue(void *data,
 			struct mmc_card *card, struct mmc_queue *mq)
 {
-	bool cache_enabled;
-
 	if (!mmc_card_mmc(card))
 		return;
 
-	cache_enabled = !!test_bit(QUEUE_FLAG_WC, &mq->queue->queue_flags);
-	blk_queue_write_cache(mq->queue, cache_enabled, false);
 	blk_queue_flag_set(QUEUE_FLAG_SAME_FORCE, mq->queue);
-	dev_dbg(mmc_dev(card->host), "disable fua and force complete on same CPU in mmc queue\n");
+	dev_dbg(mmc_dev(card->host), "force complete on same CPU in mmc queue\n");
 }
 
 static struct tracepoints_table msdc_interests[] = {
