@@ -202,9 +202,9 @@ void exception_header_init(void *oldbufp, enum scp_core_id id)
 	prpsinfo.pr_sname = 'R';
 	prpsinfo.pr_zomb = 0;
 	prpsinfo.pr_gid = prpsinfo.pr_uid = 0x0;
-	strlcpy(prpsinfo.pr_fname, "freertos8",
+	strscpy(prpsinfo.pr_fname, "freertos8",
 		sizeof(prpsinfo.pr_fname));
-	strlcpy(prpsinfo.pr_psargs, "freertos8", ELF_PRARGSZ);
+	strscpy(prpsinfo.pr_psargs, "freertos8", ELF_PRARGSZ);
 
 	nhdr->p_filesz += notesize(&notes);
 	bufp = storenote(&notes, bufp);
@@ -690,7 +690,7 @@ void scp_aed_reset(enum scp_excep_id type, enum scp_core_id id)
 }
 
 static ssize_t scp_A_dump_show(struct file *filep,
-		struct kobject *kobj, struct bin_attribute *attr,
+		struct kobject *kobj, const struct bin_attribute *attr,
 		char *buf, loff_t offset, size_t size)
 {
 	unsigned int length = 0;
