@@ -4,6 +4,7 @@
  */
 
 #include <linux/module.h>
+#include <linux/of.h>
 #if IS_ENABLED(CONFIG_TCPC_CLASS)
 #include <linux/device.h>
 #include <linux/slab.h>
@@ -484,8 +485,8 @@ static int mt6360_regmap_init(struct mt6360_chip *chip)
 	props->aliases = devm_kzalloc(chip->dev, len + 1, GFP_KERNEL);
 	if (!props->name || !props->aliases)
 		return -ENOMEM;
-	strlcpy((char *)props->name, name, len + 1);
-	strlcpy((char *)props->aliases, name, len + 1);
+	strscpy((char *)props->name, name, len + 1);
+	strscpy((char *)props->aliases, name, len + 1);
 	props->io_log_en = 0;
 	chip->m_dev = rt_regmap_device_register(props, &mt6360_regmap_fops,
 						chip->dev, chip->client, chip);
@@ -789,7 +790,7 @@ static int mt6360_init_alert(struct tcpc_device *tcpc)
 	dev_info(chip->dev, "%s name = %s, gpio = %d\n",
 			    __func__, chip->tcpc_desc->name, chip->irq_gpio);
 
-	ret = devm_gpio_request(chip->dev, chip->irq_gpio, name);
+	ret = devm_gpio_request_one(chip->dev, chip->irq_gpio, 0, name);
 	if (ret < 0) {
 		dev_notice(chip->dev, "%s request GPIO fail(%d)\n",
 				      __func__, ret);
@@ -1979,7 +1980,7 @@ static int mt6360_tcpcdev_init(struct mt6360_chip *chip, struct device *dev)
 	desc->name = devm_kzalloc(dev, len + 1, GFP_KERNEL);
 	if (!desc->name)
 		return -ENOMEM;
-	strlcpy((char *)desc->name, name, len + 1);
+	strscpy((char *)desc->name, name, len + 1);
 
 	chip->tcpc_desc = desc;
 	tcpc = tcpc_device_register(dev, desc, &mt6360_tcpc_ops, chip);

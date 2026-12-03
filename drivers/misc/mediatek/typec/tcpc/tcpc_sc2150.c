@@ -19,6 +19,7 @@
 #include "inc/tcpci.h"
 #include "inc/sc2150.h"
 #include "inc/tcpci_typec.h"
+#include <linux/of.h>
 // #ifdef SUPPORT_SOUTHCHIP_CPU_BOOST
 // #include "../../cpu_boost.h"
 // #endif
@@ -329,8 +330,8 @@ static int sc2150_regmap_init(struct sc2150 *sc)
     if ((!props->name) || (!props->aliases))
         return -ENOMEM;
 
-    strlcpy((char *)props->name, name, len+1);
-    strlcpy((char *)props->aliases, name, len+1);
+    strscpy((char *)props->name, name, len+1);
+    strscpy((char *)props->aliases, name, len+1);
     props->io_log_en = 0;
 
     sc->m_dev = rt_regmap_device_register(props,
@@ -523,7 +524,7 @@ static int sc2150_init_alert(struct tcpc_device *tcpc)
     dev_info(sc->dev, "%s name = %s, gpio = %d\n",
                 __func__, sc->tcpc_desc->name, sc->irq_gpio);
 
-    ret = devm_gpio_request(sc->dev, sc->irq_gpio, name);
+    ret = devm_gpio_request_one(sc->dev, sc->irq_gpio, 0, name);
 
     if (ret < 0) {
         dev_notice(sc->dev, "%s request GPIO fail(%d)\n",
@@ -557,7 +558,7 @@ static int sc2150_init_alert(struct tcpc_device *tcpc)
         return ret;
     }
     //xm add cid
-     ret = devm_gpio_request(sc->dev, sc->cid_irq_gpio, "cid_detect_irq");
+     ret = devm_gpio_request_one(sc->dev, sc->cid_irq_gpio, 0, "cid_detect_irq");
 
     if (ret < 0) {
         dev_notice(sc->dev, "%s request GPIO fail(%d)\n",
@@ -1204,7 +1205,7 @@ static int sc2150_parse_dt(struct sc2150 *sc, struct device *dev)
     if (!desc->name)
         return -ENOMEM;
 
-    strlcpy((char *)desc->name, name, len+1);
+    strscpy((char *)desc->name, name, len+1);
 
     sc->tcpc_desc = desc;
 

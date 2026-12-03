@@ -4,6 +4,7 @@
  */
 
 #include <linux/module.h>
+#include <linux/platform_device.h>
 #if IS_ENABLED(CONFIG_TCPC_CLASS)
 #include <linux/interrupt.h>
 #include <linux/of.h>
