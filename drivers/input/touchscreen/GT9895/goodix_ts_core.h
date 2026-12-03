@@ -19,6 +19,7 @@
  * Code Stability support added by MediaTek, April, 2022
  *
  */
+#include <linux/of.h>
 #ifndef _GOODIX_TS_CORE_H_
 #define _GOODIX_TS_CORE_H_
 #include <linux/module.h>
