@@ -15,6 +15,8 @@
 #include "mtk_disp_vidle.h"
 #include "mtk-smi-dbg.h"
 #include "mtk_vdisp.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #define VDISPDBG(fmt, args...) \
 	pr_info("[vdisp] %s:%d " fmt "\n", __func__, __LINE__, ##args)

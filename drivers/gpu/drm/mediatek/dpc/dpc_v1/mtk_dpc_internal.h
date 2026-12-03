@@ -5,6 +5,7 @@
 
 #ifndef __MTK_DPC_INTERNAL_H__
 #define __MTK_DPC_INTERNAL_H__
+struct platform_device;
 
 #define MMSYS_MT6989  0x6989
 #define MMSYS_MT6899  0x6899
