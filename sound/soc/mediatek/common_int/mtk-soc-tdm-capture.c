@@ -57,6 +57,7 @@
 #include <sound/jack.h>
 #include <sound/soc.h>
 #include <sound/pcm_params.h>
+#include <linux/of.h>
 
 /* information about */
 struct afe_mem_control_t *TDM_VUL_Control_context;
@@ -403,10 +404,10 @@ static int mtk_afe_capture_component_probe(struct snd_soc_component *component)
 	return 0;
 }
 
-static int mtk_capture_remove(struct platform_device *pdev)
+static void mtk_capture_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 }
 
 #if IS_ENABLED(CONFIG_OF)

@@ -48,6 +48,8 @@
 #include "mtk-soc-afe-control.h"
 #include "mtk-soc-pcm-common.h"
 #include "mtk-soc-pcm-platform.h"
+#include <linux/platform_device.h>
+#include <linux/of.h>
 
 #define AUDIO_ALLOCATE_SMP_RATE_DECLARE
 
@@ -594,10 +596,10 @@ static int mtk_afe_capture_component_probe(struct snd_soc_component *component)
 	return 0;
 }
 
-static int mtk_capture_remove(struct platform_device *pdev)
+static void mtk_capture_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 }
 
 #if IS_ENABLED(CONFIG_OF)

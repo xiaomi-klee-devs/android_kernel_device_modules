@@ -48,6 +48,8 @@
 #include "mtk-soc-pcm-common.h"
 #include "mtk-soc-pcm-platform.h"
 #include <linux/dma-mapping.h>
+#include <linux/platform_device.h>
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_SCP_SUPPORT)
 #include <audio_task_manager.h>
@@ -626,10 +628,10 @@ static int mtk_voice_ultra_probe(struct platform_device *pdev)
 					  0);
 }
 
-static int mtk_voice_ultra_remove(struct platform_device *pdev)
+static void mtk_voice_ultra_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 }
 
 static const struct of_device_id mt_soc_pcm_voice_ultra_of_ids[] = {

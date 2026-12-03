@@ -39,6 +39,8 @@
 
 #include <audio_task_manager.h>
 #include <audio_ipi_dma.h>
+#include <linux/platform_device.h>
+#include <linux/of.h>
 
 //#define DEBUG_VERBOSE
 
@@ -56,7 +58,7 @@
 #define GENPOOL_ID AUDIO_DSP_AFE_SHARE_MEM_ID
 
 #define aud_wake_lock_init(dev, name) wakeup_source_register(dev, name)
-#define aud_wake_lock_destroy(ws) wakeup_source_destroy(ws)
+#define aud_wake_lock_destroy(ws) wakeup_source_unregister(ws)
 #define aud_wake_lock(ws) __pm_stay_awake(ws)
 #define aud_wake_unlock(ws) __pm_relax(ws)
 
@@ -773,7 +775,7 @@ static int mtk_compr_send_query_tstamp(void)
 	return 0;
 }
 static int mtk_compr_offload_pointer(struct snd_compr_stream *stream,
-				     struct snd_compr_tstamp *tstamp)
+				     struct snd_compr_tstamp64 *tstamp)
 {
 	int ret = 0;
 	u64 pcm_compensate = 0;
@@ -971,10 +973,10 @@ static int mtk_asoc_dloffload_new(struct snd_soc_pcm_runtime *rtd)
 	return 0;
 }
 
-static int mtk_dloffload_remove(struct platform_device *pdev)
+static void mtk_dloffload_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 }
 
 static struct snd_compr_ops mtk_offload_compr_ops = {

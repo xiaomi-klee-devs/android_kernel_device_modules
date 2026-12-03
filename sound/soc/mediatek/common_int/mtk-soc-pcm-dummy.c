@@ -46,6 +46,8 @@
 #include "mtk-soc-pcm-common.h"
 #include "mtk-soc-pcm-platform.h"
 #include <linux/dma-mapping.h>
+#include <linux/platform_device.h>
+#include <linux/of.h>
 
 /*
  *    function implementation
@@ -181,10 +183,10 @@ static int mtk_afe_dummy_component_probe(struct snd_soc_component *component)
 	return 0;
 }
 
-static int mtk_afedummy_remove(struct platform_device *pdev)
+static void mtk_afedummy_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 }
 
 #if IS_ENABLED(CONFIG_OF)

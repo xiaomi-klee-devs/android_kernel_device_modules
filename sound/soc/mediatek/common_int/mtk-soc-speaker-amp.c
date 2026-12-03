@@ -14,6 +14,7 @@
 #include <sound/pcm_params.h>
 
 #include "mtk-soc-speaker-amp.h"
+#include <linux/of.h>
 #if IS_ENABLED(CONFIG_SND_SOC_RT5509)
 #include "../../codecs/rt5509.h"
 #endif

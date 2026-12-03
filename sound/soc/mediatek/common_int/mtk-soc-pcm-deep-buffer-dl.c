@@ -47,6 +47,8 @@
 #include "mtk-soc-pcm-platform.h"
 #include <linux/dma-mapping.h>
 #include <sound/pcm_params.h>
+#include <linux/platform_device.h>
+#include <linux/of.h>
 #ifndef ASOC_TEMP_BYPASS
 #include "mtk_mcdi_api.h"
 
@@ -618,10 +620,10 @@ static int mtk_deep_buffer_dl_probe(struct platform_device *pdev)
 					  0);
 }
 
-static int mtk_deep_buffer_dl_remove(struct platform_device *pdev)
+static void mtk_deep_buffer_dl_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 }
 
 #if IS_ENABLED(CONFIG_OF)

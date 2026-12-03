@@ -6,6 +6,7 @@
 
 #ifndef _MTK_SP_SPK_AMP_H
 #define _MTK_SP_SPK_AMP_H
+struct platform_device;
 
 struct mtk_spk_i2c_ctrl {
 	int (*i2c_probe)(struct i2c_client *iclient,
