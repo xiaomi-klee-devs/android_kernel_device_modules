@@ -847,7 +847,7 @@ static void bat_handler(struct work_struct *work)
 
 	psy_mtk = power_supply_get_by_name("mtk-gauge");
 	if (!psy_mtk || IS_ERR(psy_mtk)) {
-		psy_mtk = devm_power_supply_get_by_phandle(pb.dev, "gauge");
+		psy_mtk = devm_power_supply_get_by_reference(pb.dev, "gauge");
 		if (!psy_mtk || IS_ERR(psy_mtk)) {
 			pr_info("psy_mtk can't get from mtk-gauge and phandle %p\n", psy_mtk);
 			return;
@@ -2333,9 +2333,9 @@ static int peak_power_budget_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int peak_power_budget_remove(struct platform_device *pdev)
+static void peak_power_budget_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static const struct of_device_id peak_power_budget_of_match[] = {
