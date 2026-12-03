@@ -13,6 +13,8 @@
 #include <linux/version.h>
 #include "mtk_disp_notify.h"
 #include <linux/notifier.h>
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #ifdef CONFIG_MTK_MT6306_GPIO_SUPPORT
 #include <mtk_6306_gpio.h>
@@ -404,7 +406,7 @@ static struct miscdevice tpd2_misc_device = {
 static int __init tpd2_device_init_two(void);
 static void __exit tpd2_device_exit_two(void);
 static int tpd2_probe(struct platform_device *pdev);
-static int tpd2_remove(struct platform_device *pdev);
+static void tpd2_remove(struct platform_device *pdev);
 static struct work_struct tpd2_init_work;
 static struct workqueue_struct *tpd2_init_workqueue;
 static int tpd2_suspend_flag;

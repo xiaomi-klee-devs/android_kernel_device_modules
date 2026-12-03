@@ -51,6 +51,7 @@
 #include <linux/dma-mapping.h>
 #include <asm/cache.h>
 #include <asm/cacheflush.h>
+#include <linux/vmalloc.h>
 //#define STATX_ALL		0x00000fffU // struct sched_param
 #define UPDATE_IMG_SIZE (1024*1024)
 #define UPDATE_IMG_APP_UPGRADE_SIZE (512*1024)
