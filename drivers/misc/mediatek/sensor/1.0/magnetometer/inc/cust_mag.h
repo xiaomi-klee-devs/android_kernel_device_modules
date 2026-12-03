@@ -3,6 +3,7 @@
  * Copyright (c) 2019 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #ifndef __CUST_MAG_H__
 #define __CUST_MAG_H__
 

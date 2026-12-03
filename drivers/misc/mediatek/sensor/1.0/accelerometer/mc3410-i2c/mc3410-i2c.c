@@ -10,6 +10,7 @@
 #include "mc3410-i2c.h"
 #include "accel.h"
 #include "cust_acc.h"
+#include <linux/of.h>
 
 /*****************************************************************************
  *** CONFIGURATION

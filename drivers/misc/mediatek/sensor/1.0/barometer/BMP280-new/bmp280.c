@@ -23,6 +23,7 @@
 #include "barometer.h"
 #include "bmp280.h"
 #include <cust_baro.h>
+#include <linux/of.h>
 /* #include <linux/hwmsen_helper.h> */
 
 /* #define POWER_NONE_MACRO MT65XX_POWER_NONE */
@@ -276,11 +277,11 @@ static int bmp_get_chip_type(struct i2c_client *client)
 	case BMP280_CHIP_ID2:
 	case BMP280_CHIP_ID3:
 		obj->sensor_type = BMP280_TYPE;
-		strlcpy(obj->sensor_name, "bmp280", sizeof(obj->sensor_name));
+		strscpy(obj->sensor_name, "bmp280", sizeof(obj->sensor_name));
 		break;
 	default:
 		obj->sensor_type = INVALID_TYPE;
-		strlcpy(obj->sensor_name, "unknown sensor",
+		strscpy(obj->sensor_name, "unknown sensor",
 			sizeof(obj->sensor_name));
 		break;
 	}
@@ -1327,7 +1328,7 @@ static int bmp_resume(struct device *dev)
 static int bmp_i2c_detect(struct i2c_client *client,
 			  struct i2c_board_info *info)
 {
-	strlcpy(info->type, BMP_DEV_NAME, sizeof(info->type));
+	strscpy(info->type, BMP_DEV_NAME, sizeof(info->type));
 	return 0;
 }
 

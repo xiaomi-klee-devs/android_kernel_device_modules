@@ -5,6 +5,7 @@
 
 #ifndef _LTR559_H
 #define _LTR559_H
+struct platform_device;
 
 #include <linux/ioctl.h>
 /* LTR-559 Registers */
