@@ -31,6 +31,7 @@
 #include <linux/pinctrl/consumer.h>
 #include "flashlight-core.h"
 #include "flashlight-dt.h"
+#include <linux/of.h>
 /* define device tree */
 /* TODO: modify temp device tree name */
 #ifndef OCP81375_DTNAME_I2C
@@ -914,14 +915,14 @@ static int ocp81375_probe(struct platform_device *dev)
 	return 0;
 }
 
-static int ocp81375_remove(struct platform_device *dev)
+static void ocp81375_remove(struct platform_device *dev)
 {
 	pr_debug("Remove start.\n");
 
 	i2c_del_driver(&ocp81375_i2c_driver);
 	pr_debug("Remove done.\n");
 
-	return 0;
+	return;
 }
 
 #if IS_ENABLED(CONFIG_OF)
