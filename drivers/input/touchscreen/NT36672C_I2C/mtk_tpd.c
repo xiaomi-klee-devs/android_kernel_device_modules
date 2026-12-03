@@ -12,6 +12,8 @@
 #include <linux/uaccess.h>
 #include <linux/fb.h>
 #include <linux/pinctrl/consumer.h>
+#include <linux/of.h>
+#include <linux/platform_device.h>
 #ifdef CONFIG_MTK_MT6306_GPIO_SUPPORT
 #include <mtk_6306_gpio.h>
 #endif
@@ -369,7 +371,7 @@ static struct miscdevice tpd_misc_device = {
 
 /* function definitions */
 static int tpd_probe(struct platform_device *pdev);
-static int tpd_remove(struct platform_device *pdev);
+static void tpd_remove(struct platform_device *pdev);
 static struct work_struct tpd_init_work;
 static struct workqueue_struct *tpd_init_workqueue;
 static int tpd_suspend_flag;

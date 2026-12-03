@@ -3,6 +3,7 @@
  * Copyright (C) 2023 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #ifndef __TPD_H
 #define __TPD_H
 #include <linux/init.h>
