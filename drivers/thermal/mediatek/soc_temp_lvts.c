@@ -1770,14 +1770,14 @@ static int lvts_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int lvts_remove(struct platform_device *pdev)
+static void lvts_remove(struct platform_device *pdev)
 {
 
 #ifdef CONFIG_MTK_SKIP_THERMAL_ZONE_UPDATE
 	unregister_trace_android_vh_thermal_pm_notify_suspend(hook_tz_pm_notify_suspend,  NULL);
 #endif
 
-	return 0;
+	return;
 }
 
 static void lvts_shutdown(struct platform_device *pdev)

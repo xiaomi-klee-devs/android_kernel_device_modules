@@ -223,10 +223,10 @@ static int disp_sec_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int disp_sec_remove(struct platform_device *pdev)
+static void disp_sec_remove(struct platform_device *pdev)
 {
 	DDPINFO("%s+\n", __func__);
-	return 0;
+	return;
 }
 
 static const struct mtk_disp_sec_data legacy_sec_driver_data = {
@@ -526,10 +526,10 @@ static int disp_mtee_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int disp_mtee_remove(struct platform_device *pdev)
+static void disp_mtee_remove(struct platform_device *pdev)
 {
 	DDPINFO("%s\n", __func__);
-	return 0;
+	return;
 }
 
 static const struct of_device_id of_disp_mtee_match_tbl[] = {
@@ -579,4 +579,4 @@ MODULE_AUTHOR("Aaron Chung <Aaron.Chung@mediatek.com>");
 MODULE_DESCRIPTION("MTK DRM secure Display");
 MODULE_LICENSE("GPL v2");
 
-MODULE_IMPORT_NS(DMA_BUF);
+MODULE_IMPORT_NS("DMA_BUF");
