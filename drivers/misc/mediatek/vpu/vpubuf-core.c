@@ -592,4 +592,4 @@ void vbuf_free_handle(struct vpu_device *vpu_device, uint64_t id)
 		vpu_device->vpu_std_mapops->free_handle(vpu_device, id);
 }
 
-MODULE_IMPORT_NS(DMA_BUF);
+MODULE_IMPORT_NS("DMA_BUF");

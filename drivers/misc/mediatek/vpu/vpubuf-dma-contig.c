@@ -645,4 +645,4 @@ void vpu_dma_contig_cleanup_ctx(void *alloc_ctx)
 		kfree(alloc_ctx);
 }
 
-MODULE_IMPORT_NS(DMA_BUF);
+MODULE_IMPORT_NS("DMA_BUF");
