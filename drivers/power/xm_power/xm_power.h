@@ -6,6 +6,7 @@
 #include <linux/jiffies.h>
 #include <linux/workqueue.h>
 #include <linux/delay.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/rculist.h>
 #include <linux/ktime.h>
