@@ -31,6 +31,7 @@
 #include "mt6877-afe-clk.h"
 #include "mt6877-afe-gpio.h"
 #include "mt6877-interconnection.h"
+#include <linux/platform_device.h>
 #if IS_ENABLED(CONFIG_SND_SOC_MTK_AUDIO_DSP)
 #include "../audio_dsp/mtk-dsp-common.h"
 #endif
@@ -67,7 +68,7 @@ static int mt6877_fe_startup(struct snd_pcm_substream *substream,
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct snd_pcm_runtime *runtime = substream->runtime;
-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
 	int memif_num = cpu_dai->id;
 	struct mtk_base_afe_memif *memif = &afe->memif[memif_num];
 	const struct snd_pcm_hardware *mtk_afe_hardware = afe->mtk_afe_hardware;
@@ -108,7 +109,7 @@ void mt6877_fe_shutdown(struct snd_pcm_substream *substream,
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt6877_afe_private *afe_priv = afe->platform_priv;
-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
 	int memif_num = cpu_dai->id;
 	struct mtk_base_afe_memif *memif = &afe->memif[memif_num];
 	int irq_id = memif->irq_usage;
@@ -131,7 +132,7 @@ int mt6877_fe_trigger(struct snd_pcm_substream *substream, int cmd,
 	struct snd_pcm_runtime * const runtime = substream->runtime;
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt6877_afe_private *afe_priv = afe->platform_priv;
-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
 	int id = cpu_dai->id;
 	struct mtk_base_afe_memif *memif = &afe->memif[id];
 	int irq_id = memif->irq_usage;
@@ -237,7 +238,7 @@ static int mt6877_memif_fs(struct snd_pcm_substream *substream,
 	struct snd_soc_component *component =
 		snd_soc_rtdcom_lookup(rtd, AFE_PCM_NAME);
 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
 	int id = cpu_dai->id;
 
 	return mt6877_rate_transform(afe->dev, rate, id);
@@ -276,7 +277,7 @@ int mt6877_fe_prepare(struct snd_pcm_substream *substream,
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct snd_pcm_runtime * const runtime = substream->runtime;
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
 	int id = cpu_dai->id;
 	struct mtk_base_afe_memif *memif = &afe->memif[id];
 	int irq_id = memif->irq_usage;
@@ -3477,7 +3478,7 @@ static u32 copy_from_buffer_request(void *dest, size_t destsize, const void *src
  * sysfs bin_attribute node
  */
 static ssize_t afe_sysfs_debug_read(struct file *filep, struct kobject *kobj,
-				    struct bin_attribute *attr,
+				    const struct bin_attribute *attr,
 				    char *buf, loff_t offset, size_t size)
 {
 	size_t read_size, ceil_size, page_mask;
@@ -3504,7 +3505,7 @@ static ssize_t afe_sysfs_debug_read(struct file *filep, struct kobject *kobj,
  * sysfs bin_attribute node
  */
 static ssize_t afe_sysfs_debug_write(struct file *filep, struct kobject *kobj,
-				     struct bin_attribute *attr,
+				     const struct bin_attribute *attr,
 				     char *buf, loff_t offset, size_t size)
 {
 	struct mtk_base_afe *afe = (struct mtk_base_afe *)attr->private;
@@ -3553,7 +3554,7 @@ struct bin_attribute bin_attr_afe_dump = {
 	.write = afe_sysfs_debug_write,
 };
 
-static struct bin_attribute *afe_bin_attrs[] = {
+static const struct bin_attribute *const afe_bin_attrs[] = {
 	&bin_attr_afe_dump,
 	NULL,
 };
@@ -5768,7 +5769,7 @@ err_pm_disable:
 	return ret;
 }
 
-static int mt6877_afe_pcm_dev_remove(struct platform_device *pdev)
+static void mt6877_afe_pcm_dev_remove(struct platform_device *pdev)
 {
 	struct mtk_base_afe *afe = platform_get_drvdata(pdev);
 
@@ -5778,7 +5779,7 @@ static int mt6877_afe_pcm_dev_remove(struct platform_device *pdev)
 
 	/* disable afe clock */
 	mt6877_afe_disable_clock(afe);
-	return 0;
+	return;
 }
 
 static const struct of_device_id mt6877_afe_pcm_dt_match[] = {
