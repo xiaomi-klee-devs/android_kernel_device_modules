@@ -20,6 +20,8 @@
 #include <mt-plat/mrdump.h>
 
 #include "cmdq-util.h"
+#include <linux/vmalloc.h>
+#include <linux/of.h>
 
 #ifdef CMDQ_SECURE_SUPPORT
 #include "cmdq-sec-mailbox.h"
