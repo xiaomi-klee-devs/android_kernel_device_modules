@@ -60,6 +60,7 @@ extern int get_lockdown_info_for_nvt(unsigned char *lockdown_info);
 
 /* P16 code for HQFEAT-89651 by liaoxianguo at 2025/3/24 start */
 #include <linux/string.h>
+#include <linux/of.h>
 /* P16 code for HQFEAT-89651 by liaoxianguo at 2025/3/24 end */
 /*P16 code for HQFEAT-94426 by liuyupei at 2025/5/6 start*/
 #define NVT_VENDOR_TOUCH_IC '4'
