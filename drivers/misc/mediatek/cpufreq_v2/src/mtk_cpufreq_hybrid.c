@@ -44,6 +44,7 @@
 #include "mtk_cpufreq_hybrid.h"
 #include "mtk_cpufreq_opp_pv_table.h"
 #include "mtk_cpufreq_debug.h"
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_MTK_SWPM)
 #ifdef DSU_DVFS_ENABLE
@@ -982,9 +983,9 @@ static int _mt_dvfsp_pdrv_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int _mt_dvfsp_pdrv_remove(struct platform_device *pdev)
+static void _mt_dvfsp_pdrv_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 #if IS_ENABLED(CONFIG_OF)
