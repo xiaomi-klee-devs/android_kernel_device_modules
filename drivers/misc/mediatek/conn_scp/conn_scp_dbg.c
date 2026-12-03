@@ -9,6 +9,7 @@
 #include "aoltest_core.h"
 #include "conap_scp.h"
 #include "conap_platform_data.h"
+#include <linux/vmalloc.h>
 
 #define CONN_SCP_DBG_PROCNAME "driver/connscp_dbg"
 
