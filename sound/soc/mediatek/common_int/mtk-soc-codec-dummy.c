@@ -46,6 +46,7 @@
 #include <linux/slab.h>
 #include <sound/core.h>
 #include <sound/soc.h>
+#include <linux/of.h>
 
 #define CODEC_DUMMY_NAME "mtk-codec-dummy"
 
@@ -479,10 +480,10 @@ static int mtk_dummy_codec_dev_probe(struct platform_device *pdev)
 				      ARRAY_SIZE(dummy_6323_dai_codecs));
 }
 
-static int mtk_dummy_codec_dev_remove(struct platform_device *pdev)
+static void mtk_dummy_codec_dev_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 }
 
 #if IS_ENABLED(CONFIG_OF)
