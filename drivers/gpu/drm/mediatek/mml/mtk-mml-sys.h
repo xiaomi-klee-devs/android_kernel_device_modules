@@ -4,6 +4,7 @@
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
+#include <linux/of.h>
 #ifndef __MTK_MML_SYS_H__
 #define __MTK_MML_SYS_H__
 

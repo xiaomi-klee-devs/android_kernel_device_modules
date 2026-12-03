@@ -23,6 +23,7 @@
 #include "tile_mdp_func.h"
 
 #include "mtk-mml-pq-core.h"
+#include <linux/of.h>
 
 #undef pr_fmt
 #define pr_fmt(fmt) "[mml_pq_c3d]" fmt
@@ -568,10 +569,10 @@ static int probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int remove(struct platform_device *pdev)
+static void remove(struct platform_device *pdev)
 {
 	component_del(&pdev->dev, &mml_comp_ops);
-	return 0;
+	return;
 }
 
 const struct of_device_id mml_c3d_driver_dt_match[] = {

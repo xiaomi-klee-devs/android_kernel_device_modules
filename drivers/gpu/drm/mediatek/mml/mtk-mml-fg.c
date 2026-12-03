@@ -14,6 +14,7 @@
 #include "mtk-mml-fg-fw.h"
 
 #include "tile_driver.h"
+#include <linux/of.h>
 
 #define REG_NOT_SUPPORT 0xfff
 
@@ -978,10 +979,10 @@ static int probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int remove(struct platform_device *pdev)
+static void remove(struct platform_device *pdev)
 {
 	component_del(&pdev->dev, &mml_comp_ops);
-	return 0;
+	return;
 }
 
 const struct of_device_id mml_fg_driver_dt_match[] = {

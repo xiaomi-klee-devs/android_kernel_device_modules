@@ -25,6 +25,7 @@
 #include "mtk-mml-sys.h"
 #include "mtk-mml-mmp.h"
 #include "mtk-mml-pq-core.h"
+#include <linux/platform_device.h>
 
 #define MML_MAX_DUR	3300000
 #define MML_MAX_W	4096
