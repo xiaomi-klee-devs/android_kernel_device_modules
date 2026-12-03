@@ -31,7 +31,7 @@
 #include <linux/slab.h>
 #include <linux/timekeeping.h>
 
-#include <tee_drv.h>
+#include <linux/tee_drv.h>
 #include "mitee_task.h"
 #include "optee_msg.h"
 #include "optee_private.h"

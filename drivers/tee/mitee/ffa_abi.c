@@ -19,7 +19,7 @@
 #include <linux/cpumask.h>
 #include <linux/proc_fs.h>
 
-#include <tee_drv.h>
+#include <linux/tee_drv.h>
 #include "optee_ffa.h"
 #include "optee_private.h"
 #include "optee_rpc_cmd.h"

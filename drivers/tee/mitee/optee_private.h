@@ -13,7 +13,7 @@
 #include <linux/slab.h>
 #include <linux/types.h>
 
-#include <tee_drv.h>
+#include <linux/tee_drv.h>
 #include "mitee_task.h"
 #include "optee_msg.h"
 

@@ -19,7 +19,7 @@
 #include <linux/types.h>
 #include <linux/workqueue.h>
 
-#include <tee_drv.h>
+#include <linux/tee_drv.h>
 #include "optee_private.h"
 #include "optee_rpc_cmd.h"
 #include "optee_smc.h"

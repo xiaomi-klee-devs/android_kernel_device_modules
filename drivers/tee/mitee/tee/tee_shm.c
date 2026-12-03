@@ -10,7 +10,7 @@
 #include <linux/sched.h>
 #include <linux/slab.h>
 #include <linux/uio.h>
-#include <tee_drv.h>
+#include <linux/tee_drv.h>
 #include "tee_private.h"
 
 static int shm_get_kernel_pages(unsigned long start, size_t page_count,
