@@ -368,7 +368,8 @@ static int check_gauge_psy(struct mt6375_priv *priv)
 
 	psy = power_supply_get_by_name("mtk-gauge");
 	if (!psy) {
-		psy = power_supply_get_by_phandle(priv->dev->of_node, "gauge");
+		psy = power_supply_get_by_reference(of_fwnode_handle(priv->dev->of_node),
+						    "gauge");
 		if (IS_ERR_OR_NULL(psy))
 			return -ENODEV;
 	}
@@ -645,7 +646,7 @@ static int mt6375_auxadc_handle_vbat0(struct mt6375_priv *priv, bool is_vbat0)
 	}
 
 	/* Notify gauge & charger */
-	chg_psy = devm_power_supply_get_by_phandle(priv->dev, "charger");
+	chg_psy = devm_power_supply_get_by_reference(priv->dev, "charger");
 	if (IS_ERR_OR_NULL(chg_psy))
 		return PTR_ERR(chg_psy);
 
@@ -702,12 +703,11 @@ static void auxadc_vbat0_poll_work(struct work_struct *work)
 	__pm_relax(priv->vbat0_ws);
 }
 
-static enum alarmtimer_restart vbat0_alarm_poll_func(struct alarm *alarm, ktime_t now)
+static void vbat0_alarm_poll_func(struct alarm *alarm, ktime_t now)
 {
 	struct mt6375_priv *priv = container_of(alarm, struct mt6375_priv, vbat0_alarm);
 
 	schedule_work(&priv->vbat0_work);
-	return ALARMTIMER_NORESTART;
 }
 
 static int mt6375_auxadc_check_vbat_event(struct mt6375_priv *priv, u8 *status_buf)
@@ -1287,7 +1287,7 @@ static int mt6375_auxadc_probe(struct platform_device *pdev)
 	return devm_iio_device_register(&pdev->dev, indio_dev);
 }
 
-static int mt6375_auxadc_remove(struct platform_device *pdev)
+static void mt6375_auxadc_remove(struct platform_device *pdev)
 {
 	struct mt6375_priv *priv = platform_get_drvdata(pdev);
 
@@ -1298,8 +1298,6 @@ static int mt6375_auxadc_remove(struct platform_device *pdev)
 		if (!priv->is_imix_r_unused && priv->battery_psy)
 			power_supply_put(priv->battery_psy);
 	}
-
-	return 0;
 }
 
 static int mt6375_auxadc_suspend_late(struct device *dev)

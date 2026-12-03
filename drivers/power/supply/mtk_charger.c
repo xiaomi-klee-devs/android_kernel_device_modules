@@ -1452,7 +1452,7 @@ static void hrtime_otg_work_func(struct work_struct *work)
 	chr_err("hrtime_otg_work_func enter\n");
 }
 
-static enum alarmtimer_restart rust_det_work_timer_handler(struct alarm *alarm, ktime_t now)
+static void rust_det_work_timer_handler(struct alarm *alarm, ktime_t now)
 {
 	if(pinfo != NULL)
 	{
@@ -1460,7 +1460,6 @@ static enum alarmtimer_restart rust_det_work_timer_handler(struct alarm *alarm, 
 		schedule_delayed_work(&pinfo->hrtime_otg_work, 0);
 	}
 	chr_err("rust_det_work_timer_handler enter\n");
-    return ALARMTIMER_NORESTART;
 }
 
 int lpd_dp_res_get_from_charger(int i)
@@ -3934,13 +3933,12 @@ static void wls_fw_update_report_work_func(struct work_struct *work)
 	mca_event_report_uevent(&event_data);
 }
 
-static enum alarmtimer_restart wls_fw_update_report_timer_handler(struct alarm *alarm, ktime_t now)
+static void wls_fw_update_report_timer_handler(struct alarm *alarm, ktime_t now)
 {
 	struct mtk_charger *info = container_of(alarm, struct mtk_charger, wls_fw_update_report_timer);
 	if(info != NULL)
 		schedule_delayed_work(&info->wls_fw_update_report_work, 0);
 	chr_err("wls_fw_update_report_timer_handler report fw update uevent\n");
-	return ALARMTIMER_NORESTART;
 }
 
 static int mtk_charger_plug_in(struct mtk_charger *info,
@@ -4309,12 +4307,11 @@ static void set_cc_drp_work_func(struct work_struct *work)
 	chr_err("set_cc_drp_work_func enter\n");
 }
 
-static enum alarmtimer_restart lpd_period_work_timer_handler(struct alarm *alarm, ktime_t now)
+static void lpd_period_work_timer_handler(struct alarm *alarm, ktime_t now)
 {
 	struct mtk_charger *info = container_of(alarm, struct mtk_charger, lpd_plug_det_work_timer);
 	info->lpd_flag = false;
 	chr_err("lpd_period_work_timer_handler enter\n");
-    return ALARMTIMER_NORESTART;
 }
 
 static int rust_det_notifier_call(struct notifier_block *nb,
@@ -4698,7 +4695,7 @@ static int charger_pm_event(struct notifier_block *notifier,
 }
 #endif /* CONFIG_PM */
 
-static enum alarmtimer_restart
+static void
 	mtk_charger_alarm_timer_func(struct alarm *alarm, ktime_t now)
 {
 	struct mtk_charger *info =
@@ -4710,7 +4707,6 @@ static enum alarmtimer_restart
 		__pm_stay_awake(info->charger_wakelock);
 	}
 
-	return ALARMTIMER_NORESTART;
 }
 
 static void mtk_charger_init_timer(struct mtk_charger *info)
@@ -4916,14 +4912,6 @@ static int psy_charger_property_is_writeable(struct power_supply *psy,
 	}
 }
 
-static const enum power_supply_usb_type charger_psy_usb_types[] = {
-	POWER_SUPPLY_USB_TYPE_UNKNOWN,
-	POWER_SUPPLY_USB_TYPE_SDP,
-	POWER_SUPPLY_USB_TYPE_DCP,
-	POWER_SUPPLY_USB_TYPE_CDP,
-	POWER_SUPPLY_USB_TYPE_PD,
-	POWER_SUPPLY_USB_TYPE_PD_PPS,
-};
 
 static const enum power_supply_property charger_psy_properties[] = {
 	POWER_SUPPLY_PROP_ONLINE,
@@ -5427,7 +5415,7 @@ static void mtk_charger_external_power_usb_changed(struct power_supply *psy)
 
 	if (IS_ERR_OR_NULL(chg_psy)) {
 		pr_notice("%s Couldn't get chg_psy\n", __func__);
-		chg_psy = devm_power_supply_get_by_phandle(&info->pdev->dev,
+		chg_psy = devm_power_supply_get_by_reference(&info->pdev->dev,
 						       "charger");
 		info->chg_psy = chg_psy;
 	} else {
@@ -9433,8 +9421,13 @@ static int mtk_charger_probe(struct platform_device *pdev)
 	info->enable_hv_charging = true;
 	info->psy_desc1.name = "mtk-master-charger";
 	info->psy_desc1.type = POWER_SUPPLY_TYPE_UNKNOWN;
-	info->psy_desc1.usb_types = charger_psy_usb_types;
-	info->psy_desc1.num_usb_types = ARRAY_SIZE(charger_psy_usb_types);
+	info->psy_desc1.usb_types =
+		BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) |
+		BIT(POWER_SUPPLY_USB_TYPE_SDP) |
+		BIT(POWER_SUPPLY_USB_TYPE_DCP) |
+		BIT(POWER_SUPPLY_USB_TYPE_CDP) |
+		BIT(POWER_SUPPLY_USB_TYPE_PD) |
+		BIT(POWER_SUPPLY_USB_TYPE_PD_PPS);
 	info->psy_desc1.properties = charger_psy_properties;
 	info->psy_desc1.num_properties = ARRAY_SIZE(charger_psy_properties);
 	info->psy_desc1.get_property = psy_charger_get_property;
@@ -9461,7 +9454,7 @@ static int mtk_charger_probe(struct platform_device *pdev)
 		chr_err("%s: devm power fail to get bc12_psy\n", __func__);
 #endif
 
-	info->bat_psy = devm_power_supply_get_by_phandle(&pdev->dev,
+	info->bat_psy = devm_power_supply_get_by_reference(&pdev->dev,
 		"gauge1");
 	if (IS_ERR_OR_NULL(info->bat_psy))
 		chr_err("%s: devm power fail to get bat_psy\n", __func__);
@@ -9472,8 +9465,13 @@ static int mtk_charger_probe(struct platform_device *pdev)
 
 	info->psy_desc2.name = "mtk-slave-charger";
 	info->psy_desc2.type = POWER_SUPPLY_TYPE_UNKNOWN;
-	info->psy_desc2.usb_types = charger_psy_usb_types;
-	info->psy_desc2.num_usb_types = ARRAY_SIZE(charger_psy_usb_types);
+	info->psy_desc2.usb_types =
+		BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) |
+		BIT(POWER_SUPPLY_USB_TYPE_SDP) |
+		BIT(POWER_SUPPLY_USB_TYPE_DCP) |
+		BIT(POWER_SUPPLY_USB_TYPE_CDP) |
+		BIT(POWER_SUPPLY_USB_TYPE_PD) |
+		BIT(POWER_SUPPLY_USB_TYPE_PD_PPS);
 	info->psy_desc2.properties = charger_psy_properties;
 	info->psy_desc2.num_properties = ARRAY_SIZE(charger_psy_properties);
 	info->psy_desc2.get_property = psy_charger_get_property;
@@ -9490,8 +9488,13 @@ static int mtk_charger_probe(struct platform_device *pdev)
 
 	info->psy_dvchg_desc1.name = "mtk-mst-div-chg";
 	info->psy_dvchg_desc1.type = POWER_SUPPLY_TYPE_UNKNOWN;
-	info->psy_dvchg_desc1.usb_types = charger_psy_usb_types;
-	info->psy_dvchg_desc1.num_usb_types = ARRAY_SIZE(charger_psy_usb_types);
+	info->psy_dvchg_desc1.usb_types =
+		BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) |
+		BIT(POWER_SUPPLY_USB_TYPE_SDP) |
+		BIT(POWER_SUPPLY_USB_TYPE_DCP) |
+		BIT(POWER_SUPPLY_USB_TYPE_CDP) |
+		BIT(POWER_SUPPLY_USB_TYPE_PD) |
+		BIT(POWER_SUPPLY_USB_TYPE_PD_PPS);
 	info->psy_dvchg_desc1.properties = charger_psy_properties;
 	info->psy_dvchg_desc1.num_properties =
 		ARRAY_SIZE(charger_psy_properties);
@@ -9509,8 +9512,13 @@ static int mtk_charger_probe(struct platform_device *pdev)
 
 	info->psy_dvchg_desc2.name = "mtk-slv-div-chg";
 	info->psy_dvchg_desc2.type = POWER_SUPPLY_TYPE_UNKNOWN;
-	info->psy_dvchg_desc2.usb_types = charger_psy_usb_types;
-	info->psy_dvchg_desc2.num_usb_types = ARRAY_SIZE(charger_psy_usb_types);
+	info->psy_dvchg_desc2.usb_types =
+		BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) |
+		BIT(POWER_SUPPLY_USB_TYPE_SDP) |
+		BIT(POWER_SUPPLY_USB_TYPE_DCP) |
+		BIT(POWER_SUPPLY_USB_TYPE_CDP) |
+		BIT(POWER_SUPPLY_USB_TYPE_PD) |
+		BIT(POWER_SUPPLY_USB_TYPE_PD_PPS);
 	info->psy_dvchg_desc2.properties = charger_psy_properties;
 	info->psy_dvchg_desc2.num_properties =
 		ARRAY_SIZE(charger_psy_properties);
@@ -9528,8 +9536,13 @@ static int mtk_charger_probe(struct platform_device *pdev)
 
 	info->psy_hvdvchg_desc1.name = "mtk-mst-hvdiv-chg";
 	info->psy_hvdvchg_desc1.type = POWER_SUPPLY_TYPE_UNKNOWN;
-	info->psy_hvdvchg_desc1.usb_types = charger_psy_usb_types;
-	info->psy_hvdvchg_desc1.num_usb_types = ARRAY_SIZE(charger_psy_usb_types);
+	info->psy_hvdvchg_desc1.usb_types =
+		BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) |
+		BIT(POWER_SUPPLY_USB_TYPE_SDP) |
+		BIT(POWER_SUPPLY_USB_TYPE_DCP) |
+		BIT(POWER_SUPPLY_USB_TYPE_CDP) |
+		BIT(POWER_SUPPLY_USB_TYPE_PD) |
+		BIT(POWER_SUPPLY_USB_TYPE_PD_PPS);
 	info->psy_hvdvchg_desc1.properties = charger_psy_properties;
 	info->psy_hvdvchg_desc1.num_properties =
 					     ARRAY_SIZE(charger_psy_properties);
@@ -9547,8 +9560,13 @@ static int mtk_charger_probe(struct platform_device *pdev)
 
 	info->psy_hvdvchg_desc2.name = "mtk-slv-hvdiv-chg";
 	info->psy_hvdvchg_desc2.type = POWER_SUPPLY_TYPE_UNKNOWN;
-	info->psy_hvdvchg_desc2.usb_types = charger_psy_usb_types;
-	info->psy_hvdvchg_desc2.num_usb_types = ARRAY_SIZE(charger_psy_usb_types);
+	info->psy_hvdvchg_desc2.usb_types =
+		BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) |
+		BIT(POWER_SUPPLY_USB_TYPE_SDP) |
+		BIT(POWER_SUPPLY_USB_TYPE_DCP) |
+		BIT(POWER_SUPPLY_USB_TYPE_CDP) |
+		BIT(POWER_SUPPLY_USB_TYPE_PD) |
+		BIT(POWER_SUPPLY_USB_TYPE_PD_PPS);
 	info->psy_hvdvchg_desc2.properties = charger_psy_properties;
 	info->psy_hvdvchg_desc2.num_properties =
 					     ARRAY_SIZE(charger_psy_properties);
