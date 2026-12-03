@@ -598,7 +598,7 @@ static int sc2201_irq_register(struct sc2201_chip *sc)
 {
 	int ret;
 
-	ret = gpio_request_one(sc->irq_gpio, GPIOF_DIR_IN, "sc2201_irq");
+	ret = gpio_request_one(sc->irq_gpio, GPIOF_IN, "sc2201_irq");
 	if (ret) {
 		sc2201_err("failed to request %d\n", sc->irq_gpio);
 		return -EINVAL;

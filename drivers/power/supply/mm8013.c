@@ -16,6 +16,7 @@
 #include <linux/unaligned.h>
 #include <linux/delay.h>
 #include <linux/pm.h>
+#include <linux/of.h>
 //#include "mtk_battery.h"
 
 #define DRIVER_VERSION			"1.0.0"

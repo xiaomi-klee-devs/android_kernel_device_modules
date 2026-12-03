@@ -5,6 +5,7 @@
 
 #ifndef __MTK_CHARGER_H
 #define __MTK_CHARGER_H
+struct platform_device;
 
 #include <linux/alarmtimer.h>
 #include "charger_class.h"

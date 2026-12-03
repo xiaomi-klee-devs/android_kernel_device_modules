@@ -1684,7 +1684,7 @@ static int sc853x_irq_register(struct sc853x_chip *sc)
 {
     int ret = 0;
 
-    ret = devm_gpio_request(sc->dev, sc->irq_gpio, "sc853x,intr_gpio");
+    ret = devm_gpio_request_one(sc->dev, sc->irq_gpio, 0, "sc853x,intr_gpio");
     if (ret < 0) {
         dev_err(sc->dev, "failed to request GPIO%d ; ret = %d", sc->irq_gpio, ret);
         return ret;

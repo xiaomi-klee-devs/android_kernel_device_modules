@@ -874,7 +874,7 @@ static int sc8960x_register_interrupt(struct sc8960x *sc)
 {
 	int ret = 0;
 
-	ret = devm_gpio_request(sc->dev, sc->irq_gpio, "chr-irq");
+	ret = devm_gpio_request_one(sc->dev, sc->irq_gpio, 0, "chr-irq");
 	if (ret < 0) {
 		pr_err("failed to request GPIO%d ; ret = %d", sc->irq_gpio, ret);
 		return ret;
