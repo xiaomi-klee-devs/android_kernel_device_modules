@@ -30,6 +30,7 @@
 #include "8250.h"
 #include "8250_mtk.h"
 #include "../serial_base.h"
+#include <linux/of.h>
 #ifdef CONFIG_SERIAL_8250_DMA
 #include "../../../dma/mediatek/mtk-uart-apdma.h"
 #endif
