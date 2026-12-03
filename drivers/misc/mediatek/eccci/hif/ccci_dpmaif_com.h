@@ -3,6 +3,7 @@
  * Copyright (C) 2016 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #ifndef __CCCI_MODEM_DPMA_COMM_H__
 #define __CCCI_MODEM_DPMA_COMM_H__
 

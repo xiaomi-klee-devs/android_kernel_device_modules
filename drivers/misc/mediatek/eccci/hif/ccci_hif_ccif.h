@@ -3,9 +3,12 @@
  * Copyright (C) 2016 MediaTek Inc.
  */
 
+#include <linux/of.h>
+struct platform_device;
 #ifndef __MODEM_CCIF_H__
 #define __MODEM_CCIF_H__
 
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/dmapool.h>
 #include <linux/atomic.h>
