@@ -23,6 +23,7 @@
 #include "vcp_status.h"
 
 #include "mtk-mmdebug-vcp.h"
+#include <linux/of.h>
 
 static int vcp_power;
 static DEFINE_MUTEX(mmdebug_vcp_pwr_mutex);
