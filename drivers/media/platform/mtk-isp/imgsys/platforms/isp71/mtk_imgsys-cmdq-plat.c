@@ -19,6 +19,8 @@
 #include "mtk_imgsys-cmdq-ext.h"
 #include "mtk_imgsys-trace.h"
 #include "mtk-interconnect.h"
+#include <linux/vmalloc.h>
+#include <linux/of.h>
 
 #if DVFS_QOS_READY
 #include "mtk-smi-dbg.h"
