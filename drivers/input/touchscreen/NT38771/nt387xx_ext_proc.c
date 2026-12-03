@@ -279,7 +279,7 @@ static ssize_t nvt_charger_switch_proc_write(struct file *filp,const char __user
 	int32_t ret;
 	int32_t tmp;
 	uint8_t charger_switch;
-	char *tmp_buf;
+	char *tmp_buf = NULL;
 	NVT_LOG("++\n");
 	if (count == 0 || count > 2) {
 		NVT_ERR("Invalid value!, count = %zu\n", count);
@@ -896,7 +896,7 @@ static ssize_t nvt_fw_debug_info_switch_proc_write(struct file *filp,const char 
 {
 	int32_t ret;
 	int32_t tmp;
-	char *tmp_buf;
+	char *tmp_buf = NULL;
 
 	NVT_LOG("++\n");
 
@@ -1026,7 +1026,7 @@ static ssize_t nvt_pocket_palm_switch_proc_write(struct file *filp,const char __
 	int32_t ret;
 	int32_t tmp;
 	uint8_t pocket_palm_switch;
-	char *tmp_buf;
+	char *tmp_buf = NULL;
 
 	NVT_LOG("++\n");
 
