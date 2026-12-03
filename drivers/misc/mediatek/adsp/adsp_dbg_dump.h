@@ -5,6 +5,7 @@
 
 #ifndef __ADSP_DB_DUMP_H__
 #define __ADSP_DB_DUMP_H__
+struct platform_device;
 
 enum adsp_clk_fmeter_type {
 	ADSPPLLDIV = 0,
