@@ -28,6 +28,7 @@
 #include "tile_mdp_func.h"
 #include "mtk-mml-sys.h"
 #include "mtk-mml-mmp.h"
+#include <linux/of.h>
 
 #ifdef CONFIG_MTK_SMI_EXT
 #include "smi_public.h"
@@ -3040,11 +3041,11 @@ static int probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int remove(struct platform_device *pdev)
+static void remove(struct platform_device *pdev)
 {
 	component_del(&pdev->dev, &mml_comp_ops);
 	component_del(&pdev->dev, &mml_comp_ops);
-	return 0;
+	return;
 }
 
 const struct of_device_id mml_wrot_driver_dt_match[] = {

@@ -38,6 +38,7 @@
 #include "mtk-mml-sys.h"
 #include "mtk-mml-mmp.h"
 #include "mtk-mml-color.h"
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_PROC_FS)
 #include <linux/proc_fs.h>

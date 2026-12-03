@@ -15,6 +15,7 @@
 #include "mtk-mml-driver.h"
 #include "mtk-mml-dle-adaptor.h"
 #include "mtk-mml-pq-birsz-fw.h"
+#include <linux/of.h>
 
 #define BIRSZ_EN		0x000
 #define BIRSZ_SEETING		0x004
@@ -520,11 +521,11 @@ static int probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int remove(struct platform_device *pdev)
+static void remove(struct platform_device *pdev)
 {
 	component_del(&pdev->dev, &mml_comp_ops);
 	component_del(&pdev->dev, &mml_comp_ops);
-	return 0;
+	return;
 }
 
 const struct of_device_id mml_pq_birsz_driver_dt_match[] = {

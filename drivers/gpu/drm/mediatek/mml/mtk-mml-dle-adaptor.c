@@ -16,6 +16,7 @@
 #include "mtk-mml-driver.h"
 #include "mtk-mml-mmp.h"
 #include "mtk-mml-pq-core.h"
+#include <linux/of.h>
 
 int dle_max_cache_task = 1;
 module_param(dle_max_cache_task, int, 0644);

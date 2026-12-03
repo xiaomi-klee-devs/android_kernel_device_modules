@@ -20,6 +20,8 @@
 #include "mtk-mml-drm-adaptor.h"
 #include "mtk-mml-color.h"
 #include "mtk-mml-core.h"
+#include <linux/vmalloc.h>
+#include <linux/of.h>
 
 /* HOWTO:
  *	1. echo $id > sys/module/mtk_mml_test/patameters/mml_case
@@ -2940,9 +2942,9 @@ static int probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int remove(struct platform_device *pdev)
+static void remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static const struct of_device_id test_of_ids[] = {
