@@ -15,6 +15,7 @@
 #include <linux/of_gpio.h>
 
 #include "gate_i2c.h"
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_LEDS_MTK)
 #define LEDS_BRIGHTNESS_CHANGED
