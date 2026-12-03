@@ -30,6 +30,7 @@
 #include <linux/spinlock.h>
 #include <linux/sched/clock.h>
 #include <linux/pm_qos.h>
+#include <linux/of.h>
 
 #define I2C_CONFERR			(1 << 9)
 #define I2C_RS_TRANSFER			(1 << 4)
