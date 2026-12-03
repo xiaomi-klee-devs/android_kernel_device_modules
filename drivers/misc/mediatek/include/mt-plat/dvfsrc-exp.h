@@ -2,6 +2,7 @@
 /*
  * Copyright (c) 2019 MediaTek Inc.
  */
+#include <linux/of.h>
 #ifndef __DVFSRC_EXP_H
 #define __DVFSRC_EXP_H
 
