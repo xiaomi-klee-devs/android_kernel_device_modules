@@ -3,6 +3,7 @@
  * Copyright (c) 2019 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #ifndef __LPM_RESOURCE_CTRL_H__
 #define __LPM_RESOURCE_CTRL_H__
 

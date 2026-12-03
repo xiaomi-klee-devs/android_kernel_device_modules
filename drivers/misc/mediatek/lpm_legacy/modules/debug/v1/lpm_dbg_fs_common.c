@@ -21,6 +21,7 @@
 #include <linux/suspend.h>
 #include <lpm_call.h>
 #include <lpm_call_type.h>
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_MTK_POWER_GS_LEGACY)
 #include <mtk_power_gs_api.h>
