@@ -7,6 +7,7 @@
  * Author: Macpaul Lin <macpaul.lin@mediatek.com>
  */
 
+#include <linux/of.h>
 #ifndef _MUSB_DR_H_
 #define _MUSB_DR_H_
 

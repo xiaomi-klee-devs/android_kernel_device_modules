@@ -7,6 +7,7 @@
 #include <musb_io.h>
 #include <mtk_musb_reg.h>
 #include <musb_core.h>
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_USB_MTK_OTG)
 #include <linux/module.h>

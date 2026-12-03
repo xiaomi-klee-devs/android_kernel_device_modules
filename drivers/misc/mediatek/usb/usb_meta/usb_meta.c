@@ -23,6 +23,8 @@
 
 #include "u_fs.h"
 #include "f_mass_storage.h"
+#include <linux/of.h>
+#include <linux/of_platform.h>
 
 MODULE_AUTHOR("Mike Lockwood");
 MODULE_DESCRIPTION("Android Composite USB Driver");
