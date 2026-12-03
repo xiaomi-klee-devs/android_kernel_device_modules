@@ -28,6 +28,7 @@
 #include "mtk-mmdvfs-debug.h"
 #include "mtk-mmdebug-vcp.h"
 #include "clk-mtk.h"
+#include <linux/of.h>
 
 #ifndef MAX_OPP
 #define MAX_OPP		(8)

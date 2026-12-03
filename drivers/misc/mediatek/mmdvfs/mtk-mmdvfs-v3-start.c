@@ -12,6 +12,7 @@
 #include <linux/platform_device.h>
 #include <soc/mediatek/mmdvfs_v3.h>
 #include "mtk-mmdvfs-debug.h"
+#include <linux/of.h>
 
 
 #define MMDVFS_DBG(fmt, args...) \
