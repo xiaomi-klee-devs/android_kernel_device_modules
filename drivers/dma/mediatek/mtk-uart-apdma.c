@@ -14,6 +14,7 @@
 #include <linux/init.h>
 #include <linux/interrupt.h>
 #include <linux/iopoll.h>
+#include <linux/kfifo.h>
 #include <linux/kernel.h>
 #include <linux/list.h>
 #include <linux/module.h>
@@ -776,15 +777,18 @@ static void mtk_uart_apdma_start_tx(struct mtk_chan *c)
 	if (d->vd.tx.callback_param != NULL) {
 		struct uart_8250_port *p = (struct uart_8250_port *)d->vd.tx.callback_param;
 		struct uart_state *u_state = p->port.state;
-		struct circ_buf *xmit = &u_state->xmit;
-		const char *ptr = xmit->buf + xmit->tail;
-		int tx_size = CIRC_CNT_TO_END(xmit->head, xmit->tail, UART_XMIT_SIZE);
-		int dump_len = min(tx_size, UART_RECORD_MAXLEN);
 
 		if (u_state != NULL) {
+			struct tty_port *tport = &u_state->port;
+			unsigned int tx_size = kfifo_len(&tport->xmit_fifo);
+			int dump_len = min_t(unsigned int, tx_size,
+					     UART_RECORD_MAXLEN);
+
 			if (c->rec_info[idx].trans_len <= UART_RECORD_MAXLEN)
-				memcpy(c->rec_info[idx].rec_buf, ptr,
-					min((unsigned int)dump_len, c->rec_info[idx].trans_len));
+				(void)kfifo_out_peek(&tport->xmit_fifo,
+						     c->rec_info[idx].rec_buf,
+						     min_t(unsigned int, dump_len,
+							   c->rec_info[idx].trans_len));
 		} else {
 			c->chan_debug_value = DMA_U_STATE; /* u_state==NULL */
 		}
@@ -1686,7 +1690,7 @@ err_no_dma:
 	return rc;
 }
 
-static int mtk_uart_apdma_remove(struct platform_device *pdev)
+static void mtk_uart_apdma_remove(struct platform_device *pdev)
 {
 	struct mtk_uart_apdmadev *mtkd = platform_get_drvdata(pdev);
 
@@ -1697,8 +1701,6 @@ static int mtk_uart_apdma_remove(struct platform_device *pdev)
 	dma_async_device_unregister(&mtkd->ddev);
 
 	pm_runtime_disable(&pdev->dev);
-
-	return 0;
 }
 
 #ifdef CONFIG_PM_SLEEP
