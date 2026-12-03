@@ -191,10 +191,10 @@ static int frsm_dai_format(struct snd_soc_dai *dai, unsigned int fmt)
 
 	format = fmt & SND_SOC_DAIFMT_MASTER_MASK;
 	switch (format) {
-	case SND_SOC_DAIFMT_CBS_CFS:
+	case SND_SOC_DAIFMT_CBC_CFC:
 		/* Only supports slave mode */
 		break;
-	case SND_SOC_DAIFMT_CBM_CFM:
+	case SND_SOC_DAIFMT_CBP_CFP:
 	default:
 		dev_err(frsm_dev->dev, "Invalid DAI master/slave mode\n");
 		return -EINVAL;

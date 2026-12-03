@@ -16,6 +16,7 @@
 #include "frsm-amp-drv.h"
 #include "frsm-amp-misc.h"
 #include "frsm-amp-class.h"
+#include <linux/of.h>
 #if IS_ENABLED(CONFIG_SND_SOC_MSM_QDSP6V2_INTF)
 #include "frsm-qcom-afe.h"
 #endif
@@ -780,12 +781,12 @@ static int frsm_amp_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int frsm_amp_remove(struct platform_device *pdev)
+static void frsm_amp_remove(struct platform_device *pdev)
 {
 	struct frsm_amp *frsm_amp = platform_get_drvdata(pdev);
 
 	if (frsm_amp == NULL)
-		return 0;
+		return;
 
 	frsm_amp_misc_deinit(frsm_amp);
 
@@ -797,7 +798,7 @@ static int frsm_amp_remove(struct platform_device *pdev)
 
 	frsm_amp_class_deinit(frsm_amp);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id frsm_amp_of_match[] = {

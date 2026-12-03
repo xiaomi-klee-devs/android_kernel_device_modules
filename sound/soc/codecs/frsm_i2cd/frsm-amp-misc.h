@@ -4,6 +4,7 @@
  * 2024-02-01 File created.
  */
 
+#include <linux/of.h>
 #ifndef __FRSM_AMP_MISC_H__
 #define __FRSM_AMP_MISC_H__
 
