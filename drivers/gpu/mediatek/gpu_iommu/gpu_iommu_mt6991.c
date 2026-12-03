@@ -17,6 +17,7 @@
 #include <linux/scatterlist.h>
 #include <linux/iommu.h>
 #include <linux/of_address.h>
+#include <linux/of.h>
 
 static int gpu_iommu_probe(struct platform_device *pdev)
 {
@@ -24,10 +25,10 @@ static int gpu_iommu_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int gpu_iommu_remove(struct platform_device *pdev)
+static void gpu_iommu_remove(struct platform_device *pdev)
 {
 	pr_info("[gpu_iommu] %s\n", __func__);
-	return 0;
+	return;
 }
 
 static const struct of_device_id match_table[] = {
