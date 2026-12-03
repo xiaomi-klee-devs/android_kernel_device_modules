@@ -11,6 +11,7 @@
 #include "net_pool.h"
 #include "ccci_port.h"
 #include "ccci_hif.h"
+#include <linux/vmalloc.h>
 
 #define TAG "dbg"
 

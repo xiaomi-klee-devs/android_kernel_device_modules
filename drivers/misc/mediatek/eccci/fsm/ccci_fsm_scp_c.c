@@ -16,6 +16,7 @@
 #include "md_sys1_platform.h"
 #include "modem_secure_base.h"
 #include "ccci_fsm_scp_c.h"
+#include <linux/platform_device.h>
 
 #ifdef FEATURE_SCP_CCCI_SUPPORT
 #include "scp_ipi.h"
