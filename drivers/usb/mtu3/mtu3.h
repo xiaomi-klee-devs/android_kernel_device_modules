@@ -9,6 +9,7 @@
 
 #ifndef __MTU3_H__
 #define __MTU3_H__
+struct platform_driver;
 
 #include <linux/clk.h>
 #include <linux/device.h>

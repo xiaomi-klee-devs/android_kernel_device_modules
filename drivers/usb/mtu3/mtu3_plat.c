@@ -25,6 +25,8 @@
 #include "mtu3.h"
 #include "mtu3_dr.h"
 #include "mtu3_debug.h"
+#include <linux/of.h>
+#include <linux/of_platform.h>
 
 #if IS_ENABLED(CONFIG_MTK_SPM_V4)
 #include "mtk_spm_resource_req.h"
@@ -1534,7 +1536,7 @@ put_powerdomains:
 	return ret;
 }
 
-static int mtu3_remove(struct platform_device *pdev)
+static void mtu3_remove(struct platform_device *pdev)
 {
 	struct ssusb_mtk *ssusb = platform_get_drvdata(pdev);
 
@@ -1555,7 +1557,7 @@ static int mtu3_remove(struct platform_device *pdev)
 		ssusb_host_exit(ssusb);
 		break;
 	default:
-		return -EINVAL;
+		return;
 	}
 
 	ssusb_rscs_exit(ssusb);
@@ -1565,7 +1567,7 @@ static int mtu3_remove(struct platform_device *pdev)
 	pm_runtime_put_noidle(&pdev->dev);
 	pm_runtime_set_suspended(&pdev->dev);
 
-	return 0;
+	return;
 }
 
 static void mtu3_shutdown(struct platform_device *pdev)
