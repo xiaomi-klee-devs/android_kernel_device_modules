@@ -905,7 +905,7 @@ int ilitek_create_tool_node(void)
 		if (ret < 0) {
 			tp_err("add character device error, ret %d\n", ret);
 		} else {
-			///ilitek_dev.class = class_create(THIS_MODULE, "ilitek_file");
+			///ilitek_dev.class = class_create("ilitek_file");
 			ilitek_dev.class = class_create("ilitek_file");
 			if (IS_ERR(ilitek_dev.class))
 				tp_err("create class, error\n");
