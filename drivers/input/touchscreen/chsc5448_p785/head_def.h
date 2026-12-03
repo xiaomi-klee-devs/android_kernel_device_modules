@@ -2,6 +2,7 @@
 /*
 * Copyright (c) 2014 MediaTek Inc.
 */
+#include <linux/of.h>
 #ifndef __HEAD_DEFINE__
 #define __HEAD_DEFINE__
 #include <linux/time.h>
