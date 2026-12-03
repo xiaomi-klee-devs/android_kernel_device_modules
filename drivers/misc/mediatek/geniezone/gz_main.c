@@ -22,6 +22,7 @@
 #include <linux/module.h>
 #include <linux/of_platform.h>
 #include <linux/slab.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <gz-trusty/smcall.h>
 #include <gz-trusty/trusty.h>
@@ -48,6 +49,8 @@
 #endif
 #include "mtee_ut/gz_vreg_ut.h"
 #include "unittest.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #define enable_code 0 /*replace #if 0*/
 
@@ -1145,13 +1148,13 @@ static int gz_main_probe(struct platform_device *pdev)
 	return res;
 }
 
-static int gz_main_remove(struct platform_device *pdev)
+static void gz_main_remove(struct platform_device *pdev)
 {
 	KREE_DEBUG("%s gz driver exit\n", __func__);
 
 	remove_files();
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id gz_main_of_match[] = {

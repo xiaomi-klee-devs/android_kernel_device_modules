@@ -44,6 +44,7 @@
 #include <linux/arm-smccc.h>
 #include <uapi/linux/sched/types.h>
 #include <linux/string.h>
+#include <linux/vmalloc.h>
 
 #define enable_code 0 /*replace #if 0*/
 
@@ -1026,7 +1027,7 @@ err_smcall_table:
 	return ret;
 }
 
-static int trusty_remove(struct platform_device *pdev)
+static void trusty_remove(struct platform_device *pdev)
 {
 	struct trusty_state *s = platform_get_drvdata(pdev);
 
@@ -1041,7 +1042,7 @@ static int trusty_remove(struct platform_device *pdev)
 		device_remove_file(&pdev->dev, &dev_attr_trusty_version);
 	}
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id trusty_of_match[] = {
