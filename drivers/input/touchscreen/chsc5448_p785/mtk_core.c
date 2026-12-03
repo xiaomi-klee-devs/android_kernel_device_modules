@@ -15,6 +15,7 @@
 #include <linux/of_irq.h>
 #include "tpd.h"
 #include "semi_touch_interface.h"
+#include <linux/of.h>
 
 extern  int  fix_tp_proc_info(void  *tp_data, u8 data_len);//add for 9375 info
 
