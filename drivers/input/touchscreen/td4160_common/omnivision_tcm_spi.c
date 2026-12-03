@@ -33,6 +33,8 @@
 #include <linux/spi/spidev.h>
 
 #include <linux/platform_data/spi-mt65xx.h>  //具体哪一个平台文件请修改
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 static unsigned char *buf;
 
