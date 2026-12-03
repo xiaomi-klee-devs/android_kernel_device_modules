@@ -15,6 +15,8 @@
 #include <net/sock.h>
 #include <net/netlink.h>
 #include "xiaomi_touch_common.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 #if IS_ENABLED(CONFIG_MI_DISP_NOTIFIER)
 #include "../../../gpu/drm/mediatek/mediatek_v2/mi_disp/mi_disp_notifier.h"
 #endif
