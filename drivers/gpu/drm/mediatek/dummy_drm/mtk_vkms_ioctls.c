@@ -585,7 +585,9 @@ mtk_drm_framebuffer_init(struct drm_device *dev,
 	if (!mtk_fb)
 		return ERR_PTR(-ENOMEM);
 
-	drm_helper_mode_fill_fb_struct(dev, &mtk_fb->base, mode);
+	drm_helper_mode_fill_fb_struct(dev, &mtk_fb->base,
+		drm_get_format_info(dev, mode->pixel_format, mode->modifier[0]),
+		mode);
 
 	mtk_fb->gem_obj = obj;
 
@@ -1220,6 +1222,7 @@ struct mml_drm_param {
 };
 
 #include <linux/platform_device.h>
+#include <linux/vmalloc.h>
 
 struct mml_drm_ctx *mml_drm_get_context(struct platform_device *pdev,
 					struct mml_drm_param *disp)

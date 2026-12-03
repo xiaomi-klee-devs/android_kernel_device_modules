@@ -226,7 +226,7 @@ static int vkms_create(struct vkms_config *config)
 		goto put_dma_dev;
 	}
 
-	ret = dma_set_max_seg_size(dma_dev, (unsigned int)DMA_BIT_MASK(32));
+	dma_set_max_seg_size(dma_dev, (unsigned int)DMA_BIT_MASK(32)); ret = 0;
 	if (ret) {
 		dev_err(dma_dev, "Failed to set DMA segment size\n");
 		goto err_unset_dma_parms;
