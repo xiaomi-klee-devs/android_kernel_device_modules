@@ -21,6 +21,10 @@
 #define FUN_3STATE "gpio_get_value_tristate"
 
 static const char *pinctrl_paris_modname = MTK_PINCTRL_DEV;
+#ifndef GPIO_DYNAMIC_BASE
+#define GPIO_DYNAMIC_BASE 512
+#endif
+
 static struct mtk_pinctrl *g_hw;
 
 static void mtk_gpio_find_mtk_pinctrl_dev(void)
