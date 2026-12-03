@@ -43,6 +43,7 @@ static void __iomem *l3ctl_sram_base_addr;
 
 #define CREATE_TRACE_POINTS
 #include <met_cpuqos_v3_events.h>
+#include <linux/of.h>
 #undef CREATE_TRACE_POINTS
 #undef TRACE_INCLUDE_PATH
 
