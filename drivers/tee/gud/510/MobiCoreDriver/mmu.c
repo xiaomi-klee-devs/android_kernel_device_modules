@@ -49,6 +49,7 @@
 #include "protocol.h"	/* protocol_fe_uses_pages_and_vas */
 #include "mmu.h"
 #include "mmu_internal.h"
+#include <linux/vmalloc.h>
 
 #define PHYS_48BIT_MASK (BIT(48) - 1)
 

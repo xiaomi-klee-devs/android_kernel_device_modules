@@ -69,6 +69,7 @@ MODULE_IMPORT_NS("DMA_BUF");
 #include "mmu.h"
 #include "mmu_internal.h"
 #include "fastcall.h"
+#include <linux/vmalloc.h>
 
 #define RATIO_PAGE_SIZE		(PAGE_SIZE / KINIBI_PAGE_SIZE)
 
