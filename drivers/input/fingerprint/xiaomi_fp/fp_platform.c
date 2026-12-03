@@ -10,6 +10,8 @@
 #include "fp_driver.h"
 #include <linux/pinctrl/consumer.h>
 #include <linux/delay.h>
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 /* -------------------------------------------------------------------- */
 /* fingerprint chip hardware configuration				*/

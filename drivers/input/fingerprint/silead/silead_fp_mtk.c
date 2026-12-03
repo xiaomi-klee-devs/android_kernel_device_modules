@@ -24,6 +24,7 @@
  *
  */
 
+#include <linux/of.h>
 #ifdef BSP_SIL_PLAT_MTK
 
 #ifndef __SILEAD_FP_MTK__
