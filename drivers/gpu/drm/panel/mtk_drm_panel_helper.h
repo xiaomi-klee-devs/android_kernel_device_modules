@@ -3,6 +3,7 @@
  * Copyright (c) 2021 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #ifndef _MTK_DRM_PANEL_HELPER_H_
 #define _MTK_DRM_PANEL_HELPER_H_
 

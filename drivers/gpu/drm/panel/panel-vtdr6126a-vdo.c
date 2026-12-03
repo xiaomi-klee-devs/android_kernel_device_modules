@@ -19,6 +19,7 @@
 #include <linux/of_graph.h>
 #include <linux/platform_device.h>
 #include <linux/gpio/consumer.h>
+#include <linux/of.h>
 #define CONFIG_MTK_PANEL_EXT
 #define CONFIG_MTK_ROUND_CORNER_SUPPORT
 #if defined(CONFIG_MTK_PANEL_EXT)
