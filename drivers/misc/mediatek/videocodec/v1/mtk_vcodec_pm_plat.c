@@ -13,6 +13,7 @@
 
 #include "mtk_vcodec_pm.h"
 #include "mtk_vcodec_pm_plat.h"
+#include <linux/of.h>
 
 
 #define VCODEC_DVFS_V2	1
