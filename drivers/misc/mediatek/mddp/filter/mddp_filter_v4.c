@@ -3,6 +3,7 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 
+#include <linux/vmalloc.h>
 struct tuple {
 	struct {
 		u_int32_t src;	/*src */

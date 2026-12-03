@@ -3,6 +3,7 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 
+#include <linux/vmalloc.h>
 struct router_tuple {
 	struct list_head list;
 
