@@ -16,7 +16,7 @@
 #include <linux/types.h>
 #include <linux/workqueue.h>
 
-#include <tee_drv.h>
+#include <linux/tee_drv.h>
 #include "optee_private.h"
 
 static int mitee_concurrency_proc_open(struct inode *inode, struct file *file)
