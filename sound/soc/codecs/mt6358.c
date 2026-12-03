@@ -21,6 +21,7 @@
 #include <sound/core.h>
 
 #include "mt6358.h"
+#include <linux/of.h>
 #if IS_ENABLED(CONFIG_SND_SOC_MT6366_ACCDET) || IS_ENABLED(CONFIG_SND_SOC_MT6358_ACCDET)
 #include "mt6358-accdet.h"
 #endif
@@ -33,10 +34,10 @@ extern int aw87xxx_add_codec_controls(void *codec);
 #define CODEC_SYS_DEBUG_SIZE (1024 * 32)
 
 static ssize_t mt6358_codec_sysfs_read(struct file *filep, struct kobject *kobj,
-				       struct bin_attribute *attr,
+				       const struct bin_attribute *attr,
 				       char *buf, loff_t offset, size_t size);
 static ssize_t mt6358_codec_sysfs_write(struct file *filp, struct kobject *kobj,
-					struct bin_attribute *bin_attr,
+					const struct bin_attribute *bin_attr,
 					char *buf, loff_t off, size_t count);
 
 int mt6358_set_codec_ops(struct snd_soc_component *cmpnt,
@@ -62,7 +63,7 @@ static struct bin_attribute codec_dev_attr_reg = {
 	.write = mt6358_codec_sysfs_write,
 };
 
-static struct bin_attribute *mtk_codec_bin_attrs[] = {
+static const struct bin_attribute *const mtk_codec_bin_attrs[] = {
 	&codec_dev_attr_reg,
 	NULL,
 };
@@ -7640,7 +7641,7 @@ exit:
  * sysfs bin_attribute node
  */
 static ssize_t mt6358_codec_sysfs_read(struct file *filep, struct kobject *kobj,
-				       struct bin_attribute *attr,
+				       const struct bin_attribute *attr,
 				       char *buf, loff_t offset, size_t size)
 {
 	size_t read_size, ceil_size, page_mask;
@@ -7671,7 +7672,7 @@ static ssize_t mt6358_codec_sysfs_read(struct file *filep, struct kobject *kobj,
 }
 
 static ssize_t mt6358_codec_sysfs_write(struct file *filp, struct kobject *kobj,
-					struct bin_attribute *bin_attr,
+					const struct bin_attribute *bin_attr,
 					char *buf, loff_t off, size_t count)
 {
 	struct mt6358_priv *priv = (struct mt6358_priv *)bin_attr->private;
