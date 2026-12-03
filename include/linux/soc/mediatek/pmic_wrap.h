@@ -3,6 +3,7 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #ifndef __SOC_MEDIATEK_PMIC_WRAP_H
 #define __SOC_MEDIATEK_PMIC_WRAP_H
 
