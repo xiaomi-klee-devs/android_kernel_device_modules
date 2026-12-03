@@ -1755,8 +1755,6 @@ static void mtk_iommu_domain_free(struct iommu_domain *domain)
 
 static int mtk_iommu_set_dev_dma(struct device *dev)
 {
-	int ret = 0;
-
 	if (!dev)
 		return -EINVAL;
 
