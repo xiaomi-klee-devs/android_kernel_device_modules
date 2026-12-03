@@ -67,6 +67,7 @@
 
 #include <linux/of_gpio.h>
 #include <linux/gpio.h>
+#include <linux/of.h>
 #ifdef CONFIG_MT8183_QUERY_PCB_ID_METHOD
 #include<mtk_auxadc.h>
 #endif
@@ -7832,10 +7833,10 @@ static int mtk_mt6358_codec_dev_probe(struct platform_device *pdev)
 				      ARRAY_SIZE(mtk_6358_dai_codecs));
 }
 
-static int mtk_mt6358_codec_dev_remove(struct platform_device *pdev)
+static void mtk_mt6358_codec_dev_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 
 }
 
