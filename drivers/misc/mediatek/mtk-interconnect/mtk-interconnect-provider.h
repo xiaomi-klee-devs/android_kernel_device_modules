@@ -3,6 +3,7 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #ifndef __MTK_INTERCONNECT_PROVIDER_H
 #define __MTK_INTERCONNECT_PROVIDER_H
 
