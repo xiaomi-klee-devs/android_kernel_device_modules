@@ -5,6 +5,7 @@
 
 #ifndef __MTK_CM_MGR_H__
 #define __MTK_CM_MGR_H__
+struct platform_device;
 
 #include <linux/kernel.h>
 
