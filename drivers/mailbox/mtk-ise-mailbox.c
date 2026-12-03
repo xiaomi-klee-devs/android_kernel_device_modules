@@ -4,6 +4,8 @@
  */
 
 #include "mtk-ise-mailbox.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 static void __iomem *mbox_base;
 static uint32_t real_drv;
