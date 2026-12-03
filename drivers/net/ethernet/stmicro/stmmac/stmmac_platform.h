@@ -8,6 +8,7 @@
 
 #ifndef __STMMAC_PLATFORM_H__
 #define __STMMAC_PLATFORM_H__
+struct platform_device;
 
 #include "stmmac.h"
 
