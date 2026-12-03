@@ -22,6 +22,7 @@
 #include <linux/topology.h>
 
 #include "mediatek-cpufreq-hw_fdvfs.h"
+#include <linux/of.h>
 
 #define LUT_MAX_ENTRIES			32U
 #define LUT_FREQ			GENMASK(11, 0)
