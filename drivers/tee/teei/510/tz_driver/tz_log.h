@@ -7,6 +7,7 @@
 
 #ifndef _TRUSTY_LOG_H_
 #define _TRUSTY_LOG_H_
+struct platform_device;
 
 #include <imsg_log.h>
 
