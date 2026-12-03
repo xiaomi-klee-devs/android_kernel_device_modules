@@ -3,6 +3,7 @@
  * Copyright (c) 2019 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #ifndef __CUST_BARO_H__
 #define __CUST_BARO_H__
 

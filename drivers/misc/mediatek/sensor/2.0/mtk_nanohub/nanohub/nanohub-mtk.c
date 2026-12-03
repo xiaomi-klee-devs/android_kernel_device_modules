@@ -13,6 +13,7 @@
 #include "main.h"
 #include "comms.h"
 #include "nanohub-mtk.h"
+#include <linux/of.h>
 
 #define CHRE_IPI_DEBUG	0
 struct nanohub_ipi_rx_st {
@@ -164,7 +165,7 @@ static void nanohub_ipi_comms_init(struct nanohub_ipi_data *ipi_data)
 	sema_init(&scp_nano_ipi_sem, 1);
 }
 
-static int nanohub_ipi_remove(struct platform_device *pdev);
+static void nanohub_ipi_remove(struct platform_device *pdev);
 
 struct platform_device nanohub_ipi_pdev = {
 	.name = "nanohub_ipi",
