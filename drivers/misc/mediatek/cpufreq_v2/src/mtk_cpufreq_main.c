@@ -22,6 +22,8 @@
 #include "mtk_cpufreq_debug.h"
 #include "mtk_cpufreq_hybrid.h"
 #include "mtk_cpufreq_opp_table.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 /* #include "mtk_ppm_platform.h" */
 #define DCM_ENABLE 1
 /*
@@ -1159,6 +1161,7 @@ static int _mt_cpufreq_target(struct cpufreq_policy *policy,
 #endif
 
 	new_opp_idx = cpufreq_frequency_table_target(policy, target_freq,
+							policy->min, policy->max,
 							relation);
 	if (new_opp_idx >= p->nr_opp_tbl)
 		return -EINVAL;
@@ -1783,7 +1786,7 @@ static int _mt_cpufreq_pdrv_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int _mt_cpufreq_pdrv_remove(struct platform_device *pdev)
+static void _mt_cpufreq_pdrv_remove(struct platform_device *pdev)
 {
 	FUNC_ENTER(FUNC_LV_MODULE);
 
@@ -1792,7 +1795,7 @@ static int _mt_cpufreq_pdrv_remove(struct platform_device *pdev)
 
 	FUNC_EXIT(FUNC_LV_MODULE);
 
-	return 0;
+	return;
 }
 
 static const struct dev_pm_ops _mt_cpufreq_pm_ops = {
