@@ -44,6 +44,7 @@
 #endif
 
 #include "mtk_iommu.h"
+#include <linux/of.h>
 
 #define REG_MMU_PT_BASE_ADDR			0x000
 

@@ -4,6 +4,7 @@
  * Author: Ning Li <ning.li@mediatek.com>
  */
 
+#include <linux/of.h>
 #ifndef _MTK_SMMU_V3_H_
 #define _MTK_SMMU_V3_H_
 

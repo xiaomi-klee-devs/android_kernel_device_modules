@@ -6,6 +6,7 @@
  * Copyright (c) 2023 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #ifndef _ARM_SMMU_V3_H
 #define _ARM_SMMU_V3_H
 
@@ -60,7 +61,7 @@
 #ifdef CONFIG_CMA_ALIGNMENT
 #define Q_MAX_SZ_SHIFT			(PAGE_SHIFT + CONFIG_CMA_ALIGNMENT)
 #else
-#define Q_MAX_SZ_SHIFT			(PAGE_SHIFT + MAX_ORDER)
+#define Q_MAX_SZ_SHIFT			(PAGE_SHIFT + MAX_PAGE_ORDER)
 #endif
 
 #define CMDQ_PROD_OWNED_FLAG		Q_OVERFLOW_FLAG
