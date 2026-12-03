@@ -25,6 +25,7 @@
 #include <linux/suspend.h>
 #include "mtk_low_battery_throttling.h"
 #include "mtk_dynamic_loading_throttling.h"
+#include <linux/of.h>
 
 #define POWER_UVLO_VOLT_LEVEL		2600
 #define IMAX_MAX_VALUE			5500
