@@ -23,6 +23,7 @@
 #include <tspmic_settings.h>
 #include <linux/uidgid.h>
 #include <linux/slab.h>
+#include <linux/of.h>
 
 /*=============================================================
  *Local variable definition

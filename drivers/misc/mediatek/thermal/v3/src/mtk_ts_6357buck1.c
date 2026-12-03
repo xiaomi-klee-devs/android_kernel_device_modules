@@ -23,6 +23,7 @@
 #include <linux/slab.h>
 #include <linux/mfd/mt6397/core.h>/* PMIC MFD core header */
 #include <linux/regmap.h>
+#include <linux/of.h>
 
 /*=============================================================
  *Local variable definition
