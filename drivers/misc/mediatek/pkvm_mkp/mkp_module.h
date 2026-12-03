@@ -3,6 +3,7 @@
  * Copyright (C) 2021 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #ifndef _MKP_MODULE_H_
 #define _MKP_MODULE_H_
 
