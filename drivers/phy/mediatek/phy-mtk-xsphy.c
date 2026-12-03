@@ -24,6 +24,7 @@
 #include <linux/uaccess.h>
 
 #include "phy-mtk-io.h"
+#include <linux/of.h>
 
 /* u2 phy banks */
 #define SSUSB_SIFSLV_MISC		0x000
