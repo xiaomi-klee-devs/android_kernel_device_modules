@@ -526,7 +526,7 @@ static inline int device_common_init(void)
 	}
 
 #if KERNEL_VERSION(6, 3, 0) > LINUX_VERSION_CODE
-	main_ctx.class = class_create(THIS_MODULE, "trustonic_tee");
+	main_ctx.class = class_create("trustonic_tee");
 #else
 	main_ctx.class = class_create("trustonic_tee");
 #endif
