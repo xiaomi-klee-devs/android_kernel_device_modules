@@ -54,6 +54,8 @@
 #include <asm/arch_timer.h>
 #include <linux/delay.h>
 #include <linux/version_compat_defs.h>
+#include <linux/vmalloc.h>
+#include <linux/of.h>
 #if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
 #include <mtk_heap.h>
 #include <slbc_ops.h>

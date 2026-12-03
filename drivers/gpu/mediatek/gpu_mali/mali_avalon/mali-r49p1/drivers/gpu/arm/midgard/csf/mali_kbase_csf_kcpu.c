@@ -31,6 +31,7 @@
 #include "mali_kbase_csf_util.h"
 #include <linux/export.h>
 #include <linux/version_compat_defs.h>
+#include <linux/vmalloc.h>
 
 #if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
 #include <platform/mtk_platform_common.h>

@@ -21,6 +21,8 @@
 
 #include "mali_kbase_csf_protected_memory.h"
 #include <linux/protected_memory_allocator.h>
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #if IS_ENABLED(CONFIG_OF)
 #include <linux/of_platform.h>

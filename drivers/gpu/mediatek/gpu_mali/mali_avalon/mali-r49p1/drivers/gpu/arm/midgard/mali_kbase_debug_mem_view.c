@@ -28,6 +28,7 @@
 
 #include <linux/list.h>
 #include <linux/file.h>
+#include <linux/vmalloc.h>
 
 #if IS_ENABLED(CONFIG_DEBUG_FS)
 

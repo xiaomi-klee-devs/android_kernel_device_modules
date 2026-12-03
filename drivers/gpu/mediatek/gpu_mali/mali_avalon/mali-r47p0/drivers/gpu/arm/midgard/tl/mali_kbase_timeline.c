@@ -33,6 +33,7 @@
 #include <linux/timer.h>
 #include <linux/wait.h>
 #include <linux/delay.h>
+#include <linux/vmalloc.h>
 
 /* The period of autoflush checker execution in milliseconds. */
 #define AUTOFLUSH_INTERVAL 1000 /* ms */

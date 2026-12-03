@@ -25,6 +25,7 @@
 #include "mali_kbase_config_platform.h"
 
 #include <asm/arch_timer.h>
+#include <linux/of.h>
 
 static void *enumerate_gpu_clk(struct kbase_device *kbdev, unsigned int index)
 {

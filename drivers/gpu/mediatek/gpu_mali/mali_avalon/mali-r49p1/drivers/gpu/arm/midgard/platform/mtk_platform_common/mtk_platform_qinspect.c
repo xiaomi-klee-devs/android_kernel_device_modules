@@ -20,6 +20,7 @@
 #include <csf/mali_kbase_csf.h>
 #endif
 #include <platform/mtk_platform_common/mtk_platform_qinspect.h>
+#include <linux/vmalloc.h>
 
 #if IS_ENABLED(CONFIG_MALI_CSF_SUPPORT)
 

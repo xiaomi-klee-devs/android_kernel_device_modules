@@ -23,6 +23,7 @@
 #include <mali_kbase_defs.h>
 #include <linux/clk.h>
 #include "mali_kbase_config_platform.h"
+#include <linux/of.h>
 
 #if MALI_USE_CSF
 #include <asm/arch_timer.h>

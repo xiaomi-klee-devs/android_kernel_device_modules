@@ -47,6 +47,7 @@
 #include <linux/version.h>
 #include <linux/version_compat_defs.h>
 #include <linux/wait.h>
+#include <linux/vmalloc.h>
 
 /* Explicitly include epoll header for old kernels. Not required from 4.16. */
 #if KERNEL_VERSION(4, 16, 0) > LINUX_VERSION_CODE
@@ -642,7 +643,7 @@ static __poll_t reader_poll(struct file *const file, struct poll_table_struct *c
 
 /* The file operations virtual function table */
 static const struct file_operations file_operations = { .owner = THIS_MODULE,
-							.llseek = no_llseek,
+							.llseek = noop_llseek,
 							.read = reader_read,
 							.poll = reader_poll,
 							.release = reader_release };

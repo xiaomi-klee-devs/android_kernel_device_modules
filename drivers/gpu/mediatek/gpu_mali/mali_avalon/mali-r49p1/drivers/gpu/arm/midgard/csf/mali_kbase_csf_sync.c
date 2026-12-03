@@ -24,6 +24,7 @@
 #include "mali_kbase_csf_util.h"
 #include <mali_kbase.h>
 #include <linux/version_compat_defs.h>
+#include <linux/vmalloc.h>
 
 #if IS_ENABLED(CONFIG_SYNC_FILE)
 #include "mali_kbase_sync.h"

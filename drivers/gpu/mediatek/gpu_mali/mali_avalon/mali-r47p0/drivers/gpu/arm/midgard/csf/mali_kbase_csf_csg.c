@@ -25,6 +25,7 @@
 #include <mali_kbase.h>
 #include <linux/delay.h>
 #include <backend/gpu/mali_kbase_pm_internal.h>
+#include <linux/vmalloc.h>
 
 /* Wait time to be used cumulatively for all the CSG slots.
  * Since scheduler lock is held when STATUS_UPDATE request is sent, there won't be
