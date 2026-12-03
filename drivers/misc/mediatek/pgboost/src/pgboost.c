@@ -8,6 +8,7 @@
 #include <linux/tracepoint.h>
 #include <linux/mm.h>
 #include <linux/mmzone.h>
+#include <linux/shrinker.h>
 #include <linux/cma.h>
 #include <cma.h>
 #include <linux/huge_mm.h>
@@ -1111,12 +1112,7 @@ static unsigned long pgboost_shrink_scan(struct shrinker *shrinker, struct shrin
 	return release_hold_small_pages(sc->nr_to_scan);
 }
 
-static struct shrinker pgboost_shrinker = {
-	.count_objects = pgboost_shrink_count,
-	.scan_objects = pgboost_shrink_scan,
-	.seeks = DEFAULT_SEEKS,
-	.batch = 0,
-};
+static struct shrinker *pgboost_shrinker;
 #endif
 
 /*************************************/
@@ -1221,8 +1217,15 @@ static void __init pgboost_init(void)
 
 #ifdef PGBOOST_STRATEGY_HOLD_SPG
 	/* Register shrinker */
-	if (register_shrinker(&pgboost_shrinker, "pgboost") != 0)
+	pgboost_shrinker = shrinker_alloc(0, "pgboost");
+	if (!pgboost_shrinker)
 		return;
+
+	pgboost_shrinker->count_objects = pgboost_shrink_count;
+	pgboost_shrinker->scan_objects = pgboost_shrink_scan;
+	pgboost_shrinker->seeks = DEFAULT_SEEKS;
+	pgboost_shrinker->batch = 0;
+	shrinker_register(pgboost_shrinker);
 #endif
 
 	/* Initialize & start the delayed work with periodicity */
@@ -1260,7 +1263,7 @@ static void  __exit exit_pgboost(void)
 	/* Uninitialized other hooks */
 	pgboost_disconnect_tracepoints();
 #ifdef PGBOOST_STRATEGY_HOLD_SPG
-	unregister_shrinker(&pgboost_shrinker);
+	shrinker_free(pgboost_shrinker);
 
 	/* Release hold small pages */
 	release_hold_small_pages(ULONG_MAX);
