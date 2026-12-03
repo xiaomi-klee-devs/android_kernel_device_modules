@@ -33,7 +33,7 @@
 #include <linux/uaccess.h>
 #include <linux/wait.h>
 
-#include <linux/tee_drv.h>
+#include <tee_drv.h>
 #include "optee_ffa.h"
 #include "optee_private.h"
 #include "optee_smc.h"

@@ -1,6 +1,13 @@
 # SPDX-License-Identifier: GPL-2.0
 
-subdir-ccflags-y  += -I$(srctree)/$(src)/tee
+# Device modules are built as external modules, where $(src) is already an
+# absolute path; in an in-tree build it is relative to $(srctree).
+ifneq ($(filter /%,$(src)),)
+mitee_incdir := $(src)
+else
+mitee_incdir := $(srctree)/$(src)
+endif
+subdir-ccflags-y  += -I$(mitee_incdir)/tee
 
 obj-$(CONFIG_MITEE_SUPPORT) += mitee.o
 mitee-y :=	\

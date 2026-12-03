@@ -9,7 +9,7 @@
 #include <linux/slab.h>
 #include <linux/uuid.h>
 
-#include <linux/tee_drv.h>
+#include <tee_drv.h>
 #include "optee_private.h"
 
 static int optee_ctx_match(struct tee_ioctl_version_data *ver, const void *data)

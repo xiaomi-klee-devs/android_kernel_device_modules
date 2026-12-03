@@ -12,7 +12,7 @@
 #include <linux/types.h>
 #include <linux/kernel.h>
 
-#include <linux/tee_drv.h>
+#include <tee_drv.h>
 #include "optee_bench.h"
 #include "optee_private.h"
 
