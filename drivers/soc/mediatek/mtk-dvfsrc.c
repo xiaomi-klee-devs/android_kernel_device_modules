@@ -25,6 +25,7 @@
 #define DVFSRC_PROPERTY_ENABLE
 #define CREATE_TRACE_POINTS
 #include <trace/events/mtk_qos_trace.h>
+#include <linux/of.h>
 EXPORT_TRACEPOINT_SYMBOL_GPL(mtk_pm_qos_update_request);
 /* End */
 
