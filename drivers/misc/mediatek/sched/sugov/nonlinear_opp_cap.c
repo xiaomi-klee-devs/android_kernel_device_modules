@@ -30,6 +30,8 @@
 #include <mt-plat/mtk_irq_mon.h>
 #include "eas/group.h"
 #include "sched_version_ctrl.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 #if IS_ENABLED(CONFIG_MTK_THERMAL_INTERFACE)
 #include <thermal_interface.h>
 #endif

@@ -23,6 +23,7 @@
 #include <linux/delay.h>
 #include <linux/cpufreq.h>
 #include "energy_model.h"
+#include <linux/of.h>
 
 #define __LKG_PROCFS__ 0
 #define __LKG_DEBUG__ 0

@@ -36,6 +36,7 @@
 #endif
 #define CREATE_TRACE_POINTS
 #include "sched_trace.h"
+#include <linux/of.h>
 
 MODULE_LICENSE("GPL");
 
