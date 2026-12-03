@@ -19,6 +19,7 @@
 #include "aw35615_global.h"
 
 #ifdef AW_KERNEL_VER_OVER_4_19_1
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/sched/clock.h>
 #else
@@ -31,6 +32,7 @@
 #include "PD_Types.h"
 #include "TypeC_Types.h"
 #include "sysfs_header.h"
+#include <linux/of.h>
 
 /*****************************************************************************/
 /*****************************************************************************/
@@ -100,8 +102,7 @@ AW_S32 aw_parse_dts(void)
 	node = chip->client->dev.of_node;
 
 #ifdef AW_KERNEL_VER_OVER_4_19_1
-	chip->aw35615_wakelock = wakeup_source_create("aw35615wakelock");
-	wakeup_source_add(chip->aw35615_wakelock);
+	chip->aw35615_wakelock = wakeup_source_register(NULL, "aw35615wakelock");
 #else
 	wake_lock_init(&chip->aw35615_wakelock, WAKE_LOCK_SUSPEND,
 			"aw35615wakelock");
@@ -305,8 +306,7 @@ void aw_GPIO_Cleanup(void)
 	}
 
 #ifdef AW_KERNEL_VER_OVER_4_19_1
-	wakeup_source_remove(chip->aw35615_wakelock);
-	wakeup_source_destroy(chip->aw35615_wakelock);
+	wakeup_source_unregister(chip->aw35615_wakelock);
 #else
 	wake_lock_destroy(&chip->aw35615_wakelock);
 #endif

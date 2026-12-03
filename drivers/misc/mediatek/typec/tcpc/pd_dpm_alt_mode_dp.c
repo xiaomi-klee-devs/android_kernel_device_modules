@@ -3,6 +3,7 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #if IS_ENABLED(CONFIG_USB_POWER_DELIVERY)
 #include <linux/delay.h>
 
