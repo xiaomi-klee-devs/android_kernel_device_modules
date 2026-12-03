@@ -2,6 +2,7 @@
 /*
  * Copyright (c) 2019 MediaTek Inc.
  */
+#include <linux/of.h>
 #ifndef __DEBUG_PLAT_API_H__
 #define __DEBUG_PLAT_API_H__
 

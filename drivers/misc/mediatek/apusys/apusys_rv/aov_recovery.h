@@ -5,6 +5,7 @@
 
 #ifndef __AOV_RECOVERY_H__
 #define __AOV_RECOVERY_H__
+struct platform_device;
 
 #include <linux/types.h>
 #include "apusys_core.h"

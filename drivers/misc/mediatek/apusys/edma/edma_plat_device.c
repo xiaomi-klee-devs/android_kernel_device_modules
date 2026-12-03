@@ -7,6 +7,7 @@
 
 #include "edma_cmd_hnd.h"
 #include "edma_plat_internal.h"
+#include <linux/of.h>
 
 
 static struct edma_plat_drv edma_v20_drv = {

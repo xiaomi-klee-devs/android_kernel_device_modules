@@ -20,6 +20,7 @@
 
 #include "apusys_power.h"
 #include "apusys_core.h"
+#include <linux/of.h>
 
 enum {
 	MNOC_LOG_WARN,

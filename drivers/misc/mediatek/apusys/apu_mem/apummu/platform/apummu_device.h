@@ -4,6 +4,7 @@
  */
 
 
+#include <linux/of.h>
 #ifndef __APUSYS_APUMMU_DEVICE_H__
 #define __APUSYS_APUMMU_DEVICE_H__
 

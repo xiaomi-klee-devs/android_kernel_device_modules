@@ -22,6 +22,7 @@
 
 #include "aov_rpmsg_v1.h"
 #include "aov_recovery_v1.h"
+#include <linux/of.h>
 
 #define MDW_TIMEOUT_MS (100)
 

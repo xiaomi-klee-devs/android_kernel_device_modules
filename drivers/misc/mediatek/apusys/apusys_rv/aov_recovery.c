@@ -23,6 +23,7 @@
 #include "aov_recovery.h"
 #include "apu_ipi.h"
 #include "apu_hw_sema.h"
+#include <linux/of.h>
 
 static struct mtk_apu *m_apu;
 

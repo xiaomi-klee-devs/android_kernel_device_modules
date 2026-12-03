@@ -10,6 +10,7 @@
 #include "apummu_cmn.h"
 #include "apummu_plat.h"
 #include "apummu_drv.h"
+#include <linux/of.h>
 
 int apummu_plat_init(struct platform_device *pdev)
 {

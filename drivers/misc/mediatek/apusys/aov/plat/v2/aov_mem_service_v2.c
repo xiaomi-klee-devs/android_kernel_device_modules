@@ -19,6 +19,8 @@
 #include "apusys_secure.h"
 #include "npu_scp_ipi.h"
 #include "aov_mem_service_v2.h"
+#include <linux/of.h>
+#include <linux/of_platform.h>
 
 struct aov_mem_service_ctx {
 	struct completion worker_comp;

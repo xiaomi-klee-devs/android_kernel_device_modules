@@ -2,6 +2,8 @@
 /*
  * Copyright (c) 2019 MediaTek Inc.
  */
+#include <linux/of.h>
+struct platform_device;
 #ifndef __MDLA_PLAT_API_H__
 #define __MDLA_PLAT_API_H__
 

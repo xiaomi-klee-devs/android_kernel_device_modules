@@ -5,6 +5,7 @@
 
 #ifndef APU_IPI_H
 #define APU_IPI_H
+struct platform_device;
 
 #include "mtk_apu_rpmsg.h"
 

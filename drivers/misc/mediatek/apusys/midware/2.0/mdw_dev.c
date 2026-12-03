@@ -7,6 +7,7 @@
 
 #include "mdw_cmn.h"
 #include "mdw_cmd.h"
+#include <linux/of.h>
 
 
 static void mdw_dev_clear_cmd_func(struct work_struct *wk)

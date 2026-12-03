@@ -16,6 +16,7 @@
 #include "reviser_cmn.h"
 #include "reviser_mem.h"
 #include "reviser_drv.h"
+#include <linux/vmalloc.h>
 
 static struct reviser_mem g_mem_sys;
 

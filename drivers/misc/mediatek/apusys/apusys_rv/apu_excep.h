@@ -5,6 +5,7 @@
 
 #ifndef APU_EXCEP_H
 #define APU_EXCEP_H
+struct platform_device;
 
 #define MON_PC (0x838)
 #define MON_LR (0x83c)

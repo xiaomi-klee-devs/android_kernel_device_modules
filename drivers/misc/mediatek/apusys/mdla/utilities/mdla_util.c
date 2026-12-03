@@ -16,6 +16,7 @@
 #include <utilities/mdla_profile.h>
 
 #include <platform/mdla_plat_api.h>
+#include <linux/of.h>
 
 
 struct mdla_pmu_result {

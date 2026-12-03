@@ -4,6 +4,7 @@
  */
 #ifndef __VPU_DEBUG_H__
 #define __VPU_DEBUG_H__
+struct platform_device;
 
 #include <linux/printk.h>
 #include "vpu_cmn.h"

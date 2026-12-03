@@ -9,6 +9,7 @@
 #include "apummu_cmn.h"
 #include "apummu_plat.h"
 #include "apummu_device.h"
+#include <linux/of.h>
 
 static struct apummu_plat mt6897_drv = {
 	.slb_wait_time                   = 0,

@@ -12,6 +12,7 @@
 
 #include "apu_top.h"
 #include "aputop_rpmsg.h"
+#include <linux/of.h>
 
 static struct aputop_rpmsg {
 	struct rpmsg_endpoint *ept;

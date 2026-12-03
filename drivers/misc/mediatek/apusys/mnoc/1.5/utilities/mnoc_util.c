@@ -18,6 +18,7 @@
 /* for Kernel Native SMC API */
 #include <linux/arm-smccc.h>
 #include <mtk_sip_svc.h>
+#include <linux/of.h>
 
 
 enum APUSYS_MNOC_SMC_ID {
