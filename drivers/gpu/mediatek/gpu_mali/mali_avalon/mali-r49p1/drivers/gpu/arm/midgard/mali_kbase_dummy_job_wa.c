@@ -29,6 +29,7 @@
 
 #include <linux/firmware.h>
 #include <linux/delay.h>
+#include <linux/of.h>
 
 #define DUMMY_JOB_WA_BINARY_NAME "valhall-1691526.wa"
 

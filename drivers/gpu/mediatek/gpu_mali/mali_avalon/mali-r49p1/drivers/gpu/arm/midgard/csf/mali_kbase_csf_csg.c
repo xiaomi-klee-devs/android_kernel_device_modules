@@ -25,6 +25,7 @@
 #include <mali_kbase.h>
 #include <linux/delay.h>
 #include <backend/gpu/mali_kbase_pm_internal.h>
+#include <linux/vmalloc.h>
 
 #if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
 #include <platform/mtk_platform_common.h>

@@ -40,6 +40,7 @@
 #include <linux/kernel.h>
 #include <linux/cache.h>
 #include <linux/version_compat_defs.h>
+#include <linux/vmalloc.h>
 
 #if !MALI_USE_CSF
 /**

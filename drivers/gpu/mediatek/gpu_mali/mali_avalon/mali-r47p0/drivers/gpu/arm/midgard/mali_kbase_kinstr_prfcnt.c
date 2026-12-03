@@ -38,6 +38,7 @@
 #include <linux/slab.h>
 #include <linux/version_compat_defs.h>
 #include <linux/workqueue.h>
+#include <linux/vmalloc.h>
 
 /* Explicitly include epoll header for old kernels. Not required from 4.16. */
 #if KERNEL_VERSION(4, 16, 0) > LINUX_VERSION_CODE

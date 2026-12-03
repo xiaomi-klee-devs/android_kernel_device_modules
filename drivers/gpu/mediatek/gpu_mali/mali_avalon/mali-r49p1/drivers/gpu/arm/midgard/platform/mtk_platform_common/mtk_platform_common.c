@@ -13,6 +13,7 @@
 #include <ged_dvfs.h>
 #include <ged_base.h>
 #include <ged_type.h>
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
 #include <mt-plat/aee.h>

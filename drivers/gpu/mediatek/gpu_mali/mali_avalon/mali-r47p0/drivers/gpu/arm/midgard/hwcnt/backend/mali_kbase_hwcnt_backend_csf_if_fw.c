@@ -38,6 +38,7 @@
 
 #include <linux/log2.h>
 #include "mali_kbase_ccswe.h"
+#include <linux/vmalloc.h>
 
 /* Ring buffer virtual address start at 4GB  */
 #define KBASE_HWC_CSF_RING_BUFFER_VA_START (1ull << 32)

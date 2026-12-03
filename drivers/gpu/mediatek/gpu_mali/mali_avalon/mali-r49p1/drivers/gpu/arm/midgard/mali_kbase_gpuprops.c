@@ -36,6 +36,7 @@
 #include <backend/gpu/mali_kbase_pm_internal.h>
 #include <linux/of_platform.h>
 #include <linux/moduleparam.h>
+#include <linux/of.h>
 
 #define PRIV_DATA_REGDUMP(kbdev) \
 	(((struct kbasep_gpuprops_priv_data *)((kbdev)->gpu_props.priv_data))->regdump)

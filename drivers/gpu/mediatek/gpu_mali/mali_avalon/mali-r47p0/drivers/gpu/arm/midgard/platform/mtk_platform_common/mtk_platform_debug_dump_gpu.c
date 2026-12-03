@@ -14,6 +14,7 @@
 #endif /* CONFIG_MALI_CSF_SUPPORT */
 
 #include "mtk_platform_debug.h"
+#include <linux/vmalloc.h>
 
 __attribute__((unused)) extern int mtk_debug_trylock(struct mutex *lock);
 

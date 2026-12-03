@@ -29,6 +29,7 @@
 #include <linux/pm_opp.h>
 #include <asm/div64.h>
 #include "backend/gpu/mali_kbase_clk_rate_trace_mgr.h"
+#include <linux/of.h>
 
 #ifdef CONFIG_TRACE_POWER_GPU_FREQUENCY
 #include <trace/events/power_gpu_frequency.h>

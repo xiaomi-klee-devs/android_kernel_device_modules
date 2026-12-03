@@ -23,6 +23,8 @@
 #include <coresight-priv.h>
 #include "sources/coresight_mali_sources.h"
 #include "coresight-ela600.h"
+#include <linux/platform_device.h>
+#include <linux/of.h>
 
 /* Linux Coresight framework does not support multiple sources enabled
  * at the same time.

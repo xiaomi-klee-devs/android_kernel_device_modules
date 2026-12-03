@@ -21,6 +21,7 @@
 
 #include "mali_kbase.h"
 #include "mali_kbase_regs_history_debugfs.h"
+#include <linux/vmalloc.h>
 
 #if defined(CONFIG_DEBUG_FS) && !IS_ENABLED(CONFIG_MALI_NO_MALI)
 

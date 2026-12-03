@@ -7,6 +7,7 @@
 #include <mali_kbase_defs.h>
 
 #include "mtk_platform_debug.h"
+#include <linux/vmalloc.h>
 
 #if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
 #include <platform/mtk_platform_common/mtk_platform_logbuffer.h>

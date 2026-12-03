@@ -7,6 +7,7 @@
 #include <platform/mtk_platform_common.h>
 #include <platform/mtk_platform_common/mtk_platform_gpu_idle_test.h>
 #include <backend/gpu/mali_kbase_pm_internal.h>
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_FS)
 static int mtk_debug_gpu_idle_test(struct seq_file *file, void *data)
