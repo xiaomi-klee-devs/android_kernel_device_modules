@@ -14,6 +14,7 @@
 #include <soc/mediatek/smi.h>
 #include "mtk-interconnect.h"
 #include <linux/timekeeping.h>
+#include <linux/of.h>
 
 void fmt_get_module_clock_by_name(struct mtk_vdec_fmt *fmt,
 	const char *clkName, struct clk **clk_module)
