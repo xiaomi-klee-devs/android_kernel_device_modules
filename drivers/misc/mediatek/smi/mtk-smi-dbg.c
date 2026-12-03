@@ -25,6 +25,7 @@
 #include "mtk_iommu.h"
 #include "clk-mtk.h"
 #include "mmdvfs_v3.h"
+#include <linux/of.h>
 //#include <dt-bindings/memory/mtk-smi-larb-port.h>
 #if IS_ENABLED(CONFIG_DEVICE_MODULES_ARM_SMMU_V3)
 #include <mtk-smmu-v3.h>
