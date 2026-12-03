@@ -19,7 +19,6 @@ struct dma_engine_data {
 	int engine;
 	struct platform_device *pdev;
 	void __iomem *reg_base;
-	int (*iommu_fault_handler)(struct iommu_fault *fault, void *cookie);
 };
 
 struct dma_device_res {

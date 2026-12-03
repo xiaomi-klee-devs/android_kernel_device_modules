@@ -8,7 +8,7 @@
 #include <linux/bitfield.h>
 #include <linux/bits.h>
 #include <linux/iova.h>
-#include <linux/io-pgtable-arm.h>
+#include <io-pgtable-arm.h>
 #include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/of_platform.h>
@@ -30,6 +30,7 @@
 #include "smmu_reg.h"
 
 #include "../../../iommu/arm/arm-smmu-v3/arm-smmu-v3.h"
+#include <linux/vmalloc.h>
 
 #if IS_ENABLED(CONFIG_MTK_AEE_FEATURE) && !IOMMU_BRING_UP
 #include <mt-plat/aee.h>
@@ -1055,70 +1056,33 @@ EXPORT_SYMBOL_GPL(mtk_smmu_wpreg_dump);
 // SMMU private data for Dump Page Table start
 //=====================================================
 
-/* IOPTE accessors */
-#define iopte_deref(pte, d) __va(iopte_to_paddr(pte, d))
-
-static phys_addr_t iopte_to_paddr(arm_lpae_iopte pte,
-				  struct arm_lpae_io_pgtable *data)
-{
-	u64 paddr = pte & ARM_LPAE_PTE_ADDR_MASK;
-
-	if (ARM_LPAE_GRANULE(data) < SZ_64K)
-		return paddr;
-
-	/* Rotate the packed high-order bits back to the top */
-	return (paddr | (paddr << (48 - 12))) & (ARM_LPAE_PTE_ADDR_MASK << 4);
-}
-
 static u64 arm_lpae_iova_to_iopte(struct io_pgtable_ops *ops, unsigned long iova)
 {
-	struct arm_lpae_io_pgtable *data = io_pgtable_ops_to_data(ops);
-	arm_lpae_iopte pte, *ptep = data->pgd;
-	int lvl = data->start_level;
+	phys_addr_t paddr;
 
-	do {
-		/* Valid IOPTE pointer? */
-		if (!ptep)
-			return 0;
+	if (!ops || !ops->iova_to_phys)
+		return 0;
 
-		/* Grab the IOPTE we're interested in */
-		ptep += ARM_LPAE_LVL_IDX(iova, lvl, data);
-		pte = READ_ONCE(*ptep);
-
-		/* Valid entry? */
-		if (!pte)
-			return 0;
-
-		/* Leaf entry? */
-		if (iopte_leaf(pte, lvl, data->iop.fmt))
-			goto found_translation;
-
-		/* Take it to the next level */
-		ptep = iopte_deref(pte, data);
-	} while (++lvl < ARM_LPAE_MAX_LEVELS);
-
-	/* Ran out of page tables to walk */
-	return 0;
-
-found_translation:
-	pr_info("%s, iova:0x%lx, pte:0x%llx, lvl:%d, iopte_type:%llu, fmt:%u\n",
-		__func__, iova, pte, lvl, iopte_type(pte), data->iop.fmt);
-	return pte;
+	paddr = ops->iova_to_phys(ops, iova);
+	pr_info("%s, iova:0x%lx, paddr:0x%pa\n", __func__, iova, &paddr);
+	return paddr;
 }
 
 static void arm_lpae_ops_dump(struct seq_file *s, struct io_pgtable_ops *ops)
 {
-	struct arm_lpae_io_pgtable *data = io_pgtable_ops_to_data(ops);
-	struct io_pgtable_cfg *cfg = &data->iop.cfg;
+	struct io_pgtable *iop = io_pgtable_ops_to_pgtable(ops);
+	struct io_pgtable_cfg *cfg;
+
+	if (!iop || !ops)
+		return;
+
+	cfg = &iop->cfg;
 
 	iommu_dump(s, "SMMU OPS values:\n");
+	iommu_dump(s, "ops fmt: %d\n", iop->fmt);
 	iommu_dump(s,
 		   "ops cfg: quirks 0x%lx, pgsize_bitmap 0x%lx, ias %u-bit, oas %u-bit, coherent_walk:%d\n",
 		   cfg->quirks, cfg->pgsize_bitmap, cfg->ias, cfg->oas, cfg->coherent_walk);
-	iommu_dump(s,
-		   "ops data: %d levels, 0x%zx pgd_size, %u pg_shift, %u bits_per_level, pgd @ %p\n",
-		   ARM_LPAE_MAX_LEVELS - data->start_level, ARM_LPAE_PGD_SIZE(data),
-		   ilog2(ARM_LPAE_GRANULE(data)), data->bits_per_level, data->pgd);
 }
 
 static void dump_pgtable_ops(struct seq_file *s, struct arm_smmu_master *master)
@@ -1230,8 +1194,65 @@ static void dump_ste_cd_info(struct seq_file *s,
 	cd_dump(s, ssid, cdptr);
 }
 
+/*
+ * 6.18 no longer exposes struct arm_lpae_io_pgtable nor its private
+ * helpers, so reimplement the small subset needed for the raw page
+ * table dump using only the public struct io_pgtable / io_pgtable_cfg.
+ */
+#define MTK_LPAE_MAX_LEVELS		4
+#define MTK_LPAE_PTE_TYPE_SHIFT		0
+#define MTK_LPAE_PTE_TYPE_MASK		0x3
+#define MTK_LPAE_PTE_TYPE_BLOCK		1
+#define MTK_LPAE_PTE_TYPE_PAGE		3
+#define MTK_LPAE_PTE_ADDR_MASK		GENMASK_ULL(47, 12)
+
+struct mtk_lpae_pgtable {
+	int pgd_bits;
+	int start_level;
+	int bits_per_level;
+	void *pgd;
+	enum io_pgtable_fmt fmt;
+};
+
+#define MTK_LPAE_LVL_SHIFT(l, d)					\
+	(((MTK_LPAE_MAX_LEVELS - (l)) * (d)->bits_per_level) +		\
+	 ilog2(sizeof(arm_lpae_iopte)))
+#define MTK_LPAE_PGD_IDX(l, d)						\
+	((l) == (d)->start_level ? (d)->pgd_bits - (d)->bits_per_level : 0)
+#define MTK_LPAE_BLOCK_SIZE(l, d)	(1ULL << MTK_LPAE_LVL_SHIFT(l, d))
+
+static inline bool mtk_lpae_iopte_leaf(arm_lpae_iopte pte, int lvl,
+				       enum io_pgtable_fmt fmt)
+{
+	u32 type = (pte >> MTK_LPAE_PTE_TYPE_SHIFT) & MTK_LPAE_PTE_TYPE_MASK;
+
+	if (lvl == (MTK_LPAE_MAX_LEVELS - 1) && fmt != ARM_MALI_LPAE)
+		return type == MTK_LPAE_PTE_TYPE_PAGE;
+
+	return type == MTK_LPAE_PTE_TYPE_BLOCK;
+}
+
+static inline phys_addr_t mtk_lpae_iopte_to_paddr(arm_lpae_iopte pte,
+						  struct mtk_lpae_pgtable *d)
+{
+	u64 paddr = pte & MTK_LPAE_PTE_ADDR_MASK;
+
+	if ((sizeof(arm_lpae_iopte) << d->bits_per_level) < (64 * 1024))
+		return paddr;
+
+	/* Rotate the packed high-order bits back to the top */
+	return (paddr | (paddr << (48 - 12))) &
+		(MTK_LPAE_PTE_ADDR_MASK << 4);
+}
+
+static inline void *mtk_lpae_iopte_deref(arm_lpae_iopte pte,
+					 struct mtk_lpae_pgtable *d)
+{
+	return phys_to_virt(mtk_lpae_iopte_to_paddr(pte, d));
+}
+
 static inline void pt_info_dump(struct seq_file *s,
-				struct arm_lpae_io_pgtable *data,
+				struct mtk_lpae_pgtable *data,
 				arm_lpae_iopte *ptep,
 				arm_lpae_iopte pte_s,
 				arm_lpae_iopte pte_e,
@@ -1243,13 +1264,13 @@ static inline void pt_info_dump(struct seq_file *s,
 	iommu_dump(s,
 		   "ptep:%pa pte:0x%llx ~ 0x%llx iova:0x%llx ~ 0x%llx -> pa:0x%llx ~ 0x%llx pgsize:0x%llx count:%llu\n",
 		   &ptep, pte_s, pte_e, iova_s, (iova_e + pgsize -1),
-		   iopte_to_paddr(pte_s, data),
-		   (iopte_to_paddr(pte_e, data) + pgsize -1),
+		   mtk_lpae_iopte_to_paddr(pte_s, data),
+		   (mtk_lpae_iopte_to_paddr(pte_e, data) + pgsize -1),
 		   pgsize, pgcount);
 }
 
 static void __ptdump(struct seq_file *s, arm_lpae_iopte *ptep, int lvl, u64 va,
-		     struct arm_lpae_io_pgtable *data)
+		     struct mtk_lpae_pgtable *data)
 {
 	arm_lpae_iopte pte, *ptep_next;
 	u64 i, entry_num, pgsize, pgcount = 0, tmp_va = 0;
@@ -1261,8 +1282,8 @@ static void __ptdump(struct seq_file *s, arm_lpae_iopte *ptep, int lvl, u64 va,
 	u64 iova_s = 0;
 	u64 iova_e = 0;
 
-	entry_num = 1 << (data->bits_per_level + ARM_LPAE_PGD_IDX(lvl, data));
-	pgsize = ARM_LPAE_BLOCK_SIZE(lvl, data);
+	entry_num = 1 << (data->bits_per_level + MTK_LPAE_PGD_IDX(lvl, data));
+	pgsize = MTK_LPAE_BLOCK_SIZE(lvl, data);
 
 	iommu_dump(s, "ptep:%pa lvl:%d va:0x%llx pgsize:0x%llx entry_num:%llu\n",
 		   &ptep, lvl, va, pgsize, entry_num);
@@ -1272,12 +1293,12 @@ static void __ptdump(struct seq_file *s, arm_lpae_iopte *ptep, int lvl, u64 va,
 		if (!pte)
 			goto ptdump_reset_continue;
 
-		tmp_va = va | (i << ARM_LPAE_LVL_SHIFT(lvl, data));
+		tmp_va = va | (i << MTK_LPAE_LVL_SHIFT(lvl, data));
 
-		if (iopte_leaf(pte, lvl, data->iop.fmt)) {
+		if (mtk_lpae_iopte_leaf(pte, lvl, data->fmt)) {
 #ifdef SMMU_PTDUMP_RAW
 			iommu_dump(s, "ptep:%pa pte_raw:0x%llx iova:0x%llx -> pa:0x%llx pgsize:0x%llx\n",
-				   &ptep, pte, tmp_va, iopte_to_paddr(pte, data), pgsize);
+				   &ptep, pte, tmp_va, mtk_lpae_iopte_to_paddr(pte, data), pgsize);
 #endif
 			if (pte_s == 0) {
 				pte_s = pte;
@@ -1333,7 +1354,7 @@ ptdump_reset:
 			continue;
 		}
 
-		ptep_next = iopte_deref(pte, data);
+		ptep_next = mtk_lpae_iopte_deref(pte, data);
 		__ptdump(s, ptep_next, lvl + 1, tmp_va, data);
 	}
 }
@@ -1342,9 +1363,10 @@ static void ptdump(struct seq_file *s,
 		   struct arm_smmu_domain *domain,
 		   void *pgd, int stage, u32 ssid)
 {
-	struct arm_lpae_io_pgtable *data, data_sva;
-	int levels, va_bits, bits_per_level;
+	struct mtk_lpae_pgtable data, data_sva;
+	int levels, va_bits, bits_per_level, pg_shift;
 	struct io_pgtable_ops *ops;
+	struct io_pgtable *iop;
 	arm_lpae_iopte *ptep = pgd;
 
 	iommu_dump(s, "SMMU dump page table for stage %d, ssid 0x%x:\n",
@@ -1352,22 +1374,35 @@ static void ptdump(struct seq_file *s,
 
 	if (stage == 1 && !ssid) {
 		ops = domain->pgtbl_ops;
-		data = io_pgtable_ops_to_data(ops);
+		iop = io_pgtable_ops_to_pgtable(ops);
+
+		pg_shift = __ffs(iop->cfg.pgsize_bitmap);
+		bits_per_level = pg_shift - ilog2(sizeof(arm_lpae_iopte));
+		va_bits = iop->cfg.ias - pg_shift;
+		levels = DIV_ROUND_UP(va_bits, bits_per_level);
+
+		memset(&data, 0, sizeof(data));
+		data.start_level = MTK_LPAE_MAX_LEVELS - levels;
+		data.pgd_bits = va_bits - (bits_per_level * (levels - 1));
+		data.bits_per_level = bits_per_level;
+		data.pgd = pgd;
+		data.fmt = iop->fmt;
 	} else {
 		va_bits = VA_BITS - PAGE_SHIFT;
 		bits_per_level = PAGE_SHIFT - ilog2(sizeof(arm_lpae_iopte));
 		levels = DIV_ROUND_UP(va_bits, bits_per_level);
 
 		memset(&data_sva, 0, sizeof(data_sva));
-		data_sva.start_level = ARM_LPAE_MAX_LEVELS - levels;
+		data_sva.start_level = MTK_LPAE_MAX_LEVELS - levels;
 		data_sva.pgd_bits = va_bits - (bits_per_level * (levels - 1));
 		data_sva.bits_per_level = bits_per_level;
 		data_sva.pgd = pgd;
+		data_sva.fmt = (stage == 2) ? ARM_64_LPAE_S2 : ARM_64_LPAE_S1;
 
-		data = &data_sva;
+		data = data_sva;
 	}
 
-	__ptdump(s, ptep, data->start_level, 0, data);
+	__ptdump(s, ptep, data.start_level, 0, &data);
 }
 
 static void dump_io_pgtable_s1(struct seq_file *s,
