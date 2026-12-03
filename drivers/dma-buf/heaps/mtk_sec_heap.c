@@ -39,6 +39,7 @@
 #include "mtk_iommu.h"
 #include "mtk-smmu-v3.h"
 #include "iommu_pseudo.h"
+#include <linux/of.h>
 
 #define LOW_ORDER_GFP (GFP_HIGHUSER | __GFP_ZERO | __GFP_COMP)
 #define MID_ORDER_GFP (LOW_ORDER_GFP | __GFP_NOWARN)
