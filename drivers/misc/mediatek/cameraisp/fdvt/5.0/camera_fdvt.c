@@ -91,6 +91,7 @@ static unsigned long __read_mostly tracing_mark_write_addr;
 #include <linux/module.h>
 #include <linux/kernel.h>
 #include <linux/init.h>
+#include <linux/of.h>
 //#include"../../../smi/smi_debug.h"
 
 #if IS_ENABLED(CONFIG_COMPAT)
@@ -4215,7 +4216,7 @@ EXIT:
 /*****************************************************************************
  * Called when the device is being detached from the driver
  *****************************************************************************/
-static signed int FDVT_remove(struct platform_device *pDev)
+static void FDVT_remove(struct platform_device *pDev)
 {
 	/*struct resource *pRes;*/
 	signed int IrqNum;
@@ -4270,7 +4271,7 @@ static signed int FDVT_remove(struct platform_device *pDev)
 	class_destroy(pFDVTClass);
 	pFDVTClass = NULL;
 	/*  */
-	return 0;
+	return;
 }
 
 /*****************************************************************************

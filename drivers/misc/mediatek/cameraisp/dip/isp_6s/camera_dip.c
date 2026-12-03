@@ -128,6 +128,7 @@ int get_cnt;
 #endif
 
 #include "camera_dip.h"
+#include <linux/of.h>
 
 /*  */
 #ifndef MTRUE
@@ -7554,7 +7555,7 @@ EXIT:
 /**************************************************************
  * Called when the device is being detached from the driver
  **************************************************************/
-static signed int DIP_remove(struct platform_device *pDev)
+static void DIP_remove(struct platform_device *pDev)
 {
 	/*    struct resource *pRes;*/
 	signed int IrqNum;
@@ -7579,7 +7580,7 @@ static signed int DIP_remove(struct platform_device *pDev)
 	class_destroy(pIspClass);
 	pIspClass = NULL;
 	/*  */
-	return 0;
+	return;
 }
 
 static signed int DIP_suspend(

@@ -58,6 +58,7 @@ static u32 PMQoS_BW_value[ISP_PASS1_PATH_TYPE_AMOUNT][_rt_dma_max_];
 #endif
 
 #include <cmdq_helper_ext.h>
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_COMPAT)
 /* 64 bit */
@@ -13145,7 +13146,7 @@ static signed int ISP_probe(struct platform_device *pDev)
 /*******************************************************************************
  * Called when the device is     being detached from     the     driver
  ******************************************************************************/
-static signed int ISP_remove(struct platform_device *pDev)
+static void ISP_remove(struct platform_device *pDev)
 {
 	signed int IrqNum;
 	/*      */
@@ -13174,7 +13175,7 @@ static signed int ISP_remove(struct platform_device *pDev)
 	pIspClass = NULL;
 	/*      */
 	log_inf("-");
-	return 0;
+	return;
 }
 
 /*******************************************************************************

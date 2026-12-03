@@ -64,6 +64,7 @@
 #include <linux/init.h>
 
 #include "linux/soc/mediatek/mtk-cmdq-ext.h"
+#include <linux/of.h>
 
 #define DPE_USE_GCE
 
@@ -3725,7 +3726,7 @@ EXIT:
 /******************************************************************************
  * Called when the device is being detached from the driver
  ******************************************************************************/
-static signed int DPE_remove(struct platform_device *pDev)
+static void DPE_remove(struct platform_device *pDev)
 {
 	/*struct resource *pRes;*/
 	signed int IrqNum;
@@ -3750,7 +3751,7 @@ static signed int DPE_remove(struct platform_device *pDev)
 	class_destroy(pDPEClass);
 	pDPEClass = NULL;
 	/*  */
-	return 0;
+	return;
 }
 
 /******************************************************************************

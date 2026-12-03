@@ -25,6 +25,7 @@
 
 #include <linux/pm_qos.h>
 #include <dt-bindings/interconnect/mtk,mmqos.h>
+#include <linux/of.h>
 
 #define MyTag "[ISP]"
 
