@@ -26,6 +26,9 @@
 //#include <linux/interconnect-provider.h>
 #include "mtk-interconnect.h"
 #include "vcodec_bw.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
+#include <linux/vmalloc.h>
 
 //#define VDEC_PRINT_DTS_INFO
 #if DEC_EMI_BW

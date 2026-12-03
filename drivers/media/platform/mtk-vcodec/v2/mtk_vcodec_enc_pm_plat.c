@@ -16,6 +16,8 @@
 #include "mtk_vcodec_util.h"
 #include "mtk_vcu.h"
 #include "venc_drv_if.h"
+#include <linux/vmalloc.h>
+#include <linux/of.h>
 
 #define USE_GCE 0
 #if ENC_DVFS

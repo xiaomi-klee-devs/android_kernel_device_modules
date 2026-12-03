@@ -19,6 +19,7 @@
 #include "mtk_vcodec_util.h"
 #include "mtk_vcu.h"
 #include "vdec_drv_if.h"
+#include <linux/of.h>
 
 #ifdef CONFIG_MTK_PSEUDO_M4U
 #include <mach/mt_iommu.h>

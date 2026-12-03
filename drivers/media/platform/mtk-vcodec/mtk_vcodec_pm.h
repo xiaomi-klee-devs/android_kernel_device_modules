@@ -4,6 +4,7 @@
  * Author: Tiffany Lin <tiffany.lin@mediatek.com>
  */
 
+#include <linux/of.h>
 #ifndef _MTK_VCODEC_PM_H_
 #define _MTK_VCODEC_PM_H_
 

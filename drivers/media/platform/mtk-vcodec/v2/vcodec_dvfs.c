@@ -20,6 +20,7 @@
 #include "mtk_vcodec_drv.h"
 #include "vcp_feature_define.h"
 #include "pf_ctrl.h"
+#include <linux/vmalloc.h>
 
 struct vcodec_inst *get_inst(struct mtk_vcodec_ctx *ctx)
 {

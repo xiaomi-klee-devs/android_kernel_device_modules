@@ -19,6 +19,7 @@
 #include <linux/time.h>
 #include <linux/ktime.h>
 #include "mtk_vcodec_drv.h"
+#include <linux/vmalloc.h>
 
 #define WP_SCENARIO 6
 
