@@ -4,6 +4,7 @@
 // Copyright (c) 2023 MediaTek Inc.
 //
 
+#include <linux/of.h>
 #ifndef VIRTIO_SND_BTCVSD_H
 #define VIRTIO_SND_BTCVSD_H
 

@@ -7,6 +7,7 @@
 #include <sound/pcm_params.h>
 
 #include "virtio_card.h"
+#include <linux/vmalloc.h>
 
 /**
  * struct virtio_pcm_msg - VirtIO I/O message.
