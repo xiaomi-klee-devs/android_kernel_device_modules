@@ -48,7 +48,7 @@ static bool is_in_game;
 static int ppm_main_suspend(struct device *dev);
 static int ppm_main_resume(struct device *dev);
 static int ppm_main_pdrv_probe(struct platform_device *pdev);
-static int ppm_main_pdrv_remove(struct platform_device *pdev);
+static void ppm_main_pdrv_remove(struct platform_device *pdev);
 
 /*==============================================================*/
 /* Global variables                                             */
