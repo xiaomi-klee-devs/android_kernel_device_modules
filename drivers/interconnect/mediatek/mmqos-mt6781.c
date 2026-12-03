@@ -9,6 +9,8 @@
 #include <linux/module.h>
 #include <linux/of_platform.h>
 #include "mmqos-mtk.h"
+#include <linux/platform_device.h>
+#include <linux/of.h>
 static const struct mtk_node_desc node_descs_mt6781[] = {
 	DEFINE_MNODE(common0, SLAVE_COMMON(0), 0, false, 0x0, MMQOS_NO_LINK),
 	DEFINE_MNODE(common0_port0, MASTER_COMMON_PORT(0, 0), 0, false, 0x1, SLAVE_COMMON(0)),

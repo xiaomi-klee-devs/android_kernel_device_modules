@@ -3,6 +3,7 @@
  * Copyright (c) 2019 MediaTek Inc.
  * Author: Ming-Fan Chen <ming-fan.chen@mediatek.com>
  */
+#include <linux/of.h>
 #ifndef MMQOS_MTK_C
 #define MMQOS_MTK_C
 
