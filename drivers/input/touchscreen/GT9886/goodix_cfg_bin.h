@@ -17,6 +17,7 @@
  * General Public License for more details.
  *
  */
+#include <linux/of.h>
 #ifndef _GOODIX_CFG_BIN_H_
 #define _GOODIX_CFG_BIN_H_
 

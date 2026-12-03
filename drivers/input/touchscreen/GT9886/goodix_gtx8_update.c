@@ -18,6 +18,7 @@
 #include "goodix_ts_core.h"
 #include "goodix_cfg_bin.h"
 #include "goodix_default_fw.h"
+#include <linux/vmalloc.h>
 
 #define TAG_FWU ""
 
@@ -1273,7 +1274,7 @@ static ssize_t goodix_sysfs_fwsize_store(struct goodix_ext_module *module,
 }
 
 static ssize_t goodix_sysfs_fwimage_store(struct file *file,
-		struct kobject *kobj, struct bin_attribute *attr,
+		struct kobject *kobj, const struct bin_attribute *attr,
 		char *buf, loff_t pos, size_t count)
 {
 	struct fw_update_ctrl *fw_ctrl;
@@ -1414,7 +1415,7 @@ static int goodix_fw_update_init(struct goodix_ts_core *core_data,
 
 	/* find a valid firmware image name */
 	if (ts_bdata && ts_bdata->fw_name)
-		strlcpy(fwu_ctrl->fw_name, ts_bdata->fw_name,
+		strscpy(fwu_ctrl->fw_name, ts_bdata->fw_name,
 				sizeof(fwu_ctrl->fw_name));
 	else {
 		if (gt9886_find_touch_node == 1) {
