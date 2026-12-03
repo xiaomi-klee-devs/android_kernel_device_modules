@@ -20,6 +20,8 @@
 #include <dt-bindings/pinctrl/mt65xx.h>
 
 #include "pinctrl-paris.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 /* Custom pinconf parameters */
 #define MTK_PIN_CONFIG_TDSEL	(PIN_CONFIG_END + 1)

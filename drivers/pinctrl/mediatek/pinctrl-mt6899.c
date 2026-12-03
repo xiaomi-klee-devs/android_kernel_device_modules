@@ -8,6 +8,8 @@
 #include <linux/module.h>
 #include "pinctrl-mtk-mt6899.h"
 #include "pinctrl-paris.h"
+#include <linux/platform_device.h>
+#include <linux/of.h>
 
 /* MT6899 have multiple bases to program pin configuration listed as the below:
  * GPIO_BASE: 0x10005000

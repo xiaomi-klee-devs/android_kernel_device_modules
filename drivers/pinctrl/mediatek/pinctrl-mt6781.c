@@ -7,6 +7,8 @@
 
 #include "pinctrl-mtk-mt6781.h"
 #include "pinctrl-paris.h"
+#include <linux/platform_device.h>
+#include <linux/of.h>
 
 /* MT6781 have multiple bases to program pin configuration listed as the below:
  * gpio:0x10005000, iocfg_lt:0x10002000, iocfg_lm:0x10002200, iocfg_lb:0x10002400,
