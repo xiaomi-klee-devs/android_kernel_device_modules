@@ -48,6 +48,7 @@
 #include <ged_gpu_bm.h>
 #endif /* MTK_GPU_BM_2 */
 #include <ged_dcs.h>
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_DEVICE_MODULES_DRM_MEDIATEK)
 #include "mtk_drm_arr.h"

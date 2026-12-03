@@ -33,6 +33,7 @@
 #include "ged_eb.h"
 #include "ged_dcs.h"
 #include "ged_async.h"
+#include <linux/of.h>
 
 #if defined(MTK_GPU_BM_2)
 #include <gpu_bm.h>

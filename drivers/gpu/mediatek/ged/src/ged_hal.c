@@ -14,6 +14,11 @@
 #include <linux/proc_fs.h>
 #include <linux/seq_file.h>
 #include <linux/fb.h>
+
+#ifndef FB_EVENT_BLANK
+/* FB_EVENT_BLANK was removed from linux/fb.h in Linux 6.18. */
+#define FB_EVENT_BLANK 0x02
+#endif
 #include <mt-plat/mtk_gpu_utility.h>
 #if defined(CONFIG_MTK_GPUFREQ_V2)
 #include <ged_gpufreq_v2.h>
@@ -30,6 +35,7 @@
 #include "ged_global.h"
 #include "ged_dcs.h"
 #include "ged_eb.h"
+#include <linux/vmalloc.h>
 #if defined(MTK_GPU_SLC_POLICY)
 #include "ged_gpu_slc.h"
 #endif /* MTK_GPU_SLC_POLICY */
