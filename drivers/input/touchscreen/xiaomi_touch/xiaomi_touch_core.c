@@ -10,7 +10,7 @@
 #include <linux/types.h>
 #include <linux/input.h>
 #include <linux/math64.h>
-#include <asm/unaligned.h>
+#include <linux/unaligned.h>
 #include <net/sock.h>
 #include <net/netlink.h>
 #include "xiaomi_touch_common.h"

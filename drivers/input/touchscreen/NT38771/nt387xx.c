@@ -26,7 +26,7 @@
 #include <linux/gpio/consumer.h>
 #include <linux/of_irq.h>
 #include <linux/pinctrl/consumer.h>
-#include <asm/unaligned.h>
+#include <linux/unaligned.h>
 /*P16 code for HQFEAT-89815 by liaoxianguo at 2025/4/1 start*/
 #include <uapi/linux/sched/types.h>
 /*P16 code for HQFEAT-89815 by liaoxianguo at 2025/4/1 end*/
