@@ -26,6 +26,8 @@
 #include <mt-plat/aee.h>
 #include "sda.h"
 #include "dbg_error_flag.h"
+#include <linux/of.h>
+#include <linux/of_platform.h>
 
 struct DBG_ERROR_FLAG_DESC dbg_error_flag_desc[DBG_ERROR_FLAG_TOTAL] = {
 	[VLP_TRACE_HALT_IRQ] = {

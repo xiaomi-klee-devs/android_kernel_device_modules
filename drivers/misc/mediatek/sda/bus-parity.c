@@ -26,6 +26,7 @@
 #include <mt-plat/aee.h>
 #include "sda.h"
 #include "dbg_error_flag.h"
+#include <linux/of.h>
 
 #define MCU_BP_IRQ_TRIGGER_THRESHOLD	(2)
 #define INFRA_BP_IRQ_TRIGGER_THRESHOLD	(2)

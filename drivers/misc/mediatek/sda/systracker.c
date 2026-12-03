@@ -27,6 +27,7 @@
 #include <linux/unistd.h>
 #include <mt-plat/aee.h>
 #include "sda.h"
+#include <linux/of.h>
 
 /* bits in BUS_DBG_CON, show the irq flags */
 #define AR_1ST_TIMEOUT_IRQ_FLAG     (1 << 8)
