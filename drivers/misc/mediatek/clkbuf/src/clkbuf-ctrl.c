@@ -17,6 +17,7 @@
 #include "clkbuf-ctrl.h"
 #include "clkbuf-pmic.h"
 #include "srclken.h"
+#include <linux/vmalloc.h>
 
 static bool _inited;
 
