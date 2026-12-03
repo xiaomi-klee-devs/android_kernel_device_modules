@@ -15,6 +15,7 @@
 #include <media/v4l2-mem2mem.h>
 #include <media/videobuf2-dma-contig.h>
 #include <linux/iommu.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/delay.h>
 #include <linux/suspend.h>
@@ -30,6 +31,7 @@
 #include "vdec_drv_if.h"
 /* SMMU related header file */
 #include "mtk-smmu-v3.h"
+#include <linux/platform_device.h>
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_VCP_SUPPORT)
 #include "vcp_status.h"
 #endif
@@ -129,7 +131,7 @@ static int fops_vcodec_open(struct file *file)
 	ctx->id = dev->id_counter;
 	v4l2_fh_init(&ctx->fh, video_devdata(file));
 	file->private_data = &ctx->fh;
-	v4l2_fh_add(&ctx->fh);
+	v4l2_fh_add(&ctx->fh, file);
 	INIT_LIST_HEAD(&ctx->list);
 	ctx->dev = dev;
 	ctx->dev_ctx = &dev->dev_ctx;
@@ -245,7 +247,7 @@ err_load_fw:
 err_m2m_ctx_init:
 	v4l2_ctrl_handler_free(&ctx->ctrl_hdl);
 err_ctrls_setup:
-	v4l2_fh_del(&ctx->fh);
+	v4l2_fh_del(&ctx->fh, file);
 	v4l2_fh_exit(&ctx->fh);
 	kfree(ctx->dec_flush_buf);
 	kfree(ctx);
@@ -290,7 +292,7 @@ static int fops_vcodec_release(struct file *file)
 	mutex_unlock(&ctx->worker_lock);
 	mtk_vcodec_dec_release(ctx);
 
-	v4l2_fh_del(&ctx->fh);
+	v4l2_fh_del(&ctx->fh, file);
 	v4l2_fh_exit(&ctx->fh);
 	v4l2_ctrl_handler_free(&ctx->ctrl_hdl);
 #if ENABLE_FENCE
@@ -673,7 +675,7 @@ static int mtk_vcodec_dec_probe(struct platform_device *pdev)
 			devm_kzalloc(dev->smmu_dev, sizeof(*pdev->dev.dma_parms), GFP_KERNEL);
 	}
 	if (pdev->dev.dma_parms) {
-		ret = dma_set_max_seg_size(dev->smmu_dev, (unsigned int)DMA_BIT_MASK(34));
+		dma_set_max_seg_size(dev->smmu_dev, (unsigned int)DMA_BIT_MASK(34)); ret = 0;
 		if (ret)
 			dev_info(&pdev->dev, "Failed to set DMA segment size\n");
 	}
@@ -784,7 +786,7 @@ static const struct of_device_id mtk_vcodec_match[] = {
 
 MODULE_DEVICE_TABLE(of, mtk_vcodec_match);
 
-static int mtk_vcodec_dec_remove(struct platform_device *pdev)
+static void mtk_vcodec_dec_remove(struct platform_device *pdev)
 {
 	struct mtk_vcodec_dev *dev = platform_get_drvdata(pdev);
 
@@ -815,7 +817,7 @@ static int mtk_vcodec_dec_remove(struct platform_device *pdev)
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_VCP_SUPPORT)
 	vdec_vcp_remove(dev);
 #endif
-	return 0;
+	return;
 }
 
 static const struct dev_pm_ops mtk_vcodec_dec_pm_ops = {

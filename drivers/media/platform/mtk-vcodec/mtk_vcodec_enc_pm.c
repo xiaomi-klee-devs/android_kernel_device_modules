@@ -22,6 +22,7 @@
 #include "mtk-smi-dbg.h"
 
 #include <mtk_iommu.h>
+#include <linux/of.h>
 
 #ifdef CONFIG_MTK_PSEUDO_M4U
 #include <mach/mt_iommu.h>

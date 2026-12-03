@@ -25,6 +25,8 @@
 #include "vdec_drv_if.h"
 #include "venc_drv_if.h"
 #include "group.h"
+#include <linux/of.h>
+#include <linux/vmalloc.h>
 
 #define LOG_PARAM_INFO_SIZE 64
 #define MAX_SUPPORTED_LOG_PARAMS_COUNT 12
