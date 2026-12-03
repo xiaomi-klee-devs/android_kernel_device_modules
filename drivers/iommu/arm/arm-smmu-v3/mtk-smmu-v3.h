@@ -10,6 +10,7 @@
 #include <linux/iommu.h>
 #include <linux/io-pgtable.h>
 #include <linux/of_device.h>
+#include <linux/of_platform.h>
 #include <linux/interrupt.h>
 #include <linux/suspend.h>
 #include <soc/mediatek/smi.h>
@@ -563,7 +564,7 @@ struct mtk_smmu_fault_param {
 struct mtk_iommu_fault_event {
 	struct mtk_smmu_fault_param mtk_fault_param[SMMU_TFM_TYPE_NUM][SMMU_TBU_CNT_MAX];
 	struct mtk_smmu_fault_param *first_fault_param;
-	struct iommu_fault_event fault_evt;
+	struct iommu_fault fault_evt;
 };
 
 struct mtk_smmu_ops {
