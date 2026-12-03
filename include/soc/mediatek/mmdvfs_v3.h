@@ -5,6 +5,7 @@
 
 #ifndef MTK_MMDVFS_V3_H
 #define MTK_MMDVFS_V3_H
+struct platform_device;
 
 #include <linux/clk-provider.h>
 
