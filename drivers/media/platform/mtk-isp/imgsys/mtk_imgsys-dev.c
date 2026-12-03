@@ -18,6 +18,7 @@
 #include "mtk_header_desc.h"
 #include "mtk_imgsys-requesttrack.h"
 #include "mtk_imgsys-trace.h"
+#include <linux/vmalloc.h>
 
 struct fd_kva_list_t fd_kva_info_list = {
 	.mymutex = __MUTEX_INITIALIZER(fd_kva_info_list.mymutex),

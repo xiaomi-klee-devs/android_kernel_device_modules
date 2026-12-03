@@ -20,6 +20,7 @@
 #include "./../mtk_imgsys-engine.h"
 #include "mtk_imgsys-me.h"
 #include "iommu_debug.h"
+#include <linux/of.h>
 
 #ifdef WPE_TF_DUMP_7S_1
 #include <dt-bindings/memory/mt6985-larb-port.h>

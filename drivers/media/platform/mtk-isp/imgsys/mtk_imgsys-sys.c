@@ -27,6 +27,7 @@
 #include "mtk_imgsys-trace.h"
 #include "mtk-hcp_kernelfence.h"
 #include "mtk_imgsys-engine.h"
+#include <linux/vmalloc.h>
 
 #if MTK_CM4_SUPPORT
 #include <linux/remoteproc/mtk_scp.h>
