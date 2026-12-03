@@ -13,6 +13,7 @@
 #include "btif_pub.h"
 #include "btif_priv.h"
 #include "mtk_btif.h"
+#include <linux/of.h>
 
 #define BTIF_USER_ID "btif_driver"
 
