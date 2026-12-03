@@ -15,6 +15,7 @@
 #include <linux/interrupt.h>
 #include <linux/io.h>
 #include <linux/platform_device.h>
+#include <linux/of.h>
 
 #define I2C_ID_NAME "ocp2131"
 
