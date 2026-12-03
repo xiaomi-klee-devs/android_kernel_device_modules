@@ -12,6 +12,7 @@
 #include <linux/of_device.h>
 
 #include "mbraink_v6989.h"
+#include <linux/of.h>
 
 static ssize_t mbraink_platform_info_show(struct device *dev,
 								struct device_attribute *attr,
@@ -84,7 +85,7 @@ static int mbraink_v6989_probe(struct platform_device *pdev)
 }
 
 
-static int mbraink_v6989_remove(struct platform_device *pdev)
+static void mbraink_v6989_remove(struct platform_device *pdev)
 {
 	struct device *mbraink_v6989_device = &pdev->dev;
 
@@ -95,7 +96,7 @@ static int mbraink_v6989_remove(struct platform_device *pdev)
 	mbraink_v6989_power_deinit();
 	mbraink_v6989_gpu_deinit();
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id mtk_mbraink_v6989_of_ids[] = {

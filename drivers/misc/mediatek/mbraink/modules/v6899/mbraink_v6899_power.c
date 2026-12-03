@@ -16,6 +16,7 @@
 #include "mbraink_v6899_power.h"
 
 #include <scp_mbrain_dbg.h>
+#include <linux/vmalloc.h>
 
 #if IS_ENABLED(CONFIG_DEVICE_MODULES_SPMI_MTK_PMIF)
 #include <spmi-mtk.h>
