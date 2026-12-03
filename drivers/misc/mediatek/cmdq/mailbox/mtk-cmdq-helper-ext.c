@@ -26,6 +26,7 @@
 #include "vcp.h"
 #include "vcp_status.h"
 #include "vcp_reg.h"
+#include <linux/of.h>
 #if IS_ENABLED(CONFIG_VHOST_CMDQ)
 #include "cmdq.h"
 #endif

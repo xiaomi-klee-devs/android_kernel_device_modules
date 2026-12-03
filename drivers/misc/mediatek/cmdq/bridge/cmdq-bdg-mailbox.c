@@ -19,6 +19,8 @@
 #include <mmprofile.h>
 
 #include "cmdq-bdg.h"
+#include <linux/platform_device.h>
+#include <linux/of.h>
 #if IS_ENABLED(CONFIG_MTK_CMDQ_V3)
 #include "cmdq_helper_ext.h"
 #endif
@@ -1091,9 +1093,9 @@ static int cmdq_bdg_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int cmdq_bdg_remove(struct platform_device *pdev)
+static void cmdq_bdg_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static const struct of_device_id cmdq_bdg_of_ids[] = {

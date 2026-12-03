@@ -24,6 +24,9 @@
 #include "cmdq_sec_mtee.h"
 #endif
 #include "cmdq_sec_pkvm.h"
+#include <linux/of.h>
+#include <linux/of_platform.h>
+#include <linux/platform_device.h>
 
 #ifdef CMDQ_GP_SUPPORT
 #include "cmdq-sec-gp.h"
@@ -2018,12 +2021,12 @@ cmdq_sec_probe_mtee_end:
 	return 0;
 }
 
-static int cmdq_sec_remove(struct platform_device *pdev)
+static void cmdq_sec_remove(struct platform_device *pdev)
 {
 	struct cmdq_sec *cmdq = platform_get_drvdata(pdev);
 
 	mbox_controller_unregister(&cmdq->mbox);
-	return 0;
+	return;
 }
 
 static struct platform_driver cmdq_sec_drv = {
