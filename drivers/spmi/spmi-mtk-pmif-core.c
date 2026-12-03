@@ -18,6 +18,7 @@
 #include "mt-plat/mtk_ccci_common.h"
 #include <mtk-spmi-pmic-debug.h>
 #include "spmi-mtk.h"
+#include <linux/of.h>
 #if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
 #include <mt-plat/aee.h>
 #endif
