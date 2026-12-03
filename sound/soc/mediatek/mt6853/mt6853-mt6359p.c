@@ -24,6 +24,8 @@
 #include "../../codecs/mt6359p-accdet.h"
 #endif
 #include "../common/mtk-sp-spk-amp.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 /*
  * if need additional control for the ext spk amp that is connected
@@ -200,7 +202,7 @@ static int mt6853_mt6359p_i2s_hw_params(struct snd_pcm_substream *substream,
 	unsigned int rate = params_rate(params);
 	unsigned int mclk_fs_ratio = 128;
 	unsigned int mclk_fs = rate * mclk_fs_ratio;
-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
 
 	return snd_soc_dai_set_sysclk(cpu_dai,
 				      0, mclk_fs, SND_SOC_CLOCK_OUT);
@@ -1072,7 +1074,7 @@ static struct snd_soc_dai_link mt6853_mt6359p_dai_links[] = {
 	},
 	{
 		.name = "I2S0",
-		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
+		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBC_CFC
 			| SND_SOC_DAIFMT_GATED,
 		.ops = &mt6853_mt6359p_i2s_ops,
 		.no_pcm = 1,
@@ -1084,7 +1086,7 @@ static struct snd_soc_dai_link mt6853_mt6359p_dai_links[] = {
 	},
 	{
 		.name = "I2S1",
-		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
+		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBC_CFC
 			| SND_SOC_DAIFMT_GATED,
 		.ops = &mt6853_mt6359p_i2s_ops,
 		.no_pcm = 1,
@@ -1095,7 +1097,7 @@ static struct snd_soc_dai_link mt6853_mt6359p_dai_links[] = {
 	},
 	{
 		.name = "I2S2",
-		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
+		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBC_CFC
 			| SND_SOC_DAIFMT_GATED,
 		.ops = &mt6853_mt6359p_i2s_ops,
 		.no_pcm = 1,
@@ -1106,7 +1108,7 @@ static struct snd_soc_dai_link mt6853_mt6359p_dai_links[] = {
 	},
 	{
 		.name = "I2S3",
-		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
+		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBC_CFC
 			| SND_SOC_DAIFMT_GATED,
 		.ops = &mt6853_mt6359p_i2s_ops,
 		.no_pcm = 1,
@@ -1118,7 +1120,7 @@ static struct snd_soc_dai_link mt6853_mt6359p_dai_links[] = {
 	},
 	{
 		.name = "I2S5",
-		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
+		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBC_CFC
 			| SND_SOC_DAIFMT_GATED,
 		.ops = &mt6853_mt6359p_i2s_ops,
 		.no_pcm = 1,
