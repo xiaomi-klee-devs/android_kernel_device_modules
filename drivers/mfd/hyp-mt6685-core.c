@@ -10,6 +10,7 @@
 #include <linux/regmap.h>
 #include <linux/spmi.h>
 #include "hyp-spmi.h"
+#include <linux/of.h>
 
 extern int pmic_spmi_device_add(struct pmic_core *core, char sid);
 

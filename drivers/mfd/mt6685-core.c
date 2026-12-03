@@ -11,6 +11,7 @@
 #include <linux/of_platform.h>
 #include <linux/regmap.h>
 #include <linux/spmi.h>
+#include <linux/of.h>
 
 static const struct mfd_cell mt6685_devs[] = {
 	{
