@@ -34,6 +34,7 @@
 #include <gpueb_common.h>
 #include <ghpm_wrapper.h>
 #include <mtk_gpu_utility.h>
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_MTK_PBM)
 #include <mtk_pbm_gpu_cb.h>
