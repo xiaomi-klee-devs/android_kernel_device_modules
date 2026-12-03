@@ -25,6 +25,7 @@
 #include "mtk_flp_def.h"
 #include "aol_buf_list.h"
 #include "conap_platform_data.h"
+#include <linux/vmalloc.h>
 
 /*******************************************************************************/
 /*                             D A T A   T Y P E S                             */
