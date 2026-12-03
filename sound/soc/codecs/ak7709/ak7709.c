@@ -35,6 +35,7 @@
 
 #include "ak7709.h"
 #include "ak7709_dsp_code.h"
+#include <linux/of.h>
 #ifdef AK7709_IO_CONTROL
 #include "ak7709ctl.h"
 #endif
@@ -51456,7 +51457,7 @@ static int mt_akm_tdm_snd_hw_params(struct snd_pcm_substream *substream,
 
 		ret = snd_soc_dai_set_fmt(dai,
 					  SND_SOC_DAIFMT_DSP_A |
-					  SND_SOC_DAIFMT_CBS_CFS |
+					  SND_SOC_DAIFMT_CBC_CFC |
 					  SND_SOC_DAIFMT_NB_NF);
 		if (ret != 0) {
 			dev_info(priv->dev, "%s(): Failed to set %s's fmt: err:%d\n", __func__, dai->name, ret);
@@ -51643,11 +51644,11 @@ static int ak7709_set_dai_fmt(struct snd_soc_dai *dai, unsigned int fmt)
 
 	/* set master/slave audio interface */
 	switch (fmt & SND_SOC_DAIFMT_MASTER_MASK) {
-	case SND_SOC_DAIFMT_CBS_CFS:
+	case SND_SOC_DAIFMT_CBC_CFC:
 		msnbit = AK7709_MSN_SLAVE;
 		ak7709->master[portNo] = 0;
 		break;
-	case SND_SOC_DAIFMT_CBM_CFM:
+	case SND_SOC_DAIFMT_CBP_CFP:
 		msnbit = AK7709_MSN_MASTER;
 		ak7709->master[portNo] = 1;
 		break;
