@@ -49,6 +49,7 @@
 #endif
 
 #include "mtk_iommu.h"
+#include <linux/of.h>
 
 #define REG_MMU_PT_BASE_ADDR			0x000
 #define MMU_PT_ADDR_MASK			GENMASK(31, 7)
@@ -3039,7 +3040,7 @@ out_runtime_disable:
 	return ret;
 }
 
-static int mtk_iommu_remove(struct platform_device *pdev)
+static void mtk_iommu_remove(struct platform_device *pdev)
 {
 	struct mtk_iommu_data *data = platform_get_drvdata(pdev);
 #ifndef CONFIG_ARM64
@@ -3068,7 +3069,7 @@ static int mtk_iommu_remove(struct platform_device *pdev)
 			arm_iommu_release_mapping(mtk_mapping);
 	}
 #endif
-	return 0;
+	return;
 }
 
 static int __maybe_unused mtk_iommu_runtime_suspend(struct device *dev)

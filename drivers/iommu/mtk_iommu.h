@@ -4,6 +4,7 @@
  * Author: Honghui Zhang <honghui.zhang@mediatek.com>
  */
 
+#include <linux/of.h>
 #ifndef _MTK_IOMMU_H_
 #define _MTK_IOMMU_H_
 
