@@ -3,6 +3,7 @@
  * Copyright (c) 2022 MediaTek Inc.
  * Author: Kuan-Hsin Lee <Kuan-Hsin.Lee@mediatek.com>
  */
+#include <linux/of.h>
 #ifndef __CLK_CTRL_H
 #define __CLK_CTRL_H
 
