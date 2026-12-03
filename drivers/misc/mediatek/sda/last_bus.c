@@ -28,6 +28,7 @@
 #include "sda.h"
 #include "dbg_error_flag.h"
 #include "last_bus.h"
+#include <linux/of.h>
 
 static struct cfg_lastbus my_cfg_lastbus;
 static char dump_buf[DUMP_BUFF_SIZE];
