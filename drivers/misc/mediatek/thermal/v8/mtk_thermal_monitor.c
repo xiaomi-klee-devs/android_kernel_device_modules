@@ -713,7 +713,7 @@ static int _mtkthermal_tz_read(struct seq_file *m, void *v)
 			int ma_len = 0;
 			int fake_temp = 0;
 
-			tzdata = tz->devdata;
+			tzdata = thermal_zone_device_priv(tz);
 			if (!tzdata) {
 				THRML_ERROR_LOG("%s null tzdata\n", __func__);
 				return -ENODEV;
@@ -782,7 +782,7 @@ static ssize_t _mtkthermal_tz_write
 
 			struct mtk_thermal_tz_data *tzdata = NULL;
 
-			tzdata = tz->devdata;
+			tzdata = thermal_zone_device_priv(tz);
 			if (!tzdata) {
 				THRML_ERROR_LOG("%s null tzdata\n", __func__);
 				return -EINVAL;
@@ -841,7 +841,7 @@ static ssize_t _mtkthermal_tz_write
 			/* only accept for[-275000, max positive value of int]*/
 			struct mtk_thermal_tz_data *tzdata = NULL;
 
-			tzdata = tz->devdata;
+			tzdata = thermal_zone_device_priv(tz);
 			if (!tzdata) {
 				THRML_ERROR_LOG("%s null tzdata\n", __func__);
 				return -EINVAL;
@@ -1395,12 +1395,12 @@ static int mtk_thermal_get_trip_temp(struct thermal_zone_device *tz, int trip_id
 {
 	struct mtk_thermal_tz_data *tzdata = NULL;
 
-	if ((tz == NULL) || (tz->devdata == NULL)) {
+	if ((tz == NULL) || (thermal_zone_device_priv(tz) == NULL)) {
 		WARN_ON_ONCE(1);
 		return -1;
 	}
 
-	tzdata = tz->devdata;
+	tzdata = thermal_zone_device_priv(tz);
 
 	if (trip_id < tzdata->num_trip  && tzdata->trips != NULL) {
 		*temp = tzdata->trips[trip_id].temperature;
@@ -1553,7 +1553,7 @@ void mtk_thermal_zone_device_unregister_wrapper(struct thermal_zone_device *tz)
 
 	strscpy(type, tz->type, sizeof(type) - 1);
 
-	tzdata = (struct mtk_thermal_tz_data *)tz->devdata;
+	tzdata = (struct mtk_thermal_tz_data *)thermal_zone_device_priv(tz);
 
 	mutex_lock(&MTM_TZ_PROC_DIR_LOCK);
 	/* delete the proc file entry from proc */
@@ -1746,7 +1746,7 @@ static int mtk_cooling_wrapper_set_cur_state
 
 			if (cur_state > 0) {
 				THRML_LOG("[.set_cur_state] tz:%p devdata:%p\n",
-					mcdata->tz, mcdata->tz->devdata);
+					mcdata->tz, thermal_zone_device_priv(mcdata->tz));
 
 				if (mcdata->tz)
 					last_temp = mcdata->tz->temperature;
