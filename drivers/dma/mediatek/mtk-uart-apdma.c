@@ -29,6 +29,7 @@
 
 #include "../virt-dma.h"
 #include "../../tty/serial/8250/8250.h"
+#include <linux/of.h>
 
 /* The default number of virtual channel */
 #define MTK_UART_APDMA_NR_VCHANS	8
