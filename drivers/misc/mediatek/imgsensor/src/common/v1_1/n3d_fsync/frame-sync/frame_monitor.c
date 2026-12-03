@@ -4,6 +4,7 @@
  */
 
 #include "frame_monitor.h"
+#include <linux/of.h>
 
 
 #ifndef FS_UT

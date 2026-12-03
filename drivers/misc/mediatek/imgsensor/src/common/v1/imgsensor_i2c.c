@@ -6,6 +6,7 @@
 #include "imgsensor_common.h"
 #include "imgsensor_i2c.h"
 #include <linux/ratelimit.h>
+#include <linux/of.h>
 
 struct IMGSENSOR_I2C gi2c;
 

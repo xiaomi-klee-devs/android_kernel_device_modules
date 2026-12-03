@@ -3,6 +3,7 @@
  * Copyright (c) 2015 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #ifndef __PLATFORM_COMMON_H__
 #define __PLATFORM_COMMON_H__
 
