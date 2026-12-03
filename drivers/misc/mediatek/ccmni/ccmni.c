@@ -47,6 +47,7 @@
 #include "ccci_debug.h"
 #include "ccci_core.h"
 #include "rps_perf.h"
+#include <net/gro.h>
 #if defined(CCMNI_MET_DEBUG)
 #include <mt-plat/met_drv.h>
 #endif
@@ -277,13 +278,13 @@ static inline unsigned int napi_gro_list_flush(struct ccmni_instance *ccmni)
 	unsigned int rx_count;
 
 	napi = ccmni->napi;
-	rx_count = napi->rx_count;
+	rx_count = napi->gro.rx_count;
 
 	napi_gro_flush(napi, false);
-	if (napi->rx_count) {
-		netif_receive_skb_list(&napi->rx_list);
-		INIT_LIST_HEAD(&napi->rx_list);
-		napi->rx_count = 0;
+	if (napi->gro.rx_count) {
+		netif_receive_skb_list(&napi->gro.rx_list);
+		INIT_LIST_HEAD(&napi->gro.rx_list);
+		napi->gro.rx_count = 0;
 	}
 
 	return rx_count;
