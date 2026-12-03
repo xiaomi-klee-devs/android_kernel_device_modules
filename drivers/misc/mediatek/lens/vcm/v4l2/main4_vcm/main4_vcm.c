@@ -10,6 +10,7 @@
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-device.h>
 #include <media/v4l2-subdev.h>
+#include <linux/of.h>
 
 #define DRIVER_NAME "main4_vcm"
 #define MAIN4_VCM_I2C_SLAVE_ADDR 0x18
