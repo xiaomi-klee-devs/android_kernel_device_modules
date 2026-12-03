@@ -13,6 +13,7 @@
 #include "mtk_idle_fs/mtk_idle_sysfs.h"
 #include "mtk_lp_dts.h"
 #include "mtk_idle_internal.h"
+#include <linux/of.h>
 #define NF_SPM_USER_USAGE_STRUCT	2
 
 DEFINE_SPINLOCK(spm_resource_desc_update_lock);
