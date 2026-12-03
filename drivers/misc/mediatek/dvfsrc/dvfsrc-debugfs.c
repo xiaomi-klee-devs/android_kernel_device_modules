@@ -13,6 +13,7 @@
 #include <linux/platform_device.h>
 #include <linux/soc/mediatek/mtk_sip_svc.h>
 #include <linux/seq_file.h>
+#include <linux/of.h>
 
 static struct dentry *mtk_dvfsrc_dir;
 static struct mtk_dvfsrc_dbgfs *dvfsrc_golbal;
@@ -148,10 +149,10 @@ static int mtk_dvfsrc_debugfs_probe(struct platform_device *pdev)
 }
 
 
-static int mtk_dvfsrc_debugfs_remove(struct platform_device *pdev)
+static void mtk_dvfsrc_debugfs_remove(struct platform_device *pdev)
 {
 	 debugfs_remove_recursive(mtk_dvfsrc_dir);
-	return 0;
+	return;
 }
 
 static const int mt6991_regs[] = {
