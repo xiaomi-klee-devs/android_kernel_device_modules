@@ -11,6 +11,7 @@
  * option) any later version.
  */
 
+#include <linux/of.h>
 #ifndef __AW87XXX_MONITOR_H__
 #define __AW87XXX_MONITOR_H__
 
