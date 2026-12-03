@@ -7,6 +7,7 @@
  */
 #ifndef FP_DRIVER_H
 #define FP_DRIVER_H
+struct platform_device;
 
 /**************************debug******************************/
 #define DEBUG

@@ -13,6 +13,8 @@
 #include <linux/rtc.h>
 #include <linux/time.h>
 #include <linux/timekeeping.h>
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #define WAKELOCK_HOLD_TIME 2000	/* in ms */
 #define FP_UNLOCK_REJECTION_TIMEOUT (WAKELOCK_HOLD_TIME - 500) /*ms*/
@@ -655,7 +657,7 @@ err_power:
 	return status;
 }
 
-static int fp_remove(struct platform_device *driver_device)
+static void fp_remove(struct platform_device *driver_device)
 {
 	struct fp_device *fp_dev = &fp;
 
@@ -700,7 +702,7 @@ static int fp_remove(struct platform_device *driver_device)
 	fp_power_off(fp_dev);
 	fp_dev->driver_device = NULL;
 	FUNC_EXIT();
-	return 0;
+	return;
 }
 
 static const struct of_device_id fp_of_match[] = {
