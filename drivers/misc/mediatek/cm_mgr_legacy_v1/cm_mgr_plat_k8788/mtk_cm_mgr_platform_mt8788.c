@@ -194,7 +194,8 @@ static void cm_mgr_cpu_frequency_tracer(void *ignore, unsigned int frequency,
 
 	if (policy) {
 		prev_freq_idx[cluster] = cpufreq_frequency_table_target(
-			policy, frequency, CPUFREQ_RELATION_L);
+			policy, frequency, policy->min, policy->max,
+			CPUFREQ_RELATION_L);
 		prev_freq[cluster] = frequency;
 		if (cm_mgr_use_cpu_to_dram_map)
 			cm_mgr_update_dram_by_cpu_opp(prev_freq_idx[CM_MGR_CPU_CLUSTER - 1]);
