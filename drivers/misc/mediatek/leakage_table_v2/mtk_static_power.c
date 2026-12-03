@@ -16,6 +16,7 @@
 #include <linux/proc_fs.h>
 #include "mtk_spower_data.h"
 #include "mtk_common_static_power.h"
+#include <linux/of.h>
 
 #define SP_TAG     "[Power/spower] "
 #define SPOWER_LOG_NONE		0
