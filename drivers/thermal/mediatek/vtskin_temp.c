@@ -9,6 +9,7 @@
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/of_platform.h>
+#include <linux/platform_device.h>
 #include <linux/regmap.h>
 #include <linux/slab.h>
 #include <linux/thermal.h>
@@ -18,7 +19,7 @@
 
 static int __vtskin_get_temp(struct thermal_zone_device *tz, int *temp)
 {
-	struct vtskin_temp_tz *skin_tz = (struct vtskin_temp_tz *)tz->devdata;
+	struct vtskin_temp_tz *skin_tz = (struct vtskin_temp_tz *)thermal_zone_device_priv(tz);
 	struct vtskin_data *skin_data = skin_tz->skin_data;
 	struct vtskin_tz_param *skin_param = skin_data->params;
 	struct thermal_zone_device *tzd;
@@ -111,7 +112,7 @@ static int __vtskin_get_temp(struct thermal_zone_device *tz, int *temp)
 
 static int vtskin_get_temp(struct thermal_zone_device *tz, int *temp)
 {
-	struct vtskin_temp_tz *skin_tz = (struct vtskin_temp_tz *)tz->devdata;
+	struct vtskin_temp_tz *skin_tz = (struct vtskin_temp_tz *)thermal_zone_device_priv(tz);
 	struct vtskin_data *skin_data = skin_tz->skin_data;
 	int ret;
 
