@@ -13,6 +13,7 @@
 #include <linux/slab.h>
 
 #include <leds-mtk.h>
+#include <linux/of.h>
 
 #undef pr_fmt
 #define pr_fmt(fmt) KBUILD_MODNAME " %s(%d) :" fmt, __func__, __LINE__
