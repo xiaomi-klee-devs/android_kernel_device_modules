@@ -17,6 +17,8 @@
 #include <sound/soc.h>
 
 #include "mtk-base-afe.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #define BTCVSD_SND_NAME "mtk-btcvsd-snd"
 #define AUDIO_BTCVSD_MBLOCK_MEMORY_KEY "mediatek,me_audio_btcvsd"
