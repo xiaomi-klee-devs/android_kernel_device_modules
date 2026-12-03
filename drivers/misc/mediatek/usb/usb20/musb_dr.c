@@ -13,6 +13,7 @@
 #include <musb_dr.h>
 #include <musb_host.h>
 #include <musb_gadget.h>
+#include <linux/platform_device.h>
 #if IS_ENABLED(CONFIG_DEBUG_FS)
 #include <musb_debug.h>
 #endif
