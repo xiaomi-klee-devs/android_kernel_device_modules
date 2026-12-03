@@ -22,6 +22,7 @@
 
 #define CREATE_TRACE_POINTS
 #include "timer-mediatek-trace.h"
+#include <linux/of.h>
 
 #define TIMER_CLK_EVT           (1)
 #define TIMER_CLK_SRC           (2)
