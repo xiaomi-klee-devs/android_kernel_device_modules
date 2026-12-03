@@ -21,6 +21,7 @@
 #include "main.h"
 #include "11n.h"
 #include "wmm.h"
+#include <linux/vmalloc.h>
 
 static char *reg_alpha2;
 module_param(reg_alpha2, charp, 0);

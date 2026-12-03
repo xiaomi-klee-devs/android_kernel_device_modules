@@ -2,6 +2,7 @@
  * Copyright (c) 2023 MediaTek Inc.
  */
 #include <linux/bitops.h>
+#include <linux/of.h>
 
 /* SGMII subsystem config registers
  * Register to auto-negotiation restart
