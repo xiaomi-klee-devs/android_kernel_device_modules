@@ -102,13 +102,20 @@ const int desc_to_ipi_type(struct irq_desc *desc)
 #else
 const int desc_to_ipi_type(struct irq_desc *desc)
 {
-	struct irq_desc **ipi_desc = ipi_desc_get();
-	int nr_ipi = nr_ipi_get();
-	int i = 0;
+	int temp_irq = 0;
+	int num = 0;
+	struct irq_desc *temp_desc;
 
-	for (i = 0; i < nr_ipi; i++)
-		if (ipi_desc[i] == desc)
-			return i;
+	for_each_irq_desc(temp_irq, temp_desc) {
+		if (temp_desc->action && temp_desc->action->name) {
+			if (!strcmp(temp_desc->action->name, "IPI")) {
+				if (temp_desc == desc)
+					return num;
+				else
+					num++;
+			}
+		}
+	}
 	return -1;
 }
 #endif
