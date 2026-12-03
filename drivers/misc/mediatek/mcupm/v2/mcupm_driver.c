@@ -15,6 +15,7 @@
 #include "mcupm_ipi_id.h"
 #include "mcupm_ipi_table.h"
 #include "mcupm_timesync.h"
+#include <linux/platform_device.h>
 
 #if IS_ENABLED(CONFIG_OF_RESERVED_MEM)
 #include <linux/of_reserved_mem.h>
@@ -631,11 +632,11 @@ static int mcupm_device_probe(struct platform_device *pdev)
 
 	return 0;
 }
-static int mcupm_device_remove(struct platform_device *pdev)
+static void mcupm_device_remove(struct platform_device *pdev)
 {
 	//Todo implement remove ipi interface and memory
 	mcupm_plt_module_exit();
-	return 0;
+	return;
 }
 
 #if IS_ENABLED(CONFIG_PM)
