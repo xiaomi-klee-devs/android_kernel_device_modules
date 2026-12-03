@@ -24,8 +24,10 @@
 #ifdef ULTRA_PCM_DUMP
 #include "mtk-scp-ultra_dump.h"
 #endif
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include "mtk-scp-ultra.h"
+#include <linux/of.h>
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_SCP_SUPPORT)
 #include "scp.h"
 #endif
