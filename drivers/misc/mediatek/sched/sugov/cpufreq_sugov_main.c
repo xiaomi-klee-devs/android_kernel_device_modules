@@ -40,6 +40,7 @@
 
 #define CREATE_TRACE_POINTS
 #include "sugov_trace.h"
+#include <linux/of.h>
 
 #define IOWAIT_BOOST_MIN	(SCHED_CAPACITY_SCALE / 8)
 #define DEFAULT_RUNNABLE_BOOST	true

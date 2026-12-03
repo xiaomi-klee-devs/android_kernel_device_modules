@@ -30,6 +30,8 @@
 
 #include <mt-plat/mtk_irq_mon.h>
 #include "arch.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 MODULE_LICENSE("GPL");
 
 #define CORE_PAUSE_OUT		0
