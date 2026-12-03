@@ -7,6 +7,7 @@
 
 #include "conn_md_log.h"
 #include "conn_md_dump.h"
+#include <linux/vmalloc.h>
 
 struct conn_md_dmp_msg_log *conn_md_dmp_init(void)
 {
