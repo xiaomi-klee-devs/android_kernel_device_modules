@@ -33,6 +33,7 @@
 
 #include "flashlight-core.h"
 #include "flashlight-dt.h"
+#include <linux/of.h>
 /* define device tree */
 /* TODO: modify temp device tree name */
 #ifndef AW3644_DTNAME_I2C
@@ -947,7 +948,7 @@ static int aw3644_probe(struct platform_device *dev)
 	return 0;
 }
 
-static int aw3644_remove(struct platform_device *dev)
+static void aw3644_remove(struct platform_device *dev)
 {
 	pr_debug("Remove start.\n");
 
@@ -955,7 +956,7 @@ static int aw3644_remove(struct platform_device *dev)
 
 	pr_debug("Remove done.\n");
 
-	return 0;
+	return;
 }
 
 #ifdef CONFIG_OF
