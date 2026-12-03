@@ -29,6 +29,7 @@
 #include <linux/time.h>
 #include <linux/sched.h>
 #include <uapi/linux/sched/types.h>
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_AUTO) && IS_ENABLED(CONFIG_DRM_MTK_R2Y)
 #include "mtk_disp_ccorr.h"
@@ -1223,14 +1224,14 @@ error_dev_init:
 	return ret;
 }
 
-static int disp_gamma_remove(struct platform_device *pdev)
+static void disp_gamma_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_gamma *priv = dev_get_drvdata(&pdev->dev);
 
 	component_del(&pdev->dev, &mtk_disp_gamma_component_ops);
 	mtk_ddp_comp_pm_disable(&priv->ddp_comp);
 
-	return 0;
+	return;
 }
 
 struct mtk_disp_gamma_data legacy_driver_data = {

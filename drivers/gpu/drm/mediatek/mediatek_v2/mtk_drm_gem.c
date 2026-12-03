@@ -34,6 +34,7 @@
 #include "../mml/mtk-mml-drm-adaptor.h"
 #include "../mml/mtk-mml-driver.h"
 #include <linux/of_platform.h>
+#include <linux/vmalloc.h>
 
 static const struct drm_gem_object_funcs mtk_drm_gem_object_funcs = {
 	.free = mtk_drm_gem_free_object,

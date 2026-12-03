@@ -20,6 +20,7 @@
 #include "mtk_disp_pq_helper.h"
 #include "mtk_drm_trace.h"
 #include "mtk_drm_mmp.h"
+#include <linux/of.h>
 
 #define DISP_CHIST_COLOR_FORMAT 0x3ff
 /* channel 0~3 has 256 bins, 4~6 has 128 bins */
@@ -1366,13 +1367,13 @@ error_dev_init:
 	return ret;
 }
 
-static int disp_chist_remove(struct platform_device *pdev)
+static void disp_chist_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_chist *priv = dev_get_drvdata(&pdev->dev);
 
 	component_del(&pdev->dev, &mtk_disp_chist_component_ops);
 	mtk_ddp_comp_pm_disable(&priv->ddp_comp);
-	return 0;
+	return;
 }
 
 static const struct mtk_disp_chist_data mt6983_chist_driver_data = {

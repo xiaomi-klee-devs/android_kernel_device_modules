@@ -23,6 +23,7 @@
 #include "mtk_drm_drv.h"
 #include "mtk_disp_rsz.h"
 #include "platform/mtk_drm_platform.h"
+#include <linux/of.h>
 
 #define DISP_REG_RSZ_ENABLE (0x000)
 #define FLD_RSZ_RST REG_FLD_MSB_LSB(16, 16)
@@ -1171,14 +1172,14 @@ static int mtk_disp_rsz_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int mtk_disp_rsz_remove(struct platform_device *pdev)
+static void mtk_disp_rsz_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_rsz *priv = dev_get_drvdata(&pdev->dev);
 
 	component_del(&pdev->dev, &mtk_disp_rsz_component_ops);
 	mtk_ddp_comp_pm_disable(&priv->ddp_comp);
 
-	return 0;
+	return;
 }
 
 static const struct mtk_disp_rsz_data mt6768_rsz_driver_data = {

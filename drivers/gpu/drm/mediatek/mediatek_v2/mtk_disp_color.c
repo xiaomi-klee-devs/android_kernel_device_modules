@@ -27,6 +27,7 @@
 #include "mtk_disp_ccorr.h"
 #include "mtk_disp_pq_helper.h"
 #include "mtk_debug.h"
+#include <linux/of.h>
 
 #define UNUSED(expr) (void)(expr)
 

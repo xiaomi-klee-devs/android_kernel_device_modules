@@ -20,6 +20,7 @@
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_drv.h"
 #include "mtk_dump.h"
+#include <linux/of.h>
 
 #define DISP_REG_SPLITTER_CTL 0x00
 #define SPLITTER_ENABLE BIT(0)
@@ -228,14 +229,14 @@ static int mtk_disp_splitter_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int mtk_disp_splitter_remove(struct platform_device *pdev)
+static void mtk_disp_splitter_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_splitter *priv = dev_get_drvdata(&pdev->dev);
 
 	component_del(&pdev->dev, &mtk_disp_splitter_component_ops);
 	mtk_ddp_comp_pm_disable(&priv->ddp_comp);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id mtk_disp_splitter_driver_dt_match[] = {

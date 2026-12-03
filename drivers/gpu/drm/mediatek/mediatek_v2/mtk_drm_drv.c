@@ -123,6 +123,9 @@
 #include "mtk_disp_bdg.h"
 
 #include "mtk_disp_vdisp_ao.h"
+#include <linux/vmalloc.h>
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_AUTO)
 #include "mtk_drm_auto/mtk_drm_crtc_auto.h"

@@ -6,6 +6,8 @@
 #include "mtk_disp_tdshp.h"
 #include "mtk_disp_pq_helper.h"
 #include "mtk_disp_aal.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
  /*******************************/
  /* field definition */

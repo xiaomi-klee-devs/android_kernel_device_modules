@@ -43,6 +43,7 @@
 #include "slbc_ops.h"
 #include "../mml/mtk-mml.h"
 #include <soc/mediatek/smi.h>
+#include <linux/of.h>
 
 int mtk_dprec_mmp_dump_ovl_layer(struct mtk_plane_state *plane_state);
 
@@ -4206,9 +4207,6 @@ static int mtk_ovl_exdma_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *hand
 
 		mtk_ovl_exdma_stash_config(comp, handle);
 		mtk_ovl_replace_bootup_mva(comp, handle, params, fb_info);
-		if (priv->data->mmsys_id == MMSYS_MT6989 ||
-			priv->data->mmsys_id == MMSYS_MT6991)
-			iommu_dev_disable_feature(comp->dev, IOMMU_DEV_FEAT_BYPASS_S1);
 		break;
 	}
 	case BACKUP_INFO_CMP: {
@@ -5183,14 +5181,14 @@ static int mtk_disp_ovl_exdma_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int mtk_disp_ovl_exdma_remove(struct platform_device *pdev)
+static void mtk_disp_ovl_exdma_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_ovl_exdma *priv = dev_get_drvdata(&pdev->dev);
 
 	component_del(&pdev->dev, &mtk_disp_ovl_exdma_component_ops);
 	mtk_ddp_comp_pm_disable(&priv->ddp_comp);
 
-	return 0;
+	return;
 }
 
 static const struct exdma_compress_info compr_info_mt6991 = {

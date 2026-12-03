@@ -25,6 +25,7 @@
 #include "mtk_disp_pq_helper.h"
 #include "mtk_disp_gamma.h"
 #include "mtk_disp_chist.h"
+#include <linux/of.h>
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_AUTO) && IS_ENABLED(CONFIG_DRM_MTK_R2Y)
 #include "mtk_disp_ccorr.h"
 #endif
@@ -900,14 +901,14 @@ error_dev_init:
 	return ret;
 }
 
-static int disp_dither_remove(struct platform_device *pdev)
+static void disp_dither_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_dither *priv = dev_get_drvdata(&pdev->dev);
 
 	component_del(&pdev->dev, &mtk_disp_dither_component_ops);
 	mtk_ddp_comp_pm_disable(&priv->ddp_comp);
 
-	return 0;
+	return;
 }
 
 static const struct mtk_disp_dither_data mt6768_dither_driver_data = {

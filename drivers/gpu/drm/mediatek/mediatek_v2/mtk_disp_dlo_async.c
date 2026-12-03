@@ -15,6 +15,7 @@
 #include "mtk_dump.h"
 #include "mtk_rect.h"
 #include "mtk_drm_drv.h"
+#include <linux/of.h>
 
 #define DISP_REG_OVL_DL_OUT_RELAY0_SIZE 0x26C
 
@@ -185,14 +186,14 @@ static int mtk_disp_dlo_async_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int mtk_disp_dlo_async_remove(struct platform_device *pdev)
+static void mtk_disp_dlo_async_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_dlo_async *priv = dev_get_drvdata(&pdev->dev);
 
 	component_del(&pdev->dev, &mtk_disp_dlo_async_component_ops);
 	mtk_ddp_comp_pm_disable(&priv->ddp_comp);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id mtk_disp_dlo_async_driver_dt_match[] = {

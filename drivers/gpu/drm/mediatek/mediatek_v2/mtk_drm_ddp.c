@@ -30,6 +30,8 @@
 #include "mtk_disp_pq_helper.h"
 #include "platform/mtk_drm_platform.h"
 #include "mtk_drm_trace.h"
+#include <linux/vmalloc.h>
+#include <linux/of.h>
 
 #ifdef CONFIG_MTK_SMI_EXT
 #include "smi_public.h"
@@ -39823,9 +39825,9 @@ SKIP_OVLSYS_CONFIG:
 	return 0;
 }
 
-static int mtk_ddp_remove(struct platform_device *pdev)
+static void mtk_ddp_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static const struct of_device_id ddp_driver_dt_match[] = {
