@@ -1463,7 +1463,7 @@ static int sy6541_register_irq(struct sy6541_device *bq)
 {
 	int ret = 0;
 
-	ret = devm_gpio_request(bq->dev, bq->irq_gpio, dev_name(bq->dev));
+	ret = devm_gpio_request_one(bq->dev, bq->irq_gpio, GPIOF_IN, dev_name(bq->dev));
 	if (ret < 0) {
 		mca_log_err(" %s failed to master request gpio\n", bq->log_tag);
 		return -1;
@@ -1494,7 +1494,7 @@ static int sy6541_init_gpio(struct sy6541_device *bq)
 	if (bq->cp_role != SC8581_MASTER)
 		return ret;
 
-	ret = devm_gpio_request(bq->dev, bq->nlpm_gpio, dev_name(bq->dev));
+	ret = devm_gpio_request_one(bq->dev, bq->nlpm_gpio, GPIOF_IN, dev_name(bq->dev));
 	if (ret)
 		mca_log_err("%s unable to request nlpm gpio [%d]\n", bq->log_tag, bq->nlpm_gpio);
 	else {
@@ -1617,7 +1617,7 @@ static int sy6541_charger_is_writeable(struct power_supply *psy,
 static int sy6541_psy_register(struct sy6541_device *bq)
 {
     bq->psy_cfg.drv_data = bq;
-    bq->psy_cfg.of_node = bq->dev->of_node;
+    bq->psy_cfg.fwnode = dev_fwnode(bq->dev);
 
     bq->psy_desc.name = sy6541_psy_name[bq->cp_role];
 
