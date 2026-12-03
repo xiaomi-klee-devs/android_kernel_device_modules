@@ -13,6 +13,7 @@
 #include <ged_log.h>
 #include "ged_tracepoint.h"
 #include "ged_eb.h"
+#include <linux/of.h>
 
 #if defined(CONFIG_MTK_GPUFREQ_V2)
 #include <ged_gpufreq_v2.h>
