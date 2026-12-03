@@ -6,6 +6,7 @@
 #include <linux/of_device.h>
 
 #include "mnoc_plat_internal.h"
+#include <linux/of.h>
 
 static unsigned int mt6873_vcore_bw_opp[] = {
 	10200, /* 4266 Mhz -> 0.725v */

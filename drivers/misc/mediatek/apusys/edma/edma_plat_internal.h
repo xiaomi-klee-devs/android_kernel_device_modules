@@ -2,6 +2,7 @@
 /*
  * Copyright (c) 2019 MediaTek Inc.
  */
+#include <linux/of.h>
 #ifndef __EDMA_PLAT_INTERNAL_H__
 #define __EDMA_PLAT_INTERNAL_H__
 

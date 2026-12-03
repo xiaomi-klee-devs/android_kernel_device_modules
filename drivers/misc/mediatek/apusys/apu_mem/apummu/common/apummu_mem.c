@@ -18,6 +18,7 @@
 #include "apummu_mem.h"
 #include "apummu_import.h"
 #include "apummu_mem_def.h"
+#include <linux/vmalloc.h>
 
 static struct apummu_mem *g_mem_sys;
 static uint32_t general_SLB_attempt_cnt;

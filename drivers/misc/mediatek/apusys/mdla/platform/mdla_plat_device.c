@@ -9,6 +9,7 @@
 #include <utilities/mdla_debug.h>
 
 #include "mdla_plat_internal.h"
+#include <linux/of.h>
 
 
 static struct mdla_plat_drv mt6779_drv = {

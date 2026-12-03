@@ -7,6 +7,7 @@
 #include <linux/timer.h>
 #include <linux/workqueue.h>
 #include <linux/of_device.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/sched/clock.h>
 #include <linux/slab.h>
@@ -23,6 +24,7 @@
 #include <utilities/mdla_util.h>
 #include <utilities/mdla_debug.h>
 #include <utilities/mdla_profile.h>
+#include <linux/platform_device.h>
 
 #define get_pwr_id(core_id) (MDLA0 + core_id)
 

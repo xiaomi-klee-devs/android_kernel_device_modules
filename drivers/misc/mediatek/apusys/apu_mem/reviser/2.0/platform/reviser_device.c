@@ -8,6 +8,7 @@
 #include "reviser_cmn.h"
 #include "reviser_plat.h"
 #include "reviser_device.h"
+#include <linux/of.h>
 
 static struct reviser_plat mt6893_drv = {
 	.init					= reviser_v1_0_init,

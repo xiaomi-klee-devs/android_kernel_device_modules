@@ -22,6 +22,7 @@
 #include "apu_rpc.h"
 #include "apu_of.h"
 #include "apu_trace.h"
+#include <linux/of.h>
 
 static int devfreq_target(struct device *dev, unsigned long *rate,
 				u32 flags)
@@ -260,7 +261,7 @@ out:
 }
 
 
-static int vpu_devfreq_remove(struct platform_device *pdev)
+static void vpu_devfreq_remove(struct platform_device *pdev)
 {
 	struct apu_dev *ad = platform_get_drvdata(pdev);
 
@@ -274,7 +275,7 @@ static int vpu_devfreq_remove(struct platform_device *pdev)
 	/* remove apu_device from list */
 	apu_del_devfreq(ad);
 	ad->plat_ops->uninit_devfreq(ad);
-	return 0;
+	return;
 }
 
 static const struct apu_plat_data mt68x3_vpu_data = {

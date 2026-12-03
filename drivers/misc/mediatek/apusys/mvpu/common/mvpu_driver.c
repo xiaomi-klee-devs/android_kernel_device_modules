@@ -14,6 +14,7 @@
 #include "mvpu_plat.h"
 #include "mvpu_sysfs.h"
 #include "mvpu_driver.h"
+#include <linux/of.h>
 
 static struct apusys_device mvpu_apusys_dev;
 
@@ -133,7 +134,7 @@ static int mvpu_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mvpu_remove(struct platform_device *pdev)
+static void mvpu_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 
@@ -141,7 +142,7 @@ static int mvpu_remove(struct platform_device *pdev)
 	g_mvpu_platdata->ops->mvpu_ipi_deinit();
 	mvpu_sysfs_exit();
 
-	return 0;
+	return;
 }
 
 static struct platform_driver mvpu_driver = {

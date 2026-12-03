@@ -3,6 +3,7 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #ifndef __MVPU_PLAT_API_H__
 #define __MVPU_PLAT_API_H__
 

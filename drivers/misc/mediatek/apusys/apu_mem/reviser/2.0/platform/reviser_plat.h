@@ -6,6 +6,7 @@
 
 #ifndef __APUSYS_REVISER_PLAT_H__
 #define __APUSYS_REVISER_PLAT_H__
+struct platform_device;
 
 struct reviser_plat {
 	int (*init)(struct platform_device *pdev, void *rplat);

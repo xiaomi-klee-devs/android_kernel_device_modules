@@ -23,6 +23,7 @@
 
 #include "mdla_hw_reg_v2_0.h"
 #include "mdla_sched_v2_0.h"
+#include <linux/of.h>
 
 
 struct mdla_irq {

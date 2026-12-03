@@ -22,6 +22,7 @@
 #include "npu_scp_ipi.h"
 
 #include "aov_recovery_v1.h"
+#include <linux/of.h>
 
 #define RECOVERY_TIMEOUT_MS (100)
 

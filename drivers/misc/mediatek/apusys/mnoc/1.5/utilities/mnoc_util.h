@@ -2,6 +2,7 @@
 /*
  * Copyright (c) 2019 MediaTek Inc.
  */
+#include <linux/of.h>
 #ifndef __MNOC_UTIL_H__
 #define __MNOC_UTIL_H__
 

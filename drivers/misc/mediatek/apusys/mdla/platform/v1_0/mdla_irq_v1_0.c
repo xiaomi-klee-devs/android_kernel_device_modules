@@ -14,6 +14,7 @@
 #include <utilities/mdla_util.h>
 
 #include "mdla_hw_reg_v1_0.h"
+#include <linux/of.h>
 
 
 struct mdla_irq {
