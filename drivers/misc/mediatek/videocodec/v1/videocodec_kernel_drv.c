@@ -943,11 +943,8 @@ static int vcodec_probe(struct platform_device *pdev)
 		pdev->dev.dma_parms =
 			devm_kzalloc(&pdev->dev, sizeof(*pdev->dev.dma_parms), GFP_KERNEL);
 	}
-	if (pdev->dev.dma_parms) {
-		ret = dma_set_max_seg_size(&pdev->dev, (unsigned int)DMA_BIT_MASK(34));
-		if (ret)
-			pr_info("Failed to set DMA segment size\n");
-	}
+	if (pdev->dev.dma_parms)
+		dma_set_max_seg_size(&pdev->dev, (unsigned int)DMA_BIT_MASK(34));
 	dev->dec_irq = VDEC_IRQ_ID;
 	dev->enc_irq = VENC_IRQ_ID;
 	dev->dec_reg_base[VDEC_BASE] = KVA_VDEC_BASE;
