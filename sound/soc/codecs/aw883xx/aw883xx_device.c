@@ -31,6 +31,7 @@
 #include "aw883xx_data_type.h"
 #include "aw883xx_bin_parse.h"
 #include "aw883xx_log.h"
+#include <linux/of.h>
 
 #define AW_DEV_SYSST_CHECK_MAX   (10)
 
