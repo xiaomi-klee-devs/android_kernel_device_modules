@@ -17,6 +17,7 @@
 #include "goodix_ts_core.h"
 #include "goodix_cfg_bin.h"
 #include "goodix_default_fw.h"
+#include <linux/vmalloc.h>
 /* COMMON PART - START */
 
 #define FW_HEADER_SIZE				256
@@ -1358,7 +1359,7 @@ static ssize_t gt9896s_sysfs_fwsize_store(struct gt9896s_ext_module *module,
 }
 
 static ssize_t gt9896s_sysfs_fwimage_store(struct file *file,
-		struct kobject *kobj, struct bin_attribute *attr,
+		struct kobject *kobj, const struct bin_attribute *attr,
 		char *buf, loff_t pos, size_t count)
 {
 	struct fw_update_ctrl *fw_ctrl;
@@ -1511,7 +1512,7 @@ static int gt9896s_fw_update_init(struct gt9896s_ts_core *core_data,
 	gt9896s_fw_update_ctrl.mode = 0;
 	/* find a valid firmware image name */
 	if (ts_bdata && ts_bdata->fw_name)
-		strlcpy(gt9896s_fw_update_ctrl.fw_name, ts_bdata->fw_name,
+		strscpy(gt9896s_fw_update_ctrl.fw_name, ts_bdata->fw_name,
 			sizeof(gt9896s_fw_update_ctrl.fw_name));
 	else {
 		if (gt9896s_find_touch_node == 1) {
