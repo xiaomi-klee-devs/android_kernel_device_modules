@@ -38,6 +38,7 @@
 #include "rootfs_check.h"
 #include "nfsb_key_modulus.h"
 #include "rsa.h"
+#include <linux/of.h>
 
 #pragma pack(push)
 #pragma pack(1)
