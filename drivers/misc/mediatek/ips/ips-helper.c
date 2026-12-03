@@ -13,6 +13,7 @@
 #include <linux/platform_device.h>
 #include "ips-helper.h"
 #include <linux/soc/mediatek/mtk_sip_svc.h>
+#include <linux/of.h>
 
 #define MTK_SIP_VCOREFS_IPS_ENABLE  0x90
 #define MTK_SIP_VCOREFS_IPS_GET_VMIN  0x91
@@ -539,12 +540,12 @@ static int mtkips_helper_probe(struct platform_device *pdev)
 }
 
 
-static int mtkips_helper_remove(struct platform_device *pdev)
+static void mtkips_helper_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 
 	ips_unregister_sysfs(dev);
-	return 0;
+	return;
 }
 
 static int mtkips_pm_suspend(struct device *dev)
