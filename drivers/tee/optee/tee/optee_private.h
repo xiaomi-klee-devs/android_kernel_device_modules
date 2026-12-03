@@ -4,6 +4,7 @@
  * Copyright (c) 2024 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #ifndef OPTEE_PRIVATE_H
 #define OPTEE_PRIVATE_H
 

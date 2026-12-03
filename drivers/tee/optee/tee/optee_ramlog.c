@@ -24,6 +24,7 @@
 
 #include "optee_private.h"
 #include "optee_smc.h"
+#include <linux/vmalloc.h>
 
 #define tee_ramlog_write_rpoint(value)	\
 		(*(unsigned int *)(tee_ramlog_buf_adr+4) = (value - tee_ramlog_buf_adr))
