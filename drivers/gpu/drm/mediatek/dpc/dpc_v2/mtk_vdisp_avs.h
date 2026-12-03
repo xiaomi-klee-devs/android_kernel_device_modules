@@ -5,6 +5,7 @@
 
 #ifndef __MTK_VDISP_AVS_H__
 #define __MTK_VDISP_AVS_H__
+struct platform_device;
 
 #include <soc/mediatek/mmdvfs_v3.h>
 

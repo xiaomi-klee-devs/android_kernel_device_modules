@@ -44,6 +44,7 @@
 #include "mdp_dpc.h"
 #include "mtk_vdisp.h"
 #include <mt-plat/mtk_irq_mon.h>
+#include <linux/of.h>
 
 int dbg_runtime_ctrl;
 module_param(dbg_runtime_ctrl, int, 0644);
