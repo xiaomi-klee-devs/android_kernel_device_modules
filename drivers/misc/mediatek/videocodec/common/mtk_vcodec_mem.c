@@ -9,6 +9,7 @@
 #include "mtk_heap.h"
 #include "mtk_vcodec_mem.h"
 #include <linux/dma-buf.h>
+#include <linux/vmalloc.h>
 
 
 

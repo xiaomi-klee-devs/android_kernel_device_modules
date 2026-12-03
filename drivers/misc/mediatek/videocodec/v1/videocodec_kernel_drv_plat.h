@@ -6,6 +6,7 @@
  */
 
 /* VENC physical base address */
+struct platform_device;
 #define VENC_BASE_PHY   0x17002000
 #define VENC_REGION     0x1000
 
