@@ -9,7 +9,7 @@
 #include <linux/i2c.h>
 #include <linux/slab.h>
 
-#include <tee_drv.h>
+#include <linux/tee_drv.h>
 #include "optee_private.h"
 #include "optee_rpc_cmd.h"
 #include "optee_msg.h"

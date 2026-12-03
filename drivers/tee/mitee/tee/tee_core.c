@@ -14,7 +14,7 @@
 #include <linux/uaccess.h>
 #include <crypto/hash.h>
 #include <crypto/sha1.h>
-#include <tee_drv.h>
+#include <linux/tee_drv.h>
 #include "tee_private.h"
 
 #define TEE_NUM_DEVICES 32
