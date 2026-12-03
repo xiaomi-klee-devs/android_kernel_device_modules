@@ -188,7 +188,7 @@ static unsigned int cpu_ret_check_interval;
 static void lpm_cpu_ret_check(struct timer_list *t)
 {
 	long en;
-	struct lpm_cpu_ret_timer_data *crtd = from_timer(crtd, t, ret_timer);
+	struct lpm_cpu_ret_timer_data *crtd = timer_container_of(crtd, t, ret_timer);
 	unsigned int cur_cpu = smp_processor_id();
 
 	if (cur_cpu != crtd->cpu) {
