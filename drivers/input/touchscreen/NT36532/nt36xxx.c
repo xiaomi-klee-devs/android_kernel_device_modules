@@ -28,6 +28,7 @@
 #include "nt36xxx.h"
 #include <linux/jiffies.h>
 #include "mtk_disp_notify.h"
+#include <linux/of.h>
 
 #if defined(CONFIG_DRM_PANEL)
 #include <drm/drm_panel.h>
