@@ -1951,7 +1951,7 @@ err_put_master:
 	return ret;
 }
 
-static int mtk_spi_remove(struct platform_device *pdev)
+static void mtk_spi_remove(struct platform_device *pdev)
 {
 	struct spi_master *master = platform_get_drvdata(pdev);
 	struct mtk_spi *mdata = spi_master_get_devdata(master);
@@ -1960,7 +1960,7 @@ static int mtk_spi_remove(struct platform_device *pdev)
 
 	mtk_spi_reset(mdata);
 
-	return 0;
+	return;
 }
 
 static int mtk_spi_runtime_suspend(struct device *dev)
