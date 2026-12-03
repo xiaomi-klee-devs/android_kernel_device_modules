@@ -4,6 +4,7 @@
 
 #ifndef UFSHCD_PLTFRM_H_
 #define UFSHCD_PLTFRM_H_
+struct platform_device;
 
 #include "../include/mi_ufshcd.h"
 

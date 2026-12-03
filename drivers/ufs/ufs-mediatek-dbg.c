@@ -34,6 +34,7 @@
 #endif
 #include "ufs-mediatek.h"
 #include "ufs-mediatek-dbg.h"
+#include <linux/of.h>
 
 /* For bus hang issue debugging */
 #if IS_ENABLED(CONFIG_MTK_UFS_DEBUG_BUILD)
