@@ -7,6 +7,7 @@
 
 #ifndef __TEEI_SYS_FS_H__
 #define __TEEI_SYS_FS_H__
+struct platform_device;
 int init_sysfs(struct platform_device *pdev);
 void remove_sysfs(struct platform_device *pdev);
 
