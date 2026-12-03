@@ -3,6 +3,7 @@
  * Copyright (c) 2015 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #ifndef __CMDQ_DEVICE_H__
 #define __CMDQ_DEVICE_H__
 

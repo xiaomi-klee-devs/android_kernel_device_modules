@@ -5,6 +5,7 @@
 
 #ifndef __MDP_COMMON_H__
 #define __MDP_COMMON_H__
+struct platform_device;
 
 #include "mdp_def.h"
 #include "mdp_def_ex.h"
