@@ -8,7 +8,6 @@
 
 #include <trace/hooks/vendor_hooks.h>
 #include <trace/hooks/avc.h>
-#include <trace/hooks/creds.h>
 #include <trace/hooks/selinux.h>
 #include <trace/hooks/syscall_check.h>
 #include <linux/types.h> // for list_head
@@ -63,6 +62,7 @@ static DEFINE_TIMER(mkp_trace_event_timer, mkp_trace_event_func);
 #endif
 
 #include <debug_kinfo.h>
+#include <linux/platform_device.h>
 #define DEBUG_COMPATIBLE "mediatek,aee_debug_kinfo"
 
 const char *mkp_trace_print_array(void)
@@ -341,121 +341,6 @@ static void probe_android_rvh_set_module_permit_before_init(void *ignore,
 		module_enable_nx(mod, MKP_POLICY_DRV);
 		module_enable_x(mod, MKP_POLICY_DRV);
 	}
-}
-
-static void probe_android_rvh_commit_creds(void *ignore, const struct task_struct *task,
-	const struct cred *new)
-{
-	int ret = -1;
-	struct cred_sbuf_content c;
-
-	if (g_ro_cred_handle == 0)
-		return;
-
-	if (task->pid >= DEFAULT_MAX_PID) {
-		MKP_ERR("pid is overflow\n");
-		handle_mkp_err_action(MKP_POLICY_TASK_CRED);
-		return;
-	}
-
-	MKP_HOOK_BEGIN(__func__);
-
-	c.csc.uid.val = new->uid.val;
-	c.csc.gid.val = new->gid.val;
-	c.csc.euid.val = new->euid.val;
-	c.csc.egid.val = new->egid.val;
-	c.csc.fsuid.val = new->fsuid.val;
-	c.csc.fsgid.val = new->fsgid.val;
-	c.csc.security = new->security;
-	ret = mkp_update_sharebuf_4_argu(MKP_POLICY_TASK_CRED, g_ro_cred_handle,
-		(unsigned long)task->pid,
-		c.args[0], c.args[1], c.args[2], c.args[3]);
-
-	MKP_HOOK_END(__func__);
-}
-
-static void probe_android_rvh_exit_creds(void *ignore, const struct task_struct *task,
-	const struct cred *cred)
-{
-	int ret = -1;
-
-	if (g_ro_cred_handle == 0)
-		return;
-
-	if (task->pid >= DEFAULT_MAX_PID) {
-		MKP_ERR("pid is overflow\n");
-		handle_mkp_err_action(MKP_POLICY_TASK_CRED);
-		return;
-	}
-
-	MKP_HOOK_BEGIN(__func__);
-
-	ret = mkp_update_sharebuf_4_argu(MKP_POLICY_TASK_CRED, g_ro_cred_handle,
-		(unsigned long)task->pid, 0, 0, 0, 0);
-
-	MKP_HOOK_END(__func__);
-}
-
-static void probe_android_rvh_override_creds(void *ignore, const struct task_struct *task,
-	const struct cred *new)
-{
-	int ret = -1;
-	struct cred_sbuf_content c;
-
-	if (g_ro_cred_handle == 0)
-		return;
-
-	if (task->pid >= DEFAULT_MAX_PID) {
-		MKP_ERR("pid is overflow\n");
-		handle_mkp_err_action(MKP_POLICY_TASK_CRED);
-		return;
-	}
-
-	MKP_HOOK_BEGIN(__func__);
-
-	c.csc.uid.val = new->uid.val;
-	c.csc.gid.val = new->gid.val;
-	c.csc.euid.val = new->euid.val;
-	c.csc.egid.val = new->egid.val;
-	c.csc.fsuid.val = new->fsuid.val;
-	c.csc.fsgid.val = new->fsgid.val;
-	c.csc.security = new->security;
-	ret = mkp_update_sharebuf_4_argu(MKP_POLICY_TASK_CRED, g_ro_cred_handle,
-		(unsigned long)task->pid,
-		c.args[0], c.args[1], c.args[2], c.args[3]);
-
-	MKP_HOOK_END(__func__);
-}
-
-static void probe_android_rvh_revert_creds(void *ignore, const struct task_struct *task,
-	const struct cred *old)
-{
-	int ret = -1;
-	struct cred_sbuf_content c;
-
-	if (g_ro_cred_handle == 0)
-		return;
-
-	if (task->pid >= DEFAULT_MAX_PID) {
-		MKP_ERR("pid is overflow\n");
-		handle_mkp_err_action(MKP_POLICY_TASK_CRED);
-		return;
-	}
-
-	MKP_HOOK_BEGIN(__func__);
-
-	c.csc.uid.val = old->uid.val;
-	c.csc.gid.val = old->gid.val;
-	c.csc.euid.val = old->euid.val;
-	c.csc.egid.val = old->egid.val;
-	c.csc.fsuid.val = old->fsuid.val;
-	c.csc.fsgid.val = old->fsgid.val;
-	c.csc.security = old->security;
-	ret = mkp_update_sharebuf_4_argu(MKP_POLICY_TASK_CRED, g_ro_cred_handle,
-		(unsigned long)task->pid,
-		c.args[0], c.args[1], c.args[2], c.args[3]);
-
-	MKP_HOOK_END(__func__);
 }
 
 static void __update_cpu_avc_sbuf(unsigned long key, int index)
@@ -1146,31 +1031,11 @@ int __init mkp_demo_init(void)
 		} else {
 			MKP_ERR("Create cred sharebuf fail\n");
 		}
-		// register creds vendor hook
-		ret = register_trace_android_rvh_commit_creds(
-				probe_android_rvh_commit_creds, NULL);
-		if (ret) {
-			ret_erri_line = __LINE__;
-			goto failed;
-		}
-		ret = register_trace_android_rvh_exit_creds(
-				probe_android_rvh_exit_creds, NULL);
-		if (ret) {
-			ret_erri_line = __LINE__;
-			goto failed;
-		}
-		ret = register_trace_android_rvh_override_creds(
-				probe_android_rvh_override_creds, NULL);
-		if (ret) {
-			ret_erri_line = __LINE__;
-			goto failed;
-		}
-		ret = register_trace_android_rvh_revert_creds(
-				probe_android_rvh_revert_creds, NULL);
-		if (ret) {
-			ret_erri_line = __LINE__;
-			goto failed;
-		}
+		/*
+		 * The android_rvh_{commit,exit,override,revert}_creds vendor
+		 * hooks are not available in the 6.18 GKI kernel, so the
+		 * corresponding probes are not registered.
+		 */
 	}
 
 	if (policy_ctrl[MKP_POLICY_SELINUX_STATE] != 0) {

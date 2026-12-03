@@ -4,6 +4,7 @@
  */
 
 #include "mkp_api.h"
+#include <linux/vmalloc.h>
 
 const uint64_t subscribe = 0x6d6b7021;	/* mkp! */
 uint64_t *grant_ticket __ro_after_init;
