@@ -34,6 +34,7 @@
 #include <mtk_gpu_utility.h>
 #include <gpu_misc.h>
 #include "clkchk-mt6765.h"
+#include <linux/of.h>
 
 
 #if IS_ENABLED(CONFIG_MTK_DEVINFO)
@@ -119,7 +120,7 @@ static int __gpufreq_init_clk(struct platform_device *pdev);
 static int __gpufreq_init_pmic(struct platform_device *pdev);
 static int __gpufreq_init_platform_info(struct platform_device *pdev);
 static int __gpufreq_pdrv_probe(struct platform_device *pdev);
-static int __gpufreq_pdrv_remove(struct platform_device *pdev);
+static void __gpufreq_pdrv_remove(struct platform_device *pdev);
 
 /*low power*/
 static void __gpufreq_kick_pbm(int enable);

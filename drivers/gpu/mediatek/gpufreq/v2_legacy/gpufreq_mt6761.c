@@ -33,6 +33,7 @@
 #include <gpufreq_common_legacy.h>
 #include <gpufreq_mt6761.h>
 #include <mtk_gpu_utility.h>
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_MTK_BATTERY_OC_POWER_THROTTLING)
 #include <mtk_battery_oc_throttling.h>
@@ -110,7 +111,7 @@ static int __gpufreq_init_clk(struct platform_device *pdev);
 static int __gpufreq_init_pmic(struct platform_device *pdev);
 static int __gpufreq_init_platform_info(struct platform_device *pdev);
 static int __gpufreq_pdrv_probe(struct platform_device *pdev);
-static int __gpufreq_pdrv_remove(struct platform_device *pdev);
+static void __gpufreq_pdrv_remove(struct platform_device *pdev);
 
 //thermal
 static void __gpufreq_update_power_table(void);

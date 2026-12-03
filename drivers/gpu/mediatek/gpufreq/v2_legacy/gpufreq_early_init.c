@@ -26,7 +26,7 @@
 #include <gpufreq_common_legacy.h>
 
 static int __gpufreq_early_init_pdrv_probe(struct platform_device *pdev);
-static int __gpufreq_early_init_pdrv_remove(struct platform_device *pdev);
+static void __gpufreq_early_init_pdrv_remove(struct platform_device *pdev);
 static int __gpufreq_early_init_init_pmic(struct platform_device *pdev);
 static int __gpufreq_early_init_buck_control(enum gpufreq_power_state power);
 

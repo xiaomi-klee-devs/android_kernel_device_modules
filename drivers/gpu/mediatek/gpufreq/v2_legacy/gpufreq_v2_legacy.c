@@ -29,6 +29,7 @@
 #include <gpufreq_mssv.h>
 #include <gpufreq_debug_legacy.h>
 #include <mtk_gpu_utility.h>
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_MTK_PBM)
 #include <mtk_pbm_gpu_cb.h>

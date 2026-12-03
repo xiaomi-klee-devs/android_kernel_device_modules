@@ -35,6 +35,7 @@
 #include <gpuppm_legacy.h>
 #include <gpufreq_common_legacy.h>
 #include <gpufreq_mt6893.h>
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_MTK_BATTERY_OC_POWER_THROTTLING)
 #include <mtk_battery_oc_throttling.h>
