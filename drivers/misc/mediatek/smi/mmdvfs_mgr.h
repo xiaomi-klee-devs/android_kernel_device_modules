@@ -3,6 +3,7 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #ifndef __MMDVFS_MGR_H__
 #define __MMDVFS_MGR_H__
 

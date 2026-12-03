@@ -17,6 +17,7 @@
 #include "mmdvfs_mgr.h"
 #include "mmdvfs_config_util.h"
 #include "mmdvfs_internal.h"
+#include <linux/of.h>
 
 void mmdvfs_qos_enable(bool enable)
 {
