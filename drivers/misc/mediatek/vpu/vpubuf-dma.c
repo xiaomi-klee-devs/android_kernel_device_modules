@@ -26,6 +26,7 @@
 #include "vpubuf-dma.h"
 #include "vpu_cmn.h"
 #include "vpu_hw.h"
+#include <linux/vmalloc.h>
 
 #if (defined(CONFIG_MTK_M4U) || defined(CONFIG_MTK_PSEUDO_M4U))
 #include "pseudo_m4u.h"
