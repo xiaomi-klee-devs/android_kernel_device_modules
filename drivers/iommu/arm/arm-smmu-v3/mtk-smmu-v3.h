@@ -11,6 +11,7 @@
 #include <linux/io-pgtable.h>
 #include <linux/of_device.h>
 #include <linux/of_platform.h>
+#include <linux/platform_device.h>
 #include <linux/interrupt.h>
 #include <linux/suspend.h>
 #include <soc/mediatek/smi.h>

@@ -5,6 +5,7 @@
 #include <linux/mm.h>
 #include <linux/slab.h>
 #include <linux/uaccess.h>
+#include <linux/vmalloc.h>
 
 #define IOCTL_ATTACH_DMABUF _IOW('d', 1, int)
 #define IOCTL_UNATTACH_DMABUF _IOW('d', 2, int)
@@ -241,6 +242,6 @@ module_init(dma_buf_misc_init);
 module_exit(dma_buf_misc_exit);
 
 MODULE_LICENSE("GPL");
-MODULE_IMPORT_NS(DMA_BUF);
+MODULE_IMPORT_NS("DMA_BUF");
 MODULE_DESCRIPTION(
 	"A misc driver to attach to DMA-BUF and get pages to match gup requirement");
