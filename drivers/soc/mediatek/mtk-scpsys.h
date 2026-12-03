@@ -5,6 +5,7 @@
 
 #ifndef __MTK_SCPSYS_H__
 #define __MTK_SCPSYS_H__
+struct platform_device;
 
 #include <linux/pm_domain.h>
 #include "scpsys.h"

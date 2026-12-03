@@ -15,6 +15,7 @@
 #include "../../misc/mediatek/smi/mtk-smi-dbg.h"
 
 #include <soc/mediatek/mmdvfs_v3.h>
+#include <linux/of.h>
 #define MAX_OPP_NUM (6)
 #define MAX_MUX_NUM (10)
 #define MAX_HOPPING_CLK_NUM (2)

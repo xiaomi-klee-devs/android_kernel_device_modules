@@ -8,6 +8,7 @@
 #include <linux/of.h>
 #include <linux/of_platform.h>
 #include <linux/pm_runtime.h>
+#include <linux/platform_device.h>
 
 static int pd_bring_up_probe(struct platform_device *pdev)
 {
