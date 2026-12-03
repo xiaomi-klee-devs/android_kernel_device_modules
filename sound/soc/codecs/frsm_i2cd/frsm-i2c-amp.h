@@ -4,6 +4,7 @@
  * 2022-12-04 File created.
  */
 
+#include <linux/of.h>
 #ifndef __FRSM_I2C_AMP_H__
 #define __FRSM_I2C_AMP_H__
 

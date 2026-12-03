@@ -4,6 +4,7 @@
  * 2023-08-14 File created.
  */
 
+#include <linux/of.h>
 #ifndef __FRSM_MONITOR_H__
 #define __FRSM_MONITOR_H__
 
