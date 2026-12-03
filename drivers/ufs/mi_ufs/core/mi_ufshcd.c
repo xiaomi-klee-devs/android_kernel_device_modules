@@ -40,7 +40,7 @@
 #include "mi_ufs-fault-injection.h"
 #include "mi_ufs_bsg.h"
 #include "mi_ufshcd-crypto.h"
-#include <asm/unaligned.h>
+#include <linux/unaligned.h>
 #include "mi_ufsctx.h"
 
 /* Module-local mi_ufs tracepoints; approach from rodin (Ido). */
