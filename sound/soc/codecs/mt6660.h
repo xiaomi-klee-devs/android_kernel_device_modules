@@ -5,6 +5,7 @@
 
 #ifndef __SND_SOC_MT6660_H
 #define __SND_SOC_MT6660_H
+struct platform_device;
 
 #include <linux/mutex.h>
 #include <linux/regmap.h>
