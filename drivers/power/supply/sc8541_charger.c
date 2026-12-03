@@ -1612,7 +1612,7 @@ static int sc8541_charger_is_writeable(struct power_supply *psy,
 static int sc8541_psy_register(struct sc8541_chip *sc)
 {
   	sc->psy_cfg.drv_data = sc;
-  	sc->psy_cfg.of_node = sc->dev->of_node;
+	sc->psy_cfg.fwnode = dev_fwnode(sc->dev);
 
   	sc->psy_desc.name = sc8541_psy_name[sc->mode];
 

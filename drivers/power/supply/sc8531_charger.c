@@ -1401,7 +1401,7 @@ static int sc853x_charger_set_property(struct power_supply *psy,
 static int sc853x_psy_register(struct sc853x_chip *sc)
 {
     sc->psy_cfg.drv_data = sc;
-    sc->psy_cfg.of_node = sc->dev->of_node;
+    sc->psy_cfg.fwnode = dev_fwnode(sc->dev);
 
     sc->psy_desc.name = sc853x_psy_name[sc->role];
     sc->psy_desc.type = POWER_SUPPLY_TYPE_MAINS;

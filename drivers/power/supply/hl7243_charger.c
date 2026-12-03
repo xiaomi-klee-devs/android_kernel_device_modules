@@ -2482,7 +2482,7 @@ static int hl7243_register_interrupt(struct hl7243_chip *hl)
     int ret;
 
     if (gpio_is_valid(hl->irq_gpio)) {
-        ret = gpio_request_one(hl->irq_gpio, GPIOF_DIR_IN,"hl7243_irq");
+        ret = gpio_request_one(hl->irq_gpio, GPIOF_IN,"hl7243_irq");
         if (ret) {
             dev_err(hl->dev, "failed to request hl7243_irq\n");
             return -EINVAL;
@@ -2623,7 +2623,7 @@ static int hl7243_charger_is_writeable(struct power_supply *psy,
 static int hl7243_psy_register(struct hl7243_chip *hl)
 {
     hl->psy_cfg.drv_data = hl;
-    hl->psy_cfg.of_node = hl->dev->of_node;
+    hl->psy_cfg.fwnode = dev_fwnode(hl->dev);
 
     hl->psy_desc.name = hl7243_psy_name[hl->mode];
 

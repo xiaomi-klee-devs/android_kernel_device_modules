@@ -941,7 +941,7 @@ static int bm_pm_event(struct notifier_block *notifier,
 #endif /* CONFIG_PM */
 
 #ifdef BM_USE_ALARM_TIMER
-enum alarmtimer_restart battery_manager_thread_alarm_func(
+void battery_manager_thread_alarm_func(
 	struct alarm *alarm, ktime_t now)
 {
 	struct mtk_battery_manager *bm;

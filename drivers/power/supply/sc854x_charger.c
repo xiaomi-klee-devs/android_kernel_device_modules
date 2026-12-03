@@ -1154,7 +1154,7 @@ static int sc854x_charger_is_writeable(struct power_supply *psy,
 static int sc854x_psy_register(struct sc854x *sc)
 {
     sc->psy_cfg.drv_data = sc;
-    sc->psy_cfg.of_node = sc->dev->of_node;
+    sc->psy_cfg.fwnode = dev_fwnode(sc->dev);
     sc->psy_desc.name = sc854x_psy_name[sc->mode];
     sc->psy_desc.type = POWER_SUPPLY_TYPE_MAINS;
     sc->psy_desc.properties = sc854x_charger_props;
