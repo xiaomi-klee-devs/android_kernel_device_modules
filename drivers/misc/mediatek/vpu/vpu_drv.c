@@ -29,6 +29,7 @@
 #include "vpu_dbg.h"
 #include "vpu_cmn.h"
 #include "vpu_hw.h"
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_COMPAT)
 /* 64 bit */
@@ -49,7 +50,7 @@ unsigned int efuse_data;
 
 static int vpu_probe(struct platform_device *dev);
 
-static int vpu_remove(struct platform_device *dev);
+static void vpu_remove(struct platform_device *dev);
 
 static int vpu_suspend(struct platform_device *dev, pm_message_t mesg);
 
@@ -1608,7 +1609,7 @@ out:
 }
 
 
-static int vpu_remove(struct platform_device *pDev)
+static void vpu_remove(struct platform_device *pDev)
 {
 	/*    struct resource *pRes;*/
 	int irq_num, i;
@@ -1638,7 +1639,6 @@ static int vpu_remove(struct platform_device *pDev)
 	device_destroy(vpu_class, vpu_devt);
 	class_destroy(vpu_class);
 	vpu_class = NULL;
-	return 0;
 }
 
 static int vpu_suspend(struct platform_device *pdev, pm_message_t mesg)
