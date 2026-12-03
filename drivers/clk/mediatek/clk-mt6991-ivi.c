@@ -13,6 +13,7 @@
 #include "clk-gate.h"
 #include "clk-mux.h"
 #include <dt-bindings/clock/mt6991-ivi-clk.h>
+#include <linux/of.h>
 
 #define CLK_CFG_UPDATE2				0x000c
 #define CLK_CFG_19				0x0140

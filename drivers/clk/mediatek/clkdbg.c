@@ -33,6 +33,7 @@
 #include "clk-mtk.h"
 #include "clkdbg.h"
 #include "mtk-pd-chk.h"
+#include <linux/platform_device.h>
 #define CLKDBG_PM_DOMAIN	1
 
 #define MAX_CLK_NUM	1024

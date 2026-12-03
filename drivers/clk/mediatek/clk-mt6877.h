@@ -5,6 +5,7 @@
 
 #ifndef __DRV_CLK_MT6877_H
 #define __DRV_CLK_MT6877_H
+struct platform_device;
 
 #define MT_CCF_PLL_DISABLE	0
 

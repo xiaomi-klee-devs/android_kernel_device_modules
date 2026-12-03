@@ -4,6 +4,7 @@
  */
 #ifndef __MTK_PD_CHK_H
 #define __MTK_PD_CHK_H
+struct platform_device;
 
 #include <linux/pm_domain.h>
 #include "clkchk.h"

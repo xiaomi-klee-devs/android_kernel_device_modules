@@ -12,6 +12,7 @@
 #include "clk-gate.h"
 
 #include <dt-bindings/clock/mt6761-clk.h>
+#include <linux/of.h>
 
 static const struct mtk_gate_regs cam_cg_regs = {
 	.set_ofs = 0x4,

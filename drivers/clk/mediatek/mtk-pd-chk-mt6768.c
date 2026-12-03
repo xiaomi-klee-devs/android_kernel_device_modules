@@ -10,6 +10,7 @@
 #include <dt-bindings/power/mt6768-power.h>
 #include "mtk-pd-chk.h"
 #include "clkchk-mt6768.h"
+#include <linux/of.h>
 #define TAG				"[pdchk] "
 #define BUG_ON_CHK_ENABLE		0
 

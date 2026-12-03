@@ -4,6 +4,7 @@
  * Author: James Liao <jamesjj.liao@mediatek.com>
  */
 
+#include <linux/of.h>
 #ifndef __DRV_CLK_GATE_H
 #define __DRV_CLK_GATE_H
 

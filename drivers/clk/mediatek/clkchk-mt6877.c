@@ -22,6 +22,7 @@
 
 #include "clkchk.h"
 #include "clkchk-mt6877.h"
+#include <linux/of.h>
 // #include "clk-fmeter.h"
 // #include "clk-mt6877-fmeter.h"
 

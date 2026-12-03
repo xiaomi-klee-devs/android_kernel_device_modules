@@ -12,6 +12,7 @@
 #include "clk-gate.h"
 
 #include <dt-bindings/clock/mt6833-clk.h>
+#include <linux/of.h>
 
 #define MT_CCF_BRINGUP		1
 

@@ -21,6 +21,7 @@
 
 #include "clkchk.h"
 #include "clkchk-mt6781.h"
+#include <linux/of.h>
 #if IS_ENABLED(CONFIG_MTK_DEVAPC)
 #include <devapc_public.h>
 #endif
