@@ -10,6 +10,7 @@
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-device.h>
 #include <media/v4l2-subdev.h>
+#include <linux/of.h>
 #ifdef __XIAOMI_CAMERA__
 #include <linux/ktime.h>
 #endif

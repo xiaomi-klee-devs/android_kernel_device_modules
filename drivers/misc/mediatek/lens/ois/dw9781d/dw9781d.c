@@ -23,6 +23,7 @@
 /* ------------------------- */
 
 #include "hf_manager.h"
+#include <linux/of.h>
 
 #define DRIVER_NAME "dw9781d"
 
