@@ -40,6 +40,7 @@
 #include "remoteproc_internal.h"
 #include <mtk-smmu-v3.h>
 #include <mtk_heap.h>
+#include <linux/of.h>
 
 #define CCU_SET_MMQOS
 /* #define CCU1_DEVICE */
