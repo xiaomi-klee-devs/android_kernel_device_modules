@@ -410,8 +410,6 @@ void print_cfs_rq_at_AEE(struct seq_file *m, int cpu, struct cfs_rq *cfs_rq)
 	SEQ_printf_at_AEE(m, "\n");
 	SEQ_printf_at_AEE(m, "cfs_rq[%d]:\n", cpu);
 #endif
-	SEQ_printf_at_AEE(m, "  .%-30s: %lld.%06ld\n", "exec_clock",
-			SPLIT_NS(cfs_rq->exec_clock));
 
 #if NO_EXPORT
 	locked = raw_spin_trylock_n_irqsave(&rq->lock,
@@ -444,7 +442,7 @@ void print_cfs_rq_at_AEE(struct seq_file *m, int cpu, struct cfs_rq *cfs_rq)
 #endif
 
 	SEQ_printf_at_AEE(m, "  .%-30s: %d\n",
-			"nr_running", cfs_rq->nr_running);
+			"h_nr_runnable", cfs_rq->h_nr_runnable);
 	SEQ_printf_at_AEE(m, "  .%-30s: %ld\n", "load", cfs_rq->load.weight);
 #if IS_ENABLED(CONFIG_SMP)
 	SEQ_printf_at_AEE(m, "  .%-30s: %lu\n", "load_avg",
@@ -512,14 +510,12 @@ void print_rt_rq_at_AEE(struct seq_file *m, int cpu, struct rt_rq *rt_rq)
 #define PN(x) \
 	SEQ_printf_at_AEE(m, "  .%-30s: %lld.%06ld\n", #x, SPLIT_NS(rt_rq->x))
 
-	P(rt_nr_running);
-#if IS_ENABLED(CONFIG_SMP)
-	PU(rt_nr_migratory);
-#endif
-
+	PU(rt_nr_running);
+#ifdef CONFIG_RT_GROUP_SCHED
 	P(rt_throttled);
 	PN(rt_time);
 	PN(rt_runtime);
+#endif
 
 #undef PN
 #undef PU
@@ -577,12 +573,7 @@ void print_dl_rq_at_AEE(struct seq_file *m, int cpu, struct dl_rq *dl_rq)
 	SEQ_printf_at_AEE(m, "  .%-30s: %lu\n", #x, (unsigned long)(dl_rq->x))
 
 	PU(dl_nr_running);
-#if IS_ENABLED(CONFIG_SMP)
-	PU(dl_nr_migratory);
 	dl_bw = &cpu_rq(cpu)->rd->dl_bw;
-#else
-	dl_bw = &dl_rq->dl_bw;
-#endif
 	SEQ_printf_at_AEE(m, "  .%-30s: %lld\n", "dl_bw->bw", dl_bw->bw);
 	SEQ_printf_at_AEE(m, "  .%-30s: %lld\n", "dl_bw->total_bw", dl_bw->total_bw);
 
