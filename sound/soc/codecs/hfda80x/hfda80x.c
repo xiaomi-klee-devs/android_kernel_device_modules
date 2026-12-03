@@ -18,6 +18,7 @@
 #include <sound/soc.h>
 
 #include "hfda80x.h"
+#include <linux/of.h>
 
 static const struct reg_default hfda801_regs[] = {
 	{ HFDA801_IB0, 0x46 },
