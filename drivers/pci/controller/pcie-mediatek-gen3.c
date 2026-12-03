@@ -26,6 +26,12 @@
 #include <linux/of_platform.h>
 #include <linux/pinctrl/consumer.h>
 #include <linux/pci.h>
+
+/* struct pci_bus_resource is private to drivers/pci/bus.c */
+struct pci_bus_resource {
+	struct list_head list;
+	struct resource *res;
+};
 #include <linux/phy/phy.h>
 #include <linux/platform_device.h>
 #include <linux/pm_domain.h>
@@ -1564,7 +1570,7 @@ static int mtk_pcie_peri_reset(struct mtk_pcie_port *port, bool enable)
 	return res.a0;
 }
 
-static int match_any(struct device *dev, void *unused)
+static int match_any(struct device *dev, const void *unused)
 {
 	return 1;
 }
