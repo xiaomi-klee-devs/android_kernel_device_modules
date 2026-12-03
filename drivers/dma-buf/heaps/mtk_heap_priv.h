@@ -86,6 +86,7 @@ struct dma_heap_attachment {
 	struct sg_table *table;
 	struct list_head list;
 	bool mapped;
+	enum dma_data_direction direction;
 
 	bool uncached;
 };
@@ -196,18 +197,21 @@ static void __maybe_unused dmabuf_release_check(const struct dma_buf *dmabuf)
 
 		/* dump all attachment info */
 		list_for_each_entry(attach_obj, &dmabuf->attachments, node) {
+			struct dma_heap_attachment *a = attach_obj->priv;
+
 			iova = (dma_addr_t)0;
 
 			attach_cnt++;
-			if (attach_obj->sgt && dev_iommu_fwspec_get(attach_obj->dev))
-				iova = sg_dma_address(attach_obj->sgt->sgl);
+			if (a && a->table && a->mapped &&
+			    dev_iommu_fwspec_get(attach_obj->dev))
+				iova = sg_dma_address(a->table->sgl);
 
 			device_name = dev_name(attach_obj->dev);
 			dmabuf_dump(NULL,
 				    "attach[%d]: iova:0x%-12lx attr:%-4lx dir:%-2d dev:%s\n",
 				    attach_cnt, (unsigned long)iova,
 				    attach_obj->dma_map_attrs,
-				    attach_obj->dir,
+				    a ? a->direction : DMA_NONE,
 				    device_name);
 		}
 		dmabuf_dump(NULL, "Total %d devices attached\n\n", attach_cnt);

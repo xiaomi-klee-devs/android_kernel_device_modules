@@ -402,7 +402,7 @@ struct dma_buf *get_dmabuf_from_file(struct file *file)
 	 */
 	if (!get_kernel_nofault(tmp_file, file) &&
 	    is_dma_buf_file(file) &&
-	    get_file_rcu(file))
+	    get_file_active(&file))
 		return (struct dma_buf *)file->private_data;
 
 	return ERR_PTR(-EINVAL);
@@ -962,17 +962,19 @@ static void dma_heap_attach_dump(const struct dma_buf *dmabuf,
 	const char *device_name = NULL;
 
 	list_for_each_entry(attach_obj, &dmabuf->attachments, node) {
+		struct dma_heap_attachment *a = attach_obj->priv;
+
 		iova = (dma_addr_t)0;
 
 		attach_cnt++;
-		if (!attach_obj->sgt)
+		if (!a || !a->table)
 			if (!dump_all_attach)
 				continue;
 		if (!dev_iommu_fwspec_get(attach_obj->dev)) {
 			if (!dump_all_attach)
 				continue;
-		} else if (attach_obj->sgt) {
-			iova = sg_dma_address(attach_obj->sgt->sgl);
+		} else if (a && a->table && a->mapped) {
+			iova = sg_dma_address(a->table->sgl);
 		}
 
 		device_name = dev_name(attach_obj->dev);
@@ -980,7 +982,7 @@ static void dma_heap_attach_dump(const struct dma_buf *dmabuf,
 			    "\tattach[%d]: iova:0x%-14lx attr:%-4lx dir:%-2d dev:%s\n",
 			    attach_cnt, (unsigned long)iova,
 			    attach_obj->dma_map_attrs,
-			    attach_obj->dir,
+			    a ? a->direction : DMA_NONE,
 			    device_name);
 	}
 	//dmabuf_dump(s, "\tTotal %d devices attached\n", attach_cnt);
@@ -1016,7 +1018,7 @@ static int dma_heap_buf_dump_cb(const struct dma_buf *dmabuf, void *priv)
 		    file_inode(dmabuf->file)->i_ino,
 		    dmabuf->size,
 		    file_count(dmabuf->file) - delta,
-		    dmabuf->ops->cache_sgt_mapping,
+		    0,
 		    dmabuf->exp_name?:"NULL",
 		    dmabuf->name?:"NULL");
 	spin_unlock((spinlock_t *)&dmabuf->name_lock);
@@ -1034,6 +1036,17 @@ static int dma_heap_buf_dump_cb(const struct dma_buf *dmabuf, void *priv)
 	dma_resv_unlock(dmabuf->resv);
 
 	return 0;
+}
+
+static void mtk_dma_buf_get_each(int (*cb)(const struct dma_buf *, void *),
+				void *priv)
+{
+	struct dma_buf *dmabuf = dma_buf_iter_begin();
+
+	while (dmabuf) {
+		cb(dmabuf, priv);
+		dmabuf = dma_buf_iter_next(dmabuf);
+	}
 }
 
 /* support @heap == NULL*/
@@ -1058,7 +1071,7 @@ static long get_dma_heap_buffer_total(struct dma_heap *heap)
 	dump_info.heap = heap;
 	dump_info.ret = 0; /* used to record total size */
 
-	dma_buf_get_each(dma_heap_total_cb, (void *)&dump_info);
+	mtk_dma_buf_get_each(dma_heap_total_cb, (void *)&dump_info);
 
 	return dump_info.ret;
 }
@@ -1253,7 +1266,7 @@ struct dump_fd_data *dmabuf_rbtree_add_all(struct dma_heap *heap,
 	spin_lock_init(&fddata->splock);
 
 	if (pid > 0) {
-		dma_buf_get_each(dmabuf_rbtree_dbg_add_cb, fddata);
+		mtk_dma_buf_get_each(dmabuf_rbtree_dbg_add_cb, fddata);
 		dmabuf_rbtree_add_all_pid(fddata, heap, s, pid, flag);
 		return fddata;
 	}
@@ -1291,7 +1304,7 @@ struct dump_fd_data *dmabuf_rbtree_add_all(struct dma_heap *heap,
 		dmabuf_dump(s, "%s: time:%llu max:%d count:%d\n", __func__,
 			    cur_ts2 - cur_ts1, pid_max, pid_count);
 
-	dma_buf_get_each(dmabuf_rbtree_dbg_add_cb, fddata);
+	mtk_dma_buf_get_each(dmabuf_rbtree_dbg_add_cb, fddata);
 	while (pid_count) {
 		dmabuf_rbtree_add_all_pid(fddata, heap, s, pids[pid_count-1], flag);
 		pid_count--;
@@ -2443,5 +2456,5 @@ static void __exit mtk_dma_heap_debug_exit(void)
 module_init(mtk_dma_heap_debug);
 module_exit(mtk_dma_heap_debug_exit);
 MODULE_LICENSE("GPL v2");
-MODULE_IMPORT_NS(DMA_BUF);
-MODULE_IMPORT_NS(MINIDUMP);
+MODULE_IMPORT_NS("DMA_BUF");
+MODULE_IMPORT_NS("MINIDUMP");

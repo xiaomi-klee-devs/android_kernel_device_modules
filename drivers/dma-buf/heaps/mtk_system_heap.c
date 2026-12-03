@@ -333,6 +333,7 @@ static int system_heap_attach(struct dma_buf *dmabuf,
 	a->dev = attachment->dev;
 	INIT_LIST_HEAD(&a->list);
 	a->mapped = false;
+	a->direction = DMA_NONE;
 	a->uncached = buffer->uncached;
 	attachment->priv = a;
 
@@ -376,6 +377,8 @@ static struct sg_table *mtk_mm_heap_map_dma_buf(struct dma_buf_attachment *attac
 	struct iova_cache_data *cache_data;
 	u64 tm1, tm2, tm_mid;
 	int ret;
+
+	a->direction = direction;
 
 	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(attachment->dev);
 	unsigned int dom_id = 0;
@@ -472,6 +475,8 @@ static struct sg_table *system_heap_map_dma_buf(struct dma_buf_attachment *attac
 	struct sg_table *table = a->table;
 	int attr = attachment->dma_map_attrs;
 	int ret;
+
+	a->direction = direction;
 
 	if (a->uncached)
 		attr |= DMA_ATTR_SKIP_CPU_SYNC;
@@ -1068,8 +1073,6 @@ static int mtk_mm_heap_dma_buf_end_cpu_access_partial(struct dma_buf *dmabuf,
 }
 
 static const struct dma_buf_ops mtk_mm_heap_buf_ops = {
-	/* 1 attachment can only map 1 iova */
-	.cache_sgt_mapping = 1,
 	.attach = system_heap_attach,
 	.detach = system_heap_detach,
 	.map_dma_buf = mtk_mm_heap_map_dma_buf,
@@ -1087,8 +1090,6 @@ static const struct dma_buf_ops mtk_mm_heap_buf_ops = {
 };
 
 static const struct dma_buf_ops system_heap_buf_ops = {
-	/* 1 attachment can only map 1 iova */
-	.cache_sgt_mapping = 1,
 	.attach = system_heap_attach,
 	.detach = system_heap_detach,
 	.map_dma_buf = system_heap_map_dma_buf,
@@ -1103,8 +1104,6 @@ static const struct dma_buf_ops system_heap_buf_ops = {
 };
 
 static const struct dma_buf_ops mtk_slc_heap_buf_ops = {
-	/* 1 attachment can only map 1 iova */
-	.cache_sgt_mapping = 1,
 	.attach = system_heap_attach,
 	.detach = system_heap_detach,
 	.map_dma_buf = system_heap_map_dma_buf,
@@ -1356,25 +1355,12 @@ static struct dma_buf *mtk_slc_heap_allocate(struct dma_heap *heap,
 				       &mtk_slc_heap_buf_ops);
 }
 
-static long mtk_get_pool_size(struct dma_heap *heap)
-{
-	struct mtk_heap_priv_info *heap_priv;
-
-	heap_priv = heap ? dma_heap_get_drvdata(heap) : NULL;
-	if (heap_priv && !heap_priv->uncached)
-		return mtk_dmabuf_page_pool_size(heap);
-
-	return 0;
-}
-
 static const struct dma_heap_ops system_heap_ops = {
 	.allocate = system_heap_allocate,
-	.get_pool_size = mtk_get_pool_size,
 };
 
 static const struct dma_heap_ops mtk_mm_heap_ops = {
 	.allocate = mtk_mm_heap_allocate,
-	.get_pool_size = mtk_get_pool_size,
 };
 
 static const struct dma_heap_ops mtk_slc_heap_ops = {
@@ -1456,8 +1442,6 @@ static int system_heap_buf_priv_dump(const struct dma_buf *dmabuf,
 
 static int set_heap_dev_dma(struct device *heap_dev)
 {
-	int err = 0;
-
 	if (!heap_dev)
 		return -EINVAL;
 
@@ -1470,12 +1454,7 @@ static int set_heap_dev_dma(struct device *heap_dev)
 		if (!heap_dev->dma_parms)
 			return -ENOMEM;
 
-		err = dma_set_max_seg_size(heap_dev, (unsigned int)DMA_BIT_MASK(64));
-		if (err) {
-			devm_kfree(heap_dev, heap_dev->dma_parms);
-			dev_err(heap_dev, "Failed to set DMA segment size, err:%d\n", err);
-			return err;
-		}
+		dma_set_max_seg_size(heap_dev, (unsigned int)DMA_BIT_MASK(64));
 	}
 
 	return 0;
@@ -1792,4 +1771,4 @@ EXPORT_SYMBOL_GPL(dma_buf_get_gid);
 module_init(mtk_system_heap_create);
 module_exit(mtk_system_heap_exit);
 MODULE_LICENSE("GPL");
-MODULE_IMPORT_NS(DMA_BUF);
+MODULE_IMPORT_NS("DMA_BUF");
