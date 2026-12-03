@@ -43,17 +43,17 @@ static int __vtskin_get_temp(struct thermal_zone_device *tz, int *temp)
 		}
 
 		tzd = skin_param[skin_tz->id].tzd[i];
-		if (IS_ERR_OR_NULL(tzd) || !tzd->ops || !tzd->ops->get_temp) {
+		if (IS_ERR_OR_NULL(tzd)) {
 			dev_err(skin_data->dev, "get %s temp fail\n", sensor_name);
 			*temp = THERMAL_TEMP_INVALID;
 			return -EINVAL;
 		}
 
 		if (skin_param[skin_tz->id].operation != OP_COEF) {
-			if (strncmp(tzd->type, "vtskin", strlen("vtskin")) == 0)
+			if (strncmp(thermal_zone_device_type(tzd), "vtskin", strlen("vtskin")) == 0)
 				ret = __vtskin_get_temp(tzd, &tz_temp);
 			else
-				ret = tzd->ops->get_temp(tzd, &tz_temp);
+				ret = thermal_zone_get_temp(tzd, &tz_temp);
 
 			if (ret < 0) {
 				dev_err(skin_data->dev, "%s get_temp fail %d\n", sensor_name, ret);
@@ -77,10 +77,10 @@ static int __vtskin_get_temp(struct thermal_zone_device *tz, int *temp)
 				((unsigned long long)ktime_us_delta(now_time, last_time) < 200000) )
 				tz_temp = last_temp;
 			else {
-				if (strncmp(tzd->type, "vtskin", strlen("vtskin")) == 0)
+				if (strncmp(thermal_zone_device_type(tzd), "vtskin", strlen("vtskin")) == 0)
 					ret = __vtskin_get_temp(tzd, &tz_temp);
 				else
-					ret = tzd->ops->get_temp(tzd, &tz_temp);
+					ret = thermal_zone_get_temp(tzd, &tz_temp);
 
 				if (ret < 0) {
 					dev_err(skin_data->dev, "%s get_temp fail %d\n", sensor_name, ret);
@@ -170,9 +170,11 @@ static int vtskin_probe(struct platform_device *pdev)
 			return ret;
 		}
 
-		ret = snprintf(skin_data->params[i].tz_name, THERMAL_NAME_LENGTH, "%s", tzdev->type);
+		ret = snprintf(skin_data->params[i].tz_name, THERMAL_NAME_LENGTH, "%s",
+			       thermal_zone_device_type(tzdev));
 		if (ret < 0)
-			dev_notice(dev, "copy tz_name fail %s\n", tzdev->type);
+			dev_notice(dev, "copy tz_name fail %s\n",
+				   thermal_zone_device_type(tzdev));
 	}
 
 	plat_vtskin_info = skin_data;
