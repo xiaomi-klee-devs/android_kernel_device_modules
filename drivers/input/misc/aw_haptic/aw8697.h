@@ -1,3 +1,5 @@
+#include <linux/of.h>
+struct platform_device;
 #ifndef _AW8697_H_
 #define _AW8697_H_
 
