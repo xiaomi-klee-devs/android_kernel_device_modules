@@ -19,6 +19,7 @@
 #include <linux/nvmem-provider.h>
 #include <linux/sched/clock.h>
 #include <linux/spmi.h>
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
 #include <mt-plat/aee.h>
