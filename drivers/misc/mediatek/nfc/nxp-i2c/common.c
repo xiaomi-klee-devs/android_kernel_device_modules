@@ -22,6 +22,7 @@
 #include <linux/delay.h>
 
 #include "common_ese.h"
+#include <linux/of.h>
 
 int nfc_parse_dt(struct device *dev, struct platform_configs *nfc_configs,
 		 uint8_t interface)
@@ -194,7 +195,7 @@ int nfc_misc_register(struct nfc_dev *nfc_dev,
         #if (KERNEL_VERSION(6, 3, 0) <= LINUX_VERSION_CODE)
         nfc_dev->nfc_class = class_create(classname);
         #else
-        nfc_dev->nfc_class = class_create(THIS_MODULE, classname);
+        nfc_dev->nfc_class = class_create(classname);
         #endif
 	if (IS_ERR(nfc_dev->nfc_class)) {
 		ret = PTR_ERR(nfc_dev->nfc_class);
