@@ -96,6 +96,8 @@ define_mgk(
     device_modules_dep_ko = [
         "//vendor/mediatek/kernel_modules/fpsgo_cus:fpsgo_cus",
         "//vendor/mediatek/kernel_modules/task_turbo_cus:task_turbo_cus",
+        "//vendor/mediatek/kernel_modules/game_cus:game_cus",
+        "//vendor/mediatek/kernel_modules/connectivity/gps/gps_pwr:gps_pwr",
     ],
     symbol_list = mgk_kmi_symbol_list,
     dtb_files = ["mediatek/klee.dtb", "mediatek/xiaomi_mt6899_common.dtb"],
