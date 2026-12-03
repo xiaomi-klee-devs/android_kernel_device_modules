@@ -35,6 +35,8 @@ static struct gt9896s_ts_core *ts_core;
 
 #include "goodix_ts_core.h"
 #include <linux/spi/spi.h>
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #if LINUX_VERSION_CODE > KERNEL_VERSION(2, 6, 38)
 #include <linux/input/mt.h>
@@ -918,7 +920,7 @@ static const struct attribute_group sysfs_group = {
 };
 
 static ssize_t gt9896s_sysfs_config_write(struct file *file,
-		struct kobject *kobj, struct bin_attribute *attr,
+		struct kobject *kobj, const struct bin_attribute *attr,
 		char *buf, loff_t pos, size_t count)
 {
 	struct platform_device *pdev = container_of(kobj_to_dev(kobj),
@@ -956,7 +958,7 @@ static ssize_t gt9896s_sysfs_config_write(struct file *file,
 }
 
 static ssize_t gt9896s_sysfs_config_read(struct file *file,
-		struct kobject *kobj, struct bin_attribute *attr,
+		struct kobject *kobj, const struct bin_attribute *attr,
 		char *buf, loff_t pos, size_t size)
 {
 	struct platform_device *pdev = container_of(kobj_to_dev(kobj),
@@ -2536,7 +2538,7 @@ err_init:
 	return r;
 }
 
-static int gt9896s_ts_remove(struct platform_device *pdev)
+static void gt9896s_ts_remove(struct platform_device *pdev)
 {
 	struct gt9896s_ts_core *core_data = platform_get_drvdata(pdev);
 
@@ -2551,7 +2553,7 @@ static int gt9896s_ts_remove(struct platform_device *pdev)
 #endif
 	// can't free the memory for tools or gesture module
 	//kfree(core_data);
-	return 0;
+	return;
 }
 
 #ifdef CONFIG_PM
