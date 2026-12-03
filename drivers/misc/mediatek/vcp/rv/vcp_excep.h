@@ -5,6 +5,7 @@
 
 #ifndef __VCP_EXCEP_H__
 #define __VCP_EXCEP_H__
+struct platform_device;
 
 #include <linux/sizes.h>
 #include "vcp_helper.h"
