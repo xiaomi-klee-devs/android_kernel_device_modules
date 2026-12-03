@@ -34,6 +34,7 @@
 #include <linux/notifier.h>
 
 #include "mtk_cm_mgr_common.h"
+#include <linux/of.h>
 //#include <linux/soc/mediatek/mtk-pm-qos.h>
 
 #if IS_ENABLED(CONFIG_MTK_DVFSRC)

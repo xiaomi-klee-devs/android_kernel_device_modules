@@ -210,7 +210,8 @@ static void cm_mgr_cpu_frequency_tracer(void *ignore, unsigned int frequency,
 
 	if (policy) {
 		prev_freq_idx[cluster] = cpufreq_frequency_table_target(
-			policy, frequency, CPUFREQ_RELATION_L);
+			policy, frequency, policy->min, policy->max,
+			CPUFREQ_RELATION_L);
 		prev_freq[cluster] = frequency;
 		if (cm_mgr_use_cpu_to_dram_map)
 			cm_mgr_update_dram_by_cpu_opp(
@@ -1352,7 +1353,7 @@ ERROR:
 	return ret;
 }
 
-static int platform_cm_mgr_remove(struct platform_device *pdev)
+static void platform_cm_mgr_remove(struct platform_device *pdev)
 {
 	cm_mgr_work_ready = 0;
 
@@ -1362,7 +1363,7 @@ static int platform_cm_mgr_remove(struct platform_device *pdev)
 	kfree(cm_mgr_cpu_opp_to_dram);
 	kfree(cm_mgr_buf);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id platform_cm_mgr_of_match[] = {
