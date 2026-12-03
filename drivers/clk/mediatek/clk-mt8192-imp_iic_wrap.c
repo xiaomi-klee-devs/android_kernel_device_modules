@@ -12,6 +12,7 @@
 #include "clk-gate.h"
 
 #include <dt-bindings/clock/mt8192-clk.h>
+#include <linux/of.h>
 
 static const struct mtk_gate_regs imp_iic_wrap_cg_regs = {
 	.set_ofs = 0xe08,

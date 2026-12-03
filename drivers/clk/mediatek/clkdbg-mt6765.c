@@ -621,6 +621,7 @@ u32 get_spm_pwr_status(void)
  */
 
 #include <linux/seq_file.h>
+#include <linux/platform_device.h>
 
 /*
  * init functions

@@ -14,6 +14,7 @@
 #include "clkchk-mt6768.h"
 #include <dt-bindings/power/mt6768-power.h>
 #include "clkchk.h"
+#include <linux/of.h>
 #if IS_ENABLED(CONFIG_MTK_DEVAPC)
 #include <devapc_public.h>
 #endif

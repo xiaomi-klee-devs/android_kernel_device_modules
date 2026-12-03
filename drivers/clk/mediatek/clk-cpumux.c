@@ -11,6 +11,7 @@
 
 #include "clk-mtk.h"
 #include "clk-cpumux.h"
+#include <linux/of.h>
 
 static inline struct mtk_clk_cpumux *to_mtk_clk_cpumux(struct clk_hw *_hw)
 {

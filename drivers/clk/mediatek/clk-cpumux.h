@@ -4,6 +4,7 @@
  * Author: Pi-Cheng Chen <pi-cheng.chen@linaro.org>
  */
 
+#include <linux/of.h>
 #ifndef __DRV_CLK_CPUMUX_H
 #define __DRV_CLK_CPUMUX_H
 

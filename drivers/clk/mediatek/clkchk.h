@@ -5,6 +5,7 @@
  */
 #include <linux/pm_domain.h>
 #include <linux/regmap.h>
+struct platform_device;
 
 #ifndef __MTK_CLK_CHK_H
 #define __MTK_CLK_CHK_H

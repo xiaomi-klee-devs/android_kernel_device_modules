@@ -12,6 +12,7 @@
 
 #include "mtk-pd-chk.h"
 #include "clkchk-mt6761.h"
+#include <linux/of.h>
 
 #define TAG				"[pdchk] "
 #define BUG_ON_CHK_ENABLE		0

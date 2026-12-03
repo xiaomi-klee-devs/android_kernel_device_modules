@@ -31,6 +31,7 @@
 #include "clkchk-mt6899.h"
 #include "clk-fmeter.h"
 #include "clk-mt6899-fmeter.h"
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_VCP_SUPPORT)
 #include "vcp_status.h"
