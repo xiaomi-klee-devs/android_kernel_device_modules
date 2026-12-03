@@ -14,7 +14,7 @@
 #include <linux/soc/mediatek/mtk_ise_lpm.h>
 #include <linux/soc/mediatek/mtk-ise-mbox.h>
 #include "mi_ufs/include/mi_ufshcd.h"
-#include <ufshcd-priv.h>
+#include "mi_ufs/core/mi_ufshcd-priv.h"
 
 #include "ufs-mediatek-dbg.h"
 #include "ufs-mediatek-mimic.h"

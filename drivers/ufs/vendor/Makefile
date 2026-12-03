@@ -68,6 +68,7 @@ ufs-mediatek-mod-y += \
 	../mi_ufs/core/mi_ufs-fault-injection.o \
 	../mi_ufs/core/mi_ufshcd-crypto.o \
 	../mi_ufs/core/mi_ufs-hwmon.o \
+	../mi_ufs/core/mi_ufs_vendor_hooks.o \
 	../mi_ufs/host/mi_ufshcd-pltfrm.o
 
 ufs-mediatek-mod-ise-y += \
@@ -79,6 +80,7 @@ ufs-mediatek-mod-ise-y += \
 	../mi_ufs/core/mi_ufs-fault-injection.o \
 	../mi_ufs/core/mi_ufshcd-crypto.o \
 	../mi_ufs/core/mi_ufs-hwmon.o \
+	../mi_ufs/core/mi_ufs_vendor_hooks.o \
 	../mi_ufs/host/mi_ufshcd-pltfrm.o
 endif
 
