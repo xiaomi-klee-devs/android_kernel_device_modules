@@ -23,6 +23,8 @@
 #include <trace/hooks/vendor_hooks.h>
 #include "mtk-afe-external.h"
 #include <linux/timer.h>
+#include <linux/platform_device.h>
+#include <linux/of.h>
 
 #define OFFLOAD_IPIMSG_TIMEOUT (25)
 /* current  support for 60fps = 16.67ms  */
@@ -908,7 +910,7 @@ static int mtk_compr_send_query_tstamp(void)
 
 static int mtk_compr_offload_pointer(struct snd_soc_component *component,
 				     struct snd_compr_stream *stream,
-				     struct snd_compr_tstamp *tstamp)
+				     struct snd_compr_tstamp64 *tstamp)
 {
 	int ret = 0;
 	int data = 0;
