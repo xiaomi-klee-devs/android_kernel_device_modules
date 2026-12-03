@@ -147,9 +147,9 @@ static int videogo_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int videogo_remove(struct platform_device *pdev)
+static void videogo_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static const struct of_device_id videogo_of_match[] = {
