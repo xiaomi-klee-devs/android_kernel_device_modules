@@ -119,6 +119,7 @@ static unsigned long __read_mostly tracing_mark_write_addr;
 
 /* CCF */
 #include <linux/clk.h>
+#include <linux/of.h>
 struct WPE_CLK_STRUCT {
 	struct clk *CG_IMGSYS_WPE_A;
 	struct clk *CG_IMGSYS_WPE_B;
@@ -5356,7 +5357,7 @@ EXIT:
 /***********************************************************************
  * Called when the device is being detached from the driver
  ***********************************************************************/
-static signed int WPE_remove(struct platform_device *pDev)
+static void WPE_remove(struct platform_device *pDev)
 {
 	/*struct resource *pRes; */
 	signed int IrqNum;
@@ -5412,7 +5413,7 @@ static signed int WPE_remove(struct platform_device *pDev)
 	class_destroy(pWPEClass);
 	pWPEClass = NULL;
 	/*  */
-	return 0;
+	return;
 }
 
 /***********************************************************************

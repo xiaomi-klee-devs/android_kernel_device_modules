@@ -56,6 +56,7 @@
 #include <linux/module.h>
 #include <linux/kernel.h>
 #include <linux/init.h>
+#include <linux/of.h>
 
 #ifdef CONFIG_COMPAT
 /* 64 bit */
@@ -4611,7 +4612,7 @@ EXIT:
 /******************************************************************************
  * Called when the device is being detached from the driver
  ******************************************************************************/
-static signed int MFB_remove(struct platform_device *pDev)
+static void MFB_remove(struct platform_device *pDev)
 {
 	/*struct resource *pRes;*/
 	signed int IrqNum;
@@ -4670,7 +4671,7 @@ static signed int MFB_remove(struct platform_device *pDev)
 	device_destroy(pMFBClass, MFBDevNo);
 	class_destroy(pMFBClass);
 	pMFBClass = NULL;
-	return 0;
+	return;
 }
 
 /******************************************************************************

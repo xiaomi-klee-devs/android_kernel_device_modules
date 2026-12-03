@@ -104,6 +104,7 @@
 #include <archcounter_timesync.h>
 
 #include <ccu_inc.h>
+#include <linux/of.h>
 
 /*  */
 #ifndef MTRUE
@@ -8660,7 +8661,7 @@ EXIT:
 /******************************************************************************
  * Called when the device is being detached from the driver
  *****************************************************************************/
-static int ISP_remove(struct platform_device *pDev)
+static void ISP_remove(struct platform_device *pDev)
 {
 	int IrqNum;
 	int i;
@@ -8688,7 +8689,7 @@ static int ISP_remove(struct platform_device *pDev)
 	class_destroy(pIspClass);
 	pIspClass = NULL;
 	/*  */
-	return 0;
+	return;
 }
 
 static int ISP_suspend(

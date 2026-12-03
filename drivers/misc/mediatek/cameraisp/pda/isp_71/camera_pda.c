@@ -25,6 +25,9 @@
 #include <soc/mediatek/smi.h>  // mtk_smi_larb_get()
 
 #include "camera_pda.h"
+#include <linux/of.h>
+#include <linux/of_platform.h>
+#include <linux/platform_device.h>
 
 // --------- define region --------
 // #define FPGA_UT

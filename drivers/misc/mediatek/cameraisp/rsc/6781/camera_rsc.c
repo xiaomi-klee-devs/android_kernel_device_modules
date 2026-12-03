@@ -117,6 +117,7 @@ static unsigned long __read_mostly tracing_mark_write_addr;
 /*  #include "smi_common.h" */
 
 #include <linux/pm_wakeup.h>
+#include <linux/of.h>
 /* CCF */
 
 #if !IS_ENABLED(CONFIG_MTK_LEGACY) && IS_ENABLED(CONFIG_COMMON_CLK) /*CCF*/
@@ -3269,7 +3270,7 @@ EXIT:
 /*******************************************************************************
  * Called when the device is being detached from the driver
  ******************************************************************************/
-static signed int RSC_remove(struct platform_device *pDev)
+static void RSC_remove(struct platform_device *pDev)
 {
 	/*struct resource *pRes;*/
 	signed int IrqNum;
@@ -3333,7 +3334,7 @@ static signed int RSC_remove(struct platform_device *pDev)
 	pm_qos_remove_request(&rsc_pm_qos_request);
 #endif
 
-	return 0;
+	return;
 }
 
 /*******************************************************************************

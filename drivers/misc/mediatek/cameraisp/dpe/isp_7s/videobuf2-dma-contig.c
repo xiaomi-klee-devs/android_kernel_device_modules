@@ -764,7 +764,7 @@ EXPORT_SYMBOL_GPL(vb2_dpe_dma_contig_memops_isp7s);
 		return -ENOMEM;
 	}
 	if (dma_get_max_seg_size(dev) < size)
-		return dma_set_max_seg_size(dev, size);
+		dma_set_max_seg_size(dev, size);
 
 	return 0;
 }
