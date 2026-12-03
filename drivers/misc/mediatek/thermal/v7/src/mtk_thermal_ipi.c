@@ -14,6 +14,8 @@
 #include <linux/delay.h>
 #include <linux/seq_file.h>
 #include "mt-plat/mtk_thermal_monitor.h"
+#include <linux/platform_device.h>
+#include <linux/of.h>
 
 #if THERMAL_ENABLE_TINYSYS_SSPM || THERMAL_ENABLE_ONLY_TZ_SSPM
 static kuid_t uid = KUIDT_INIT(0);

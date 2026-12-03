@@ -19,6 +19,7 @@
 #include <linux/uidgid.h>
 #include <linux/slab.h>
 #include <tmp_btscharger.h>
+#include <linux/of.h>
 #if IS_ENABLED(CONFIG_DEVICE_MODULES_MEDIATEK_MT6577_AUXADC)
 #include <linux/iio/consumer.h>
 #endif
@@ -1295,9 +1296,9 @@ err_unreg:
 	return 0;
 }
 
-static int mtktscharger_pdrv_remove(struct platform_device *pdev)
+static void mtktscharger_pdrv_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 
