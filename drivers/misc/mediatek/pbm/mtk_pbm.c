@@ -29,6 +29,7 @@
 #include <mtk_gpufreq.h>
 #endif
 #include "mtk_pbm_gpu_cb.h"
+#include <linux/platform_device.h>
 
 #define DEFAULT_PBM_WEIGHT 1024
 #define MAX_FLASH_POWER 3500

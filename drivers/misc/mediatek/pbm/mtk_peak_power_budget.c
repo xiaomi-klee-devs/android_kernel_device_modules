@@ -30,6 +30,7 @@
 #include "mtk_cg_peak_power_throttling_table.h"
 #include "mtk_cg_peak_power_throttling_core.h"
 #include "mtk_peak_power_budget_cgppt.h"
+#include <linux/platform_device.h>
 
 #define STR_SIZE 1024
 #define MAX_VALUE 0x7FFF
