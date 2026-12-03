@@ -5,6 +5,7 @@
 
 #ifndef __MTK_PE2_H
 #define __MTK_PE2_H
+struct platform_device;
 
 #include "mtk_charger_algorithm_class.h"
 

@@ -6,6 +6,7 @@
  * Author: ChiYuan Huang <cy_huang@richtek.com>
  */
 
+#include <linux/of.h>
 #ifndef __LINUX_UFCS_CLASS_H__
 #define __LINUX_UFCS_CLASS_H__
 

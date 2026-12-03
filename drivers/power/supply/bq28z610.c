@@ -35,6 +35,7 @@
 #include <linux/mca/common/mca_log.h>
 #include "bq28z610.h"
 #include "mtk_battery.h"
+#include <linux/of.h>
 
 #ifndef MCA_LOG_TAG
 #define MCA_LOG_TAG "mca_fg_info"
