@@ -5,6 +5,7 @@
 
 #ifndef _MTK_VKMS_DRV_H_
 #define _MTK_VKMS_DRV_H_
+struct platform_device;
 
 #include <linux/hrtimer.h>
 
