@@ -14,6 +14,8 @@
 #include <linux/of_gpio.h>
 #include <linux/version.h>
 #include <linux/workqueue.h>
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #ifdef CONFIG_COMPAT
 #include <linux/compat.h>
@@ -313,7 +315,7 @@ static struct miscdevice tpd_misc_device = {
 static int __init tpd_device_init(void);
 static void __exit tpd_device_exit(void);
 static int tpd_probe(struct platform_device *pdev);
-static int tpd_remove(struct platform_device *pdev);
+static void tpd_remove(struct platform_device *pdev);
 static struct work_struct tpd_init_work;
 static struct workqueue_struct *tpd_init_workqueue;
 static int tpd_suspend_flag;
