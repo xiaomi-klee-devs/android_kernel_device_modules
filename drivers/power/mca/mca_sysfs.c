@@ -68,7 +68,7 @@ static struct mca_sysfs_class_node *mca_sysfs_get_or_create_class(const char *cl
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 6, 9))
 	l_node->mca_class = class_create(cls_name);
 #else
-	l_node->mca_class = class_create(THIS_MODULE, cls_name);
+	l_node->mca_class = class_create(cls_name);
 #endif
 	if (!l_node->mca_class) {
 		kfree(l_node);
