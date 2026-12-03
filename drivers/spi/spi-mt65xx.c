@@ -1708,7 +1708,7 @@ static int mtk_spi_probe(struct platform_device *pdev)
 	int i, irq, ret, addr_bits;
 	const char *clk_type = NULL;
 
-	master = spi_alloc_controller(&pdev->dev, sizeof(*mdata));
+	master = spi_alloc_host(&pdev->dev, sizeof(*mdata));
 	if (!master) {
 		dev_err(&pdev->dev, "failed to alloc spi master\n");
 		return -ENOMEM;
