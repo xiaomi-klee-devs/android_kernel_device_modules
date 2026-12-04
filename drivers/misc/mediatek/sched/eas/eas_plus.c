@@ -1054,14 +1054,14 @@ static inline unsigned long task_util_est(struct task_struct *p)
 
 static inline s64 entity_key(struct cfs_rq *cfs_rq, struct sched_entity *se)
 {
-	return (s64)(se->vruntime - cfs_rq->min_vruntime);
+	return (s64)(se->vruntime - cfs_rq->zero_vruntime);
 }
 
 int _entity_eligible(struct cfs_rq *cfs_rq, struct sched_entity *se)
 {
 	struct sched_entity *curr = cfs_rq->curr;
-	s64 avg = cfs_rq->avg_vruntime;
-	long load = cfs_rq->avg_load;
+	s64 key, avg = cfs_rq->sum_w_vruntime;
+	long load = cfs_rq->sum_weight;
 
 	if (curr && curr->on_rq) {
 		unsigned long weight = scale_load_down(curr->load.weight);
@@ -1070,7 +1070,24 @@ int _entity_eligible(struct cfs_rq *cfs_rq, struct sched_entity *se)
 		load += weight;
 	}
 
-	return avg >= entity_key(cfs_rq, se) * load;
+	key = entity_key(cfs_rq, se);
+
+#ifdef CONFIG_64BIT
+#ifdef CONFIG_ARCH_SUPPORTS_INT128
+	return avg >= (__int128)key * load;
+#else
+	{
+		s64 rhs;
+
+		if (check_mul_overflow(key, load, &rhs))
+			return key <= 0;
+
+		return avg >= rhs;
+	}
+#endif
+#else
+	return avg >= key * load;
+#endif
 }
 
 void mtk_sched_switch(void *data, struct task_struct *prev,
@@ -1109,7 +1126,6 @@ void mtk_update_misfit_status(void *data, struct task_struct *p, struct rq *rq, 
 
 	if (!p || p->nr_cpus_allowed == 1) {
 		rq->misfit_task_load = 0;
-		rq->misfit_reason = -1;
 		return;
 	}
 
@@ -1120,7 +1136,6 @@ void mtk_update_misfit_status(void *data, struct task_struct *p, struct rq *rq, 
 	fits = util_fits_capacity(util, uclamp_min, uclamp_max, capacity, cpu_of(rq));
 	if (fits > 0) {
 		rq->misfit_task_load = 0;
-		rq->misfit_reason = -1;
 		goto out;
 	}
 
@@ -1130,7 +1145,6 @@ void mtk_update_misfit_status(void *data, struct task_struct *p, struct rq *rq, 
 	 */
 	misfit_task_load = task_h_load(p);
 	rq->misfit_task_load = max_t(unsigned long, misfit_task_load, 1);
-	rq->misfit_reason = MISFIT_PERF;
 
 out:
 	if (trace_sched_mtk_update_misfit_status_enabled())

@@ -71,7 +71,7 @@ MODULE_LICENSE("GPL");
 /* Runqueue only has SCHED_IDLE tasks enqueued */
 static int sched_idle_rq(struct rq *rq)
 {
-	return unlikely(rq->nr_running == rq->cfs.idle_h_nr_running &&
+	return unlikely(rq->nr_running == rq->cfs.h_nr_idle &&
 			rq->nr_running);
 }
 
@@ -702,28 +702,28 @@ unsigned int get_uclamp_min_ls(void)
 EXPORT_SYMBOL_GPL(get_uclamp_min_ls);
 
 /*
- * attach_task() -- attach the task detached by detach_task() to its new rq.
+ * mtk_attach_task() -- attach the task detached by detach_task() to its new rq.
  */
-static void attach_task(struct rq *rq, struct task_struct *p)
+static void mtk_attach_task(struct rq *rq, struct task_struct *p)
 {
 	lockdep_assert_rq_held(rq);
 
 	BUG_ON(task_rq(p) != rq);
 	activate_task(rq, p, ENQUEUE_NOCLOCK);
-	check_preempt_curr(rq, p, 0);
+	resched_curr(rq);
 }
 
 /*
- * attach_one_task() -- attaches the task returned from detach_one_task() to
+ * mtk_attach_one_task() -- attaches the task returned from detach_one_task() to
  * its new rq.
  */
-static void attach_one_task(struct rq *rq, struct task_struct *p)
+static void mtk_attach_one_task(struct rq *rq, struct task_struct *p)
 {
 	struct rq_flags rf;
 
 	rq_lock(rq, &rf);
 	update_rq_clock(rq);
-	attach_task(rq, p);
+	mtk_attach_task(rq, p);
 	rq_unlock(rq, &rf);
 }
 
@@ -2631,7 +2631,7 @@ out_unlock:
 	rq_unlock(busiest_rq, &rf);
 
 	if (deactivated)
-		attach_one_task(target_rq, target_task);
+		mtk_attach_one_task(target_rq, target_task);
 
 	raw_spin_unlock(&target_task->pi_lock);
 	put_task_struct(target_task);
@@ -2731,7 +2731,7 @@ void try_to_pull_VVIP(int this_cpu, bool *had_pull_vvip, struct rq_flags *src_rf
 
 				if (trace_sched_force_migrate_enabled())
 					trace_sched_force_migrate(p, this_cpu, MIGR_IDLE_PULL_VIP_RUNNABLE);
-				attach_one_task(this_rq, p);
+				mtk_attach_one_task(this_rq, p);
 				*had_pull_vvip = true;
 				goto unlock;
 			}
@@ -2858,7 +2858,7 @@ void mtk_sched_newidle_balance(void *data, struct rq *this_rq, struct rq_flags *
 		if (p) {
 			if (trace_sched_force_migrate_enabled())
 				trace_sched_force_migrate(p, this_cpu, MIGR_IDLE_BALANCE);
-			attach_one_task(this_rq, p);
+			mtk_attach_one_task(this_rq, p);
 			break;
 		}
 	}
@@ -2880,11 +2880,11 @@ out:
 	 * have been enqueued in the meantime. Since we're not going idle,
 	 * pretend we pulled a task.
 	 */
-	if (this_rq->cfs.h_nr_running && !*pulled_task)
+	if (this_rq->cfs.h_nr_runnable && !*pulled_task)
 		*pulled_task = 1;
 
 	/* Is there a task of a high priority class? */
-	if (this_rq->nr_running != this_rq->cfs.h_nr_running)
+	if (this_rq->nr_running != this_rq->cfs.h_nr_runnable)
 		*pulled_task = -1;
 
 	if (*pulled_task)

@@ -314,7 +314,7 @@ out:
 }
 EXPORT_SYMBOL(group_set_cgroup_colocate);
 
-static inline struct task_group *css_tg(struct cgroup_subsys_state *css)
+static inline struct task_group *mtk_css_tg(struct cgroup_subsys_state *css)
 {
 	return css ? container_of(css, struct task_group, css) : NULL;
 }
@@ -322,9 +322,9 @@ static inline struct task_group *css_tg(struct cgroup_subsys_state *css)
 static void group_update_tg_pointer(struct cgroup_subsys_state *css)
 {
 	if (!strcmp(css->cgroup->kn->name, "top-app"))
-		init_topapp_tg(css_tg(css));
+		init_topapp_tg(mtk_css_tg(css));
 	else
-		init_tg(css_tg(css));
+		init_tg(mtk_css_tg(css));
 }
 
 static void group_init_tg_pointers(void)

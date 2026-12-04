@@ -597,10 +597,10 @@ TRACE_EVENT(sched_rq_load,
 	),
 
 	TP_fast_assign(
-		__entry->nr_running = rq->h_nr_runnable;
-		__entry->h_nr_runnable = rq->h_nr_runnable;
-		__entry->h_nr_idle = rq->h_nr_idle;
-		__entry->h_nr_idle = rq->h_nr_idle;
+		__entry->nr_running = rq->nr_queued;
+		__entry->h_nr_running = rq->h_nr_runnable;
+		__entry->idle_nr_running = rq->h_nr_idle;
+		__entry->idle_h_nr_running = rq->h_nr_idle;
 		__entry->last_update_time = rq->avg.last_update_time;
 		__entry->load_sum = rq->avg.load_sum;
 		__entry->runnable_sum = rq->avg.load_sum;
@@ -614,9 +614,9 @@ TRACE_EVENT(sched_rq_load,
 
 	TP_printk("nr_running=%u h_nr_running=%u idle_nr_running=%u idle_h_nr_running=%u last_update_time=%llu load_sum=%llu runnable_sum=%llu util_sum=%u period_contrib=%u load_avg=%lu runnable_avg=%lu util_avg=%lu enqueued=%d",
 		__entry->nr_running,
-		__entry->h_nr_runnable,
-		__entry->h_nr_idle,
-		__entry->h_nr_idle,
+		__entry->h_nr_running,
+		__entry->idle_nr_running,
+		__entry->idle_h_nr_running,
 		__entry->last_update_time,
 		__entry->load_sum,
 		__entry->runnable_sum,
