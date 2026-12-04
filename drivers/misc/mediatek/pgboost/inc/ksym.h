@@ -15,6 +15,7 @@
 #include <linux/printk.h>
 #include <linux/kernel.h>
 #include <linux/platform_device.h>
+#include <asm/memory.h>
 
 #define KV		(kimage_vaddr+64*1024)
 #define S_MAX		SZ_128M
