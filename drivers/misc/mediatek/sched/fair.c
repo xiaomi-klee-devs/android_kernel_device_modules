@@ -192,7 +192,7 @@ static inline void eenv_pd_busy_time(struct energy_env *eenv,
 		busy_time += mtk_cpu_util(cpu, util, ENERGY_UTIL,
 					NULL, 0, 1024);
 #else
-		busy_time += effective_cpu_util(cpu, util, ENERGY_UTIL, NULL);
+		busy_time += effective_cpu_util(cpu, util, NULL, NULL);
 #endif
 	}
 
@@ -236,7 +236,7 @@ eenv_pd_max_util(struct energy_env *eenv, struct cpumask *pd_cpus,
 			else
 				cpu_util = mtk_cpu_util(cpu, util, FREQUENCY_UTIL, tsk, 0, 1024);
 #else
-			cpu_util = effective_cpu_util(cpu, util, FREQUENCY_UTIL, tsk);
+			cpu_util = effective_cpu_util(cpu, util, NULL, NULL);
 #endif
 			eenv->cpu_max_util[cpu][dst_idx] = cpu_util;
 		} else
@@ -259,7 +259,7 @@ eenv_pd_max_util(struct energy_env *eenv, struct cpumask *pd_cpus,
 			cpu_util_base = mtk_cpu_util(cpu, util_base, FREQUENCY_UTIL, NULL,
 					0, 1024);
 #else
-			cpu_util_base = effective_cpu_util(cpu, util, FREQUENCY_UTIL, tsk);
+			cpu_util_base = effective_cpu_util(cpu, util, NULL, NULL);
 #endif
 			eenv->cpu_max_util[cpu][0] = cpu_util_base;
 			if (trace_sched_max_util_enabled())
@@ -366,8 +366,8 @@ static inline void eenv_init(struct energy_env *eenv, struct task_struct *p,
 		pd_idx = cpu = cpumask_first(cpus);
 		eenv->gear_idx = topology_cluster_id(pd_idx);
 		cpu_thermal_cap = arch_scale_cpu_capacity(cpu);
-		/* copy arch_scale_thermal_pressure() code and add read_once to avoid data-racing */
-		cpu_thermal_cap -= READ_ONCE(per_cpu(thermal_pressure, cpu));
+		/* copy 0UL code and add read_once to avoid data-racing */
+		cpu_thermal_cap -= 0UL;
 
 		eenv->pds_cpu_cap[pd_idx] = cpu_thermal_cap;
 		eenv->pds_cap[pd_idx] = 0;
@@ -1094,7 +1094,7 @@ void mtk_can_migrate_task(void *data, struct task_struct *p,
 			*can_migrate = 0;
 			return;
 		} else if ((num_vip_src-1 == num_vip_dst) &&
-			(capacity_orig_of(src_cpu) > capacity_orig_of(dst_cpu))) {
+			(arch_scale_cpu_capacity(src_cpu) > arch_scale_cpu_capacity(dst_cpu))) {
 			*can_migrate = 0;
 			return;
 		}
@@ -1668,8 +1668,8 @@ static inline bool task_demand_fits(struct task_struct *p, int dst_cpu)
 	unsigned int margin;
 	bool AM_enabled;
 	unsigned int sugov_margin;
-	unsigned long dst_capacity = capacity_orig_of(dst_cpu);
-	unsigned long src_capacity = capacity_orig_of(src_cpu);
+	unsigned long dst_capacity = arch_scale_cpu_capacity(dst_cpu);
+	unsigned long src_capacity = arch_scale_cpu_capacity(src_cpu);
 
 	if (dst_capacity == SCHED_CAPACITY_SCALE)
 		return true;
@@ -1710,7 +1710,7 @@ inline int util_fits_capacity(unsigned long util, unsigned long uclamp_min,
 	unsigned long ceiling, cap_after_ceiling;
 	bool AM_enabled = adaptive_margin_enabled[cpu];
 	unsigned int sugov_margin = AM_enabled ? get_adaptive_margin(cpu) : SCHED_CAPACITY_SCALE;
-	unsigned long capacity_orig_thermal, capacity_orig = capacity_orig_of(cpu);
+	unsigned long capacity_orig_thermal, capacity_orig = arch_scale_cpu_capacity(cpu);
 	int fit, uclamp_max_fits, uclamp_involve;
 
 
@@ -1727,7 +1727,7 @@ inline int util_fits_capacity(unsigned long util, unsigned long uclamp_min,
 	if (!updown_migration_enable)
 		ceiling = SCHED_CAPACITY_SCALE;
 	else
-		ceiling = SCHED_CAPACITY_SCALE * capacity_orig_of(cpu) / sched_capacity_up_margin[cpu];
+		ceiling = SCHED_CAPACITY_SCALE * arch_scale_cpu_capacity(cpu) / sched_capacity_up_margin[cpu];
 
 	/* Whether PELT fit after considering up-down migration ? */
 	cap_after_ceiling = min(ceiling, capacity);
@@ -1740,7 +1740,7 @@ inline int util_fits_capacity(unsigned long util, unsigned long uclamp_min,
 
 	/* Change fit status from 1 to -1 only if uclamp min raise util. */
 	uclamp_min = min(uclamp_min, uclamp_max);
-	capacity_orig_thermal = min(cap_after_ceiling, (capacity_orig - arch_scale_thermal_pressure(cpu)));
+	capacity_orig_thermal = min(cap_after_ceiling, (capacity_orig - 0UL));
 	if (fit && (util < uclamp_min) && (uclamp_min > capacity_orig_thermal))
 		fit = -1;
 
@@ -1754,7 +1754,7 @@ inline int util_fits_capacity(unsigned long util, unsigned long uclamp_min,
 #else
 static inline bool task_demand_fits(struct task_struct *p, int cpu)
 {
-	unsigned long capacity = capacity_orig_of(cpu);
+	unsigned long capacity = arch_scale_cpu_capacity(cpu);
 
 	if (capacity == SCHED_CAPACITY_SCALE)
 		return true;
@@ -1767,7 +1767,7 @@ inline int util_fits_capacity(unsigned long util, unsigned long uclamp_min,
 {
 	bool AM_enabled = adaptive_margin_enabled[cpu];
 	unsigned int sugov_margin = AM_enabled ? get_adaptive_margin(cpu) : SCHED_CAPACITY_SCALE;
-	unsigned long capacity_orig_thermal, capacity_orig = capacity_orig_of(cpu);
+	unsigned long capacity_orig_thermal, capacity_orig = arch_scale_cpu_capacity(cpu);
 	int fit, uclamp_max_fits, uclamp_involve;
 
 	uclamp_min = clamp((uclamp_min * DEFAULT_MARGIN) >> SCHED_FIXEDPOINT_SHIFT,
@@ -1782,7 +1782,7 @@ inline int util_fits_capacity(unsigned long util, unsigned long uclamp_min,
 	fit = fits_capacity(util, capacity, sugov_margin);
 
 	/* Change fit status from 0 to 1 only if uclamp max restrict util. */
-	capacity_orig_thermal = (capacity_orig - arch_scale_thermal_pressure(cpu));
+	capacity_orig_thermal = (capacity_orig - 0UL);
 	uclamp_max_fits = (capacity_orig == SCHED_CAPACITY_SCALE) && (uclamp_max == SCHED_CAPACITY_SCALE);
 	uclamp_max_fits = !uclamp_max_fits && (uclamp_max <= capacity_orig);
 	fit = fit || uclamp_max_fits;
@@ -2076,7 +2076,7 @@ static void mtk_find_best_candidates(struct cpumask *candidates, struct task_str
 				continue;
 
 			if (available_idle_cpu(cpu)) {
-				cpu_cap = capacity_orig_of(cpu);
+				cpu_cap = arch_scale_cpu_capacity(cpu);
 				idle = idle_get_state(cpu_rq(cpu));
 				if (idle && idle->exit_latency > pd_min_exit_lat &&
 						cpu_cap == target_cap)
@@ -2543,7 +2543,7 @@ static struct task_struct *detach_a_hint_task(struct rq *src_rq, int dst_cpu)
 
 	rcu_read_lock();
 	in_many_heavy_tasks = rd->android_vendor_data1;
-	src_capacity = capacity_orig_of(src_rq->cpu);
+	src_capacity = arch_scale_cpu_capacity(src_rq->cpu);
 	dst_capacity = cpu_cap_ceiling(dst_cpu);
 	list_for_each_entry_reverse(p,
 			&src_rq->cfs_tasks, se.group_node) {

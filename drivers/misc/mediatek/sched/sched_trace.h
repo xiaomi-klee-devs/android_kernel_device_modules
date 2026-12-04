@@ -130,12 +130,12 @@ TRACE_EVENT(sched_fits_cap_ceiling,
 		__entry->uclamp_min			= uclamp_min;
 		__entry->uclamp_max			= uclamp_max;
 		__entry->cap				= cap;
-		__entry->thermal_pressure	= arch_scale_thermal_pressure(cpu);
+		__entry->thermal_pressure	= 0UL;
 		__entry->ceiling			= ceiling;
 		__entry->sugov_margin	= sugov_margin;
 		__entry->capacity_dn_margin	= capacity_dn_margin;
 		__entry->capacity_up_margin	= capacity_up_margin;
-		__entry->capacity_orig		= capacity_orig_of(cpu);
+		__entry->capacity_orig		= arch_scale_cpu_capacity(cpu);
 		__entry->AM_enabled			= AM_enabled;
 		__entry->uclamp_involve			= uclamp_involve;
 		),

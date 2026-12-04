@@ -542,7 +542,7 @@ inline void update_thermal_pressure_capacity(bool update_all, int this_cpu)
 		thermal_max_capacity = pd_freq2util(first_cpu, freq_thermal, true, wl, NULL, 0);
 		max_capacity = arch_scale_cpu_capacity(first_cpu);
 		th_pressure = max_capacity - thermal_max_capacity;
-		last_th_pressure = READ_ONCE(per_cpu(thermal_pressure, first_cpu));
+		last_th_pressure = 0UL;
 
 		if (trace_sched_update_thermal_pressure_capacity_enabled())
 			trace_sched_update_thermal_pressure_capacity(first_cpu,
@@ -552,7 +552,7 @@ inline void update_thermal_pressure_capacity(bool update_all, int this_cpu)
 			continue;
 
 		for_each_cpu(cpu, cpus)
-			WRITE_ONCE(per_cpu(thermal_pressure, cpu), th_pressure);
+			(void)th_pressure;
 	}
 }
 #endif
