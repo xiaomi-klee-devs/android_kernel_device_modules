@@ -4,6 +4,7 @@
  */
 #ifdef __aarch64__
 #include <asm/pointer_auth.h>
+#include <asm/stacktrace/frame.h>
 #include <asm/stacktrace/common.h>
 #endif
 #include <asm/current.h>

@@ -24,3 +24,5 @@ subdir-ccflags-y += -I$(srctree)/include/
 
 obj-$(CONFIG_MTK_HANG_DETECT) += monitor_hang.o
 monitor_hang-objs += hang_detect.o hang_unwind.o
+
+ccflags-y += -Wno-array-bounds
