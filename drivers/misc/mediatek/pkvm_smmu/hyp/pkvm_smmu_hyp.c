@@ -705,8 +705,7 @@ void mtk_smmu_secure_v2(struct user_pt_regs *regs)
 		 *	| VM 0 (unmap) | VM 1 (rwx) |
 		 *	|___________________________|
 		 */
-		ret = pkvm_smmu_ops->host_donate_hyp(pfn, 1 << order,
-								false);
+		ret = pkvm_smmu_ops->host_donate_hyp(pfn, 1 << order);
 		if (!ret)
 			pkvm_smmu_ops->puts("mtk_smmu_secure_v2 : host_donate_hyp fail");
 	}
