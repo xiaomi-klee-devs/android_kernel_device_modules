@@ -838,6 +838,7 @@ def get_overlay_modules_list():
         mgk_64_device_modules.remove("drivers/misc/mediatek/flashlight/v4l2/k6983v1_64_alpha/sy7806.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/wlcdrv/wlcdrv.ko")
         mgk_64_device_modules.remove("drivers/power/supply/k6985v1_64_alpha/bq2579x.ko")
+        mgk_64_device_modules.remove("drivers/power/supply/k6985v1_64_alpha/bq28z610.ko")
 
     if "auto.config" in DEFCONFIG_OVERLAYS:
         mgk_64_platform_device_modules.update({"drivers/clk/mediatek/clk-mt6991-ivi.ko":"mt6991"})
