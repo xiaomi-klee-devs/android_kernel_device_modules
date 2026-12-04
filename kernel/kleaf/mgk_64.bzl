@@ -157,7 +157,7 @@ mgk_64_device_modules = [
     "drivers/dma-buf/heaps/mtk_heap_debug.ko",
     "drivers/dma-buf/heaps/mtk_heap_refill.ko",
     "drivers/dma-buf/heaps/mtk_sec_heap.ko",
-    #"drivers/dma-buf/heaps/page_pool.ko",
+    "drivers/dma-buf/heaps/page_pool.ko",
     "drivers/dma-buf/heaps/system_heap.ko",
     "drivers/misc/mediatek/pkvm_smmu/pkvm_smmu.ko",
     "drivers/misc/mediatek/simtray/simtray.ko",
