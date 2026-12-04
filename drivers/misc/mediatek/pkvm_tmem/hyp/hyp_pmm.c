@@ -71,7 +71,7 @@ int secure_pglist_common(uint64_t pglist_pfn,
 //		tmem_ops->puts("pfn = ");
 //		tmem_ops->putx64(pfn);
 		if (enable)
-			rc = tmem_ops->host_donate_hyp(pfn, 1 << order, false);
+			rc = tmem_ops->host_donate_hyp(pfn, 1 << order);
 		else
 			rc = tmem_ops->hyp_donate_host(pfn, 1 << order);
 		if (rc != 0) {
