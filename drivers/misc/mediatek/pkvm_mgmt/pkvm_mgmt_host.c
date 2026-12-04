@@ -20,12 +20,11 @@ int __kvm_nvhe_mtk_smc_handler_hyp_init(const struct pkvm_module_ops *ops);
 static int __init mtk_smc_handler_nvhe_init(void)
 {
 	int ret;
-	unsigned long token;
 
 	if (!is_protected_kvm_enabled())
 		return 0;
 
-	ret = pkvm_load_el2_module(__kvm_nvhe_mtk_smc_handler_hyp_init, &token);
+	ret = pkvm_load_el2_module(__kvm_nvhe_mtk_smc_handler_hyp_init);
 	if (ret)
 		return ret;
 	pr_info("pkvm smc handler okay\n");
