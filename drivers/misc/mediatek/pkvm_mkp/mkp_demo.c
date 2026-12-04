@@ -1052,7 +1052,6 @@ int __init mkp_demo_init(void)
 	unsigned long size = 0x100000;
 	u64 DRAM_SIZE = 0;
 	bool smccc_trng_available;
-	unsigned long token;
 	struct reserved_mem *rmem = NULL;
 	unsigned long start_pa = 0;
 	phys_addr_t rmem_base, rmem_size;
@@ -1087,14 +1086,14 @@ int __init mkp_demo_init(void)
 	}
 
 	/* load mkp el2 module */
-	ret = pkvm_load_el2_module(kvm_nvhe_sym(mkp_hyp_init), &token);
+	ret = pkvm_load_el2_module(kvm_nvhe_sym(mkp_hyp_init));
 	if (ret) {
 		pr_info("%s:%d, ret: %d\n", __func__, __LINE__, ret);
 		return ret;
 	}
 
 	/* register hvc call  */
-	ret = pkvm_register_el2_mod_call(kvm_nvhe_sym(handle__mkp_hyp_hvc), token);
+	ret = pkvm_register_el2_mod_call(kvm_nvhe_sym(handle__mkp_hyp_hvc));
 	if (ret < 0)
 		return ret;
 
