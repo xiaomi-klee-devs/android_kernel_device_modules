@@ -820,6 +820,24 @@ def get_overlay_modules_list():
         mgk_64_device_modules.append("drivers/leds/leds-color21024.ko")
         mgk_64_device_modules.append("sound/soc/codecs/typec/typec_acc.ko")
         mgk_64_device_modules.append("drivers/dma-buf/heaps/dio_dma_mapper.ko")
+        # klee does not ship the sources for these modules. Keep the base
+        # declaration intact for other projects and scope them out here.
+        mgk_64_device_modules.remove("drivers/gpu/drm/panel/k6985v1_64_alpha/panel-nt37705-alpha-cmd.ko")
+        mgk_64_device_modules.remove("drivers/gpu/drm/panel/k6989v1_64_alpha/panel-ili7838e-alpha-cmd.ko")
+        mgk_64_device_modules.remove("drivers/gpu/drm/panel/k6989v1_64_alpha/panel-ili7838e-dv2-alpha-cmd.ko")
+        mgk_64_device_modules.remove("drivers/gpu/drm/panel/k6989v1_64_alpha/panel-ili7838e-dv2-spr-cmd.ko")
+        mgk_64_device_modules.remove("drivers/gpu/drm/panel/k6991v1_64_alpha/panel-rm692h5-alpha-cmd-spr.ko")
+        mgk_64_device_modules.remove("drivers/gpu/drm/panel/k6985v1_64/td2204-wqhd-amb678zy01-s6e3hc3-cmd.ko")
+        mgk_64_device_modules.remove("drivers/gpu/drm/panel/k6991v1_64_alpha/panel-nt37707-boe-fhdplus-cmd.ko")
+        mgk_64_device_modules.remove("drivers/gpu/drm/panel/k6991v1_64_alpha/panel-rm692k0-visionox-fhdplus-cmd.ko")
+        mgk_64_device_modules.remove("drivers/gpu/drm/panel/k6991v1_64_alpha/panel-nt37707-boe-fhdplus-cmd-ltps.ko")
+        mgk_64_device_modules.remove("drivers/gpu/drm/panel/k6991v1_64_alpha/panel-rm692k0-vsn-fhdplus-cmd-ltps.ko")
+        mgk_64_device_modules.remove("drivers/gpu/drm/panel/k6991v1_64_alpha/panel-nt37707-boe-fhdplus-cmd-ltpo.ko")
+        mgk_64_device_modules.remove("drivers/gpu/drm/panel/k6991v1_64_alpha/panel-rm692j0-tm-fhdplus-cmd-ltpo.ko")
+        mgk_64_device_modules.remove("drivers/gpu/drm/panel/k6991v1_64_alpha/panel-nt37706a-boe-fhdplus-vdo.ko")
+        mgk_64_device_modules.remove("drivers/misc/mediatek/flashlight/v4l2/k6983v1_64_alpha/sy7806.ko")
+        mgk_64_device_modules.remove("drivers/misc/mediatek/wlcdrv/wlcdrv.ko")
+        mgk_64_device_modules.remove("drivers/power/supply/k6985v1_64_alpha/bq2579x.ko")
 
     if "auto.config" in DEFCONFIG_OVERLAYS:
         mgk_64_platform_device_modules.update({"drivers/clk/mediatek/clk-mt6991-ivi.ko":"mt6991"})
