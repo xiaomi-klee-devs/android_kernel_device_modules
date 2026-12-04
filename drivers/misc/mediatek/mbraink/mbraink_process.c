@@ -186,6 +186,7 @@ void mbraink_get_thread_stat_info(pid_t current_pid_idx, pid_t current_tid,
 				unsigned int cnt,
 				struct mbraink_thread_stat_data *thread_stat_buffer)
 {
+	(void)current_tid;
 	struct task_struct *t = NULL;
 	struct task_struct *s = NULL;
 	struct pid *parent_pid = NULL;
