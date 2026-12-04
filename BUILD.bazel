@@ -103,6 +103,7 @@ define_mgk(
         "//vendor/mediatek/kernel_modules/mtkcam/sched:c2ps",
         "//vendor/mediatek/kernel_modules/mtkcam/mtk-aie:mtk-aie",
         "//vendor/mediatek/kernel_modules/mtkcam/ccusys:ccusys",
+        "//vendor/mediatek/kernel_modules/connectivity/conninfra:conninfra",
         "//vendor/mediatek/kernel_modules/mtkcam/img_frm_sync:mtk-img-frm-sync",
         "//vendor/mediatek/kernel_modules/afs_common_utils:jank_detection_common_utils",
         "//vendor/mediatek/kernel_modules/afs_core_cus:jank_detection_core_cus",
