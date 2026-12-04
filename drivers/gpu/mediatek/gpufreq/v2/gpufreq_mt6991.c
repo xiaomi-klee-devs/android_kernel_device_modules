@@ -1696,9 +1696,8 @@ done:
 }
 
 /* API: gpufreq driver remove */
-static int __gpufreq_pdrv_remove(struct platform_device *pdev)
+static void __gpufreq_pdrv_remove(struct platform_device *pdev)
 {
-	return GPUFREQ_SUCCESS;
 }
 
 /* API: register gpufreq platform driver */
