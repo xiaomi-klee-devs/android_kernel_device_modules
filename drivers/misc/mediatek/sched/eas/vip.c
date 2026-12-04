@@ -1228,6 +1228,10 @@ void vip_replace_next_task_fair(void *unused, struct rq *rq, struct task_struct 
 	bool repick = false;
 	bool simple = false;
 
+	(void)se;
+	(void)repick;
+	(void)simple;
+
 // MIUI ADD: Performance_Kscene
 #if IS_ENABLED(CONFIG_MI_KSCENE)
 	if (NULL != kscene_pick_next_task_fair_hook_func) {
