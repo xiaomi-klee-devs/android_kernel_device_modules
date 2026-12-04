@@ -15,7 +15,6 @@
 static int __init test_nvhe_init(void)
 {
 	int ret;
-	unsigned long token;
 	struct arm_smccc_res res;
 
 	if (!is_protected_kvm_enabled()) {
@@ -23,7 +22,7 @@ static int __init test_nvhe_init(void)
 		return 0;
 	}
 
-	ret = pkvm_load_el2_module(__kvm_nvhe_hyp_tmem_init, &token);
+	ret = pkvm_load_el2_module(__kvm_nvhe_hyp_tmem_init);
 	if (ret) {
 		pr_info("%s: pkvm_load_el2_module() fail, ret=%d\n", __func__, ret);
 		return ret;
@@ -31,25 +30,25 @@ static int __init test_nvhe_init(void)
 
 	pr_info("hyp_tmem_init done\n");
 
-	ret = pkvm_register_el2_mod_call(__kvm_nvhe_hyp_region_protect, token);
+	ret = pkvm_register_el2_mod_call(__kvm_nvhe_hyp_region_protect);
 	if (ret < 0)
 		return ret;
 	arm_smccc_1_1_smc(SMC_ID_MTK_PKVM_ADD_HVC, SMC_ID_MTK_PKVM_TMEM_REGION_PROTECT,
 				ret, 0, 0, 0, 0, &res);
 
-	ret = pkvm_register_el2_mod_call(__kvm_nvhe_hyp_region_unprotect, token);
+	ret = pkvm_register_el2_mod_call(__kvm_nvhe_hyp_region_unprotect);
 	if (ret < 0)
 		return ret;
 	arm_smccc_1_1_smc(SMC_ID_MTK_PKVM_ADD_HVC, SMC_ID_MTK_PKVM_TMEM_REGION_UNPROTECT,
 				ret, 0, 0, 0, 0, &res);
 
-	ret = pkvm_register_el2_mod_call(__kvm_nvhe_hyp_page_protect, token);
+	ret = pkvm_register_el2_mod_call(__kvm_nvhe_hyp_page_protect);
 	if (ret < 0)
 		return ret;
 	arm_smccc_1_1_smc(SMC_ID_MTK_PKVM_ADD_HVC, SMC_ID_MTK_PKVM_TMEM_PAGE_PROTECT,
 				ret, 0, 0, 0, 0, &res);
 
-	ret = pkvm_register_el2_mod_call(__kvm_nvhe_hyp_page_unprotect, token);
+	ret = pkvm_register_el2_mod_call(__kvm_nvhe_hyp_page_unprotect);
 	if (ret < 0)
 		return ret;
 	arm_smccc_1_1_smc(SMC_ID_MTK_PKVM_ADD_HVC, SMC_ID_MTK_PKVM_TMEM_PAGE_UNPROTECT,
