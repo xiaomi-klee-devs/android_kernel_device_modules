@@ -3,6 +3,7 @@
  * Copyright (c) 2021 MediaTek Inc.
  */
 #include <asm/kvm_pkvm_module.h>
+#include <asm/kvm_mmu.h>
 #include "malloc.h"
 #include <asm/page-def.h>
 #include "stdlib.h"
@@ -54,7 +55,7 @@ static int sbrk(size_t nr_bytes)
 	heap_phys_start = heap_phys_end;
 	heap_phys_end = heap_phys_start + nr_bytes;
 	heap_size += nr_bytes;
-	hyp_ptr = (void *)(module_ops->hyp_va((u64)heap_phys_start));
+	hyp_ptr = (void *)(hyp_phys_to_virt((u64)heap_phys_start));
 	module_ops->memset(hyp_ptr, 0, nr_bytes);
 	heap_hyp_start = hyp_ptr;
 	heap_hyp_end = (void *)((u64)heap_hyp_start + nr_bytes);
