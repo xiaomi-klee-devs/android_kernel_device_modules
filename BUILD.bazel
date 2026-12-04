@@ -100,6 +100,7 @@ define_mgk(
         "//vendor/mediatek/kernel_modules/connectivity/gps/gps_pwr:gps_pwr",
         "//vendor/mediatek/kernel_modules/connectivity/gps/mi_gps_pwr:mi_gps_pwr",
         "//vendor/mediatek/kernel_modules/sched_cus:sched_cus",
+        "//vendor/mediatek/kernel_modules/mtkcam/sched:c2ps",
         "//vendor/mediatek/kernel_modules/mtkcam/img_frm_sync:mtk-img-frm-sync",
         "//vendor/mediatek/kernel_modules/afs_common_utils:jank_detection_common_utils",
         "//vendor/mediatek/kernel_modules/afs_core_cus:jank_detection_core_cus",
