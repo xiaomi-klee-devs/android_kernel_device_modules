@@ -760,14 +760,14 @@ void init_task_soft_affinity(void)
 		pr_info("register sched_fork_init hooks failed, returned %d\n", ret);
 }
 
-static inline struct task_group *css_tg(struct cgroup_subsys_state *css)
+static inline struct task_group *mtk_css_tg(struct cgroup_subsys_state *css)
 {
 	return css ? container_of(css, struct task_group, css) : NULL;
 }
 
 void _init_tg_mask(struct cgroup_subsys_state *css)
 {
-	struct task_group *tg = css_tg(css);
+	struct task_group *tg = mtk_css_tg(css);
 	struct soft_affinity_tg *sa_tg = &((struct mtk_tg *) tg->android_vendor_data1)->sa_tg;
 
 	cpumask_copy(&sa_tg->soft_cpumask, cpu_possible_mask);
@@ -818,7 +818,7 @@ struct task_group *search_tg_by_name(char *group_name)
 	rcu_read_unlock();
 
 	if (ret)
-		return css_tg(css);
+		return mtk_css_tg(css);
 
 	return &root_task_group;
 }
@@ -857,7 +857,7 @@ struct task_group *search_tg_by_cpuctl_id(unsigned int cpuctl_id)
 	rcu_read_unlock();
 
 	if (ret)
-		return css_tg(css);
+		return mtk_css_tg(css);
 
 	return &root_task_group;
 }

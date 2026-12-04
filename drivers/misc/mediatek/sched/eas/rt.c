@@ -599,7 +599,6 @@ void mtk_select_task_rq_rt(void *data, struct task_struct *p, int source_cpu,
 	if (!get_eas_hook())
 		return;
 
-	(void)exec_ctx;
 	rt_energy_aware_output_init(&rt_ea_output, p);
 	rt_ea_output.rt_aggre_preempt_enable = rt_aggre_preempt_enable;
 
@@ -692,6 +691,8 @@ void mtk_find_lowest_rq(void *data, struct task_struct *p,
 
 	if (!get_eas_hook())
 		return;
+
+	(void)exec_ctx;
 
 	rt_energy_aware_output_init(&rt_ea_output, p);
 	rt_ea_output.rt_aggre_preempt_enable = rt_aggre_preempt_enable;
