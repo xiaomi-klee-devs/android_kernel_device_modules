@@ -101,6 +101,7 @@ define_mgk(
         "//vendor/mediatek/kernel_modules/mtkcam/img_frm_sync:mtk-img-frm-sync",
         "//vendor/mediatek/kernel_modules/afs_common_utils:jank_detection_common_utils",
         "//vendor/mediatek/kernel_modules/afs_core_cus:jank_detection_core_cus",
+        "//vendor/mediatek/kernel_modules/mtkcam/mtk-hcp/legacy:mtk-hcp",
     ],
     symbol_list = mgk_kmi_symbol_list,
     dtb_files = ["mediatek/klee.dtb", "mediatek/xiaomi_mt6899_common.dtb"],
