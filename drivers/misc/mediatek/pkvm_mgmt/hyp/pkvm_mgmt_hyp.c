@@ -50,7 +50,7 @@ int lookup_hvc(u64 smc_id)
 	return -1;
 }
 
-static bool is_ffa_call(u64 func_id)
+static bool mtk_is_ffa_call(u64 func_id)
 {
 	/* remove maximum bit from the function num field */
 	func_id &= ~0x8000UL;
@@ -68,7 +68,7 @@ bool mtk_smc_handler(struct user_pt_regs *ctxt)
 	int hvc_id;
 	size_t i = 0;
 
-	if (is_ffa_call(smc_id)) {
+	if (mtk_is_ffa_call(smc_id)) {
 		ctxt->regs[0] &= ~0x8000UL;
 		return false;
 	}
