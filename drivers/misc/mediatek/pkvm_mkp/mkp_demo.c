@@ -13,7 +13,7 @@
 #include <linux/of_reserved_mem.h>
 #include <trace/hooks/vendor_hooks.h>
 #include <trace/hooks/avc.h>
-#include <trace/hooks/creds.h>
+#include "creds_hooks_compat.h"
 #include <trace/hooks/selinux.h>
 #include <trace/hooks/syscall_check.h>
 #include <linux/types.h> // for list_head
