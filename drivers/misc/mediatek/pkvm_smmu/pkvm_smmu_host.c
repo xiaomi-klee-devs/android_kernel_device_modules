@@ -17,9 +17,8 @@
 
 int kvm_nvhe_sym(smmu_hyp_init)(const struct pkvm_module_ops *ops);
 
-static unsigned long pkvm_module_token;
 #define ksym_ref_addr_nvhe(x) \
-	((typeof(kvm_nvhe_sym(x)) *)(pkvm_el2_mod_va(&kvm_nvhe_sym(x), pkvm_module_token)))
+	((typeof(kvm_nvhe_sym(x)) *)(pkvm_el2_mod_va(&kvm_nvhe_sym(x))))
 int kvm_nvhe_sym(dummy_iommu_hyp_init)(const struct pkvm_module_ops *ops);
 // struct kvm_iommu_ops smmu_ops
 static int add_smmu_device_handler;
@@ -625,18 +624,18 @@ void smmu_device_probe(void)
 void smmu_setup_hvc(void)
 {
 	add_smmu_device_handler = pkvm_register_el2_mod_call(
-		kvm_nvhe_sym(add_smmu_device), pkvm_module_token);
+		kvm_nvhe_sym(add_smmu_device));
 
 	smmu_vm_info_probe_handler = pkvm_register_el2_mod_call(
-		kvm_nvhe_sym(setup_vm), pkvm_module_token);
+		kvm_nvhe_sym(setup_vm));
 
 	mtk_iommu_init_handler = pkvm_register_el2_mod_call(
-		kvm_nvhe_sym(mtk_iommu_init), pkvm_module_token);
+		kvm_nvhe_sym(mtk_iommu_init));
 
 	smmu_finalise_handler = pkvm_register_el2_mod_call(
-		kvm_nvhe_sym(smmu_finalise), pkvm_module_token);
+		kvm_nvhe_sym(smmu_finalise));
 	dvm_mi_handler = pkvm_register_el2_mod_call(
-		kvm_nvhe_sym(dvm_mi_reg_mapping), pkvm_module_token);
+		kvm_nvhe_sym(dvm_mi_reg_mapping));
 }
 
 void smmu_host_hvc(void)
@@ -644,41 +643,40 @@ void smmu_host_hvc(void)
 	struct arm_smccc_res res;
 	/* register page base smmu mapping function into HYP */
 	smmu_s2_protect_mapping = pkvm_register_el2_mod_call(
-		kvm_nvhe_sym(mtk_smmu_secure_v2), pkvm_module_token);
+		kvm_nvhe_sym(mtk_smmu_secure_v2));
 	arm_smccc_1_1_smc(SMC_ID_MTK_PKVM_ADD_HVC, SMC_ID_MTK_PKVM_SMMU_SEC_MAP,
 			  smmu_s2_protect_mapping, 0, 0, 0, 0, &res);
 	/* register page base smmu unmapping function into HYP */
 	smmu_s2_protect_unmapping = pkvm_register_el2_mod_call(
-		kvm_nvhe_sym(mtk_smmu_unsecure_v2), pkvm_module_token);
+		kvm_nvhe_sym(mtk_smmu_unsecure_v2));
 	arm_smccc_1_1_smc(SMC_ID_MTK_PKVM_ADD_HVC,
 			  SMC_ID_MTK_PKVM_SMMU_SEC_UNMAP, smmu_s2_protect_unmapping, 0, 0, 0, 0, &res);
 	/* register region base smmu mapping function into HYP */
 	smmu_s2_protect_region_mapping = pkvm_register_el2_mod_call(
-		kvm_nvhe_sym(mtk_smmu_secure), pkvm_module_token);
+		kvm_nvhe_sym(mtk_smmu_secure));
 	arm_smccc_1_1_smc(SMC_ID_MTK_PKVM_ADD_HVC,
 			  SMC_ID_MTK_PKVM_SMMU_SEC_REGION_MAP,
 			  smmu_s2_protect_region_mapping, 0, 0, 0, 0, &res);
 	/* register region base smmu unmapping function into HYP */
 	smmu_s2_protect_region_unmapping = pkvm_register_el2_mod_call(
-		kvm_nvhe_sym(mtk_smmu_unsecure), pkvm_module_token);
+		kvm_nvhe_sym(mtk_smmu_unsecure));
 	arm_smccc_1_1_smc(SMC_ID_MTK_PKVM_ADD_HVC,
 			  SMC_ID_MTK_PKVM_SMMU_SEC_REGION_UNMAP,
 			  smmu_s2_protect_region_unmapping, 0, 0, 0, 0, &res);
 	/* register function of host share smmu structure to hyp into HYP */
-	smmu_share = pkvm_register_el2_mod_call(kvm_nvhe_sym(mtk_smmu_share),
-						pkvm_module_token);
+	smmu_share = pkvm_register_el2_mod_call(kvm_nvhe_sym(mtk_smmu_share));
 	arm_smccc_1_1_smc(SMC_ID_MTK_PKVM_ADD_HVC,
 			  SMC_ID_MTK_PKVM_SMMU_MEM_SHARE, smmu_share, 0, 0, 0,
 			  0, &res);
 	/* register host smmu debug function into HYP */
 	smmu_host_debug = pkvm_register_el2_mod_call(
-		kvm_nvhe_sym(mtk_smmu_host_debug), pkvm_module_token);
+		kvm_nvhe_sym(mtk_smmu_host_debug));
 	arm_smccc_1_1_smc(SMC_ID_MTK_PKVM_ADD_HVC,
 			  SMC_ID_MTK_PKVM_SMMU_DEBUG_DUMP, smmu_host_debug, 0,
 			  0, 0, 0, &res);
 	/* register merge smmu s2 page table function into HYP */
 	smmu_page_table_merge = pkvm_register_el2_mod_call(
-		__kvm_nvhe_smmu_merge_s2_table, pkvm_module_token);
+		__kvm_nvhe_smmu_merge_s2_table);
 	arm_smccc_1_1_smc(SMC_ID_MTK_PKVM_ADD_HVC,
 			  SMC_ID_MTK_PKVM_SMMU_PAGE_TABLE_MERGE,
 			  smmu_page_table_merge, 0, 0, 0, 0, &res);
@@ -772,16 +770,20 @@ unsigned long smmu_mpool_mem_allocate(struct mpt *mpt,
 static int mtk_kvm_arm_smmu_v3_init(void)
 {
 	int ret;
+	pkvm_handle_t hyp_drv_id;
 	struct kvm_hyp_memcache atomic_mc = {};
 
 	ret = topup_hyp_memcache(&atomic_mc, 100, 0);
 	if (ret)
 		pr_info("topup_hyp_memcache failed ret=%d\n", ret);
 
-	ret = kvm_iommu_init_hyp(ksym_ref_addr_nvhe(smmu_ops), &atomic_mc, 0);
+	ret = kvm_iommu_init_atomic_pool(&atomic_mc);
 	if (ret)
-		pr_info("kvm_iommu_init_hyp ret=%d\n", ret);
+		pr_info("kvm_iommu_init_atomic_pool ret=%d\n", ret);
 
+	ret = kvm_iommu_register_hyp_ops(ksym_ref_addr_nvhe(smmu_ops), &hyp_drv_id);
+	if (ret)
+		pr_info("kvm_iommu_register_hyp_ops ret=%d\n", ret);
 
 	ret = pkvm_el2_mod_call(smmu_finalise_handler);
 	if (ret)
@@ -790,14 +792,8 @@ static int mtk_kvm_arm_smmu_v3_init(void)
 	return ret;
 }
 
-pkvm_handle_t mtk_kvm_arm_smmu_v3_id(struct device *dev)
-{
-	return 0;
-}
-
 struct kvm_iommu_driver kvm_smmu_v3_ops = {
 	.init_driver = mtk_kvm_arm_smmu_v3_init,
-	.get_iommu_id = mtk_kvm_arm_smmu_v3_id,
 };
 
 static int __init smmu_nvhe_init(void)
@@ -812,8 +808,7 @@ static int __init smmu_nvhe_init(void)
 		pr_info("Skip pKVM smmu init, cause pKVM is not enabled\n");
 		return 0;
 	}
-	ret = pkvm_load_el2_module(kvm_nvhe_sym(smmu_hyp_init),
-				   &pkvm_module_token);
+	ret = pkvm_load_el2_module(kvm_nvhe_sym(smmu_hyp_init));
 
 	if (ret) {
 		pr_info("%s: smmu hyp module init skip, because deprivilege\n",
@@ -856,7 +851,7 @@ static int __init smmu_nvhe_init(void)
 	/* register hvc for host intact with hypervisor smmu */
 	smmu_host_hvc();
 	pr_info("%s: register kvm_smmu_v3_ops\n", __func__);
-	ret = kvm_iommu_register_driver(&kvm_smmu_v3_ops);
+	ret = kvm_iommu_register_driver(&kvm_smmu_v3_ops, 0);
 	if (ret)
 		pr_info("%s: register kvm_smmu_v3_ops fail\n", __func__);
 

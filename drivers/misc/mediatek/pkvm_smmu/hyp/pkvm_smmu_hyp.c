@@ -18,7 +18,6 @@
 #include <linux/arm-smccc.h>
 #include <nvhe/trap_handler.h>
 #include <nvhe/iommu.h>
-#include <kvm/iommu.h>
 
 #ifdef memset
 #undef memset
@@ -29,17 +28,7 @@
 extern const struct pkvm_module_ops *pkvm_smmu_ops;
 #define CALL_FROM_OPS(fn, ...) pkvm_smmu_ops->fn(__VA_ARGS__)
 #define __pkvm_hyp_donate_host(x, y) CALL_FROM_OPS(hyp_donate_host, x, y)
-#define __pkvm_host_donate_hyp(x, y) CALL_FROM_OPS(host_donate_hyp, x, y, false)
-#define hyp_phys_to_virt(x) CALL_FROM_OPS(hyp_va, x)
-#define kvm_iommu_snapshot_host_stage2(x) CALL_FROM_OPS(iommu_snapshot_host_stage2, x)
-#ifdef kern_hyp_va
-#undef kern_hyp_va
-#endif
-#define kern_hyp_va(x) ((u64 *)CALL_FROM_OPS(kern_hyp_va, (unsigned long)x))
-#ifdef __hyp_pa
-#undef __hyp_pa
-#endif
-#define __hyp_pa(x) CALL_FROM_OPS(hyp_pa, x)
+#define __pkvm_host_donate_hyp(x, y) CALL_FROM_OPS(host_donate_hyp, x, y)
 
 void *memset(void *dst, int c, size_t count)
 {
@@ -504,8 +493,8 @@ static bool unshare_memory_from_hyp(uint64_t region_start, uint64_t region_size)
 
 	/* Unpin memory region from hyp */
 	pkvm_smmu_ops->unpin_shared_mem(
-		(void *)(pkvm_smmu_ops->hyp_va((phys_addr_t)region_start)),
-		(((void *)pkvm_smmu_ops->hyp_va((phys_addr_t)region_start)) +
+		(void *)(hyp_phys_to_virt((phys_addr_t)region_start)),
+		(((void *)hyp_phys_to_virt((phys_addr_t)region_start)) +
 		 region_size));
 	/* Unshare memory region from hyp */
 	for (unshare_idx = 0; unshare_idx < pfn_total; unshare_idx++) {
@@ -535,8 +524,8 @@ static bool share_memory_to_hyp(uint64_t region_start, uint64_t region_size)
 	}
 	/* Pin those shared memory pages to hyp */
 	ret = pkvm_smmu_ops->pin_shared_mem(
-		(void *)(pkvm_smmu_ops->hyp_va((phys_addr_t)region_start)),
-		(((void *)pkvm_smmu_ops->hyp_va((phys_addr_t)region_start)) +
+		(void *)(hyp_phys_to_virt((phys_addr_t)region_start)),
+		(((void *)hyp_phys_to_virt((phys_addr_t)region_start)) +
 		 region_size));
 
 	if (ret) {
@@ -612,7 +601,7 @@ void mtk_smmu_share(struct user_pt_regs *regs)
 	}
 
 	*share_addr =
-		(uint64_t *)pkvm_smmu_ops->hyp_va((phys_addr_t)region_start);
+		(uint64_t *)hyp_phys_to_virt((phys_addr_t)region_start);
 }
 /* Maintain an array to records MPU region info */
 static struct mpu_record pkvm_mpu_rec[MPU_REQ_ORIGIN_EL2_ZONE_MAX];
@@ -698,7 +687,7 @@ void mtk_smmu_secure_v2(struct user_pt_regs *regs)
 		return;
 	}
 
-	pmm_page = (uint32_t *)pkvm_smmu_ops->hyp_va((phys_addr_t)pglist_pa);
+	pmm_page = (uint32_t *)hyp_phys_to_virt((phys_addr_t)pglist_pa);
 	for (i = 0; i < count; i++) {
 		entry = pmm_page[i];
 		if (entry == 0)
@@ -751,7 +740,7 @@ void mtk_smmu_unsecure_v2(struct user_pt_regs *regs)
 		return;
 	}
 
-	pmm_page = (uint32_t *)pkvm_smmu_ops->hyp_va((phys_addr_t)pglist_pa);
+	pmm_page = (uint32_t *)hyp_phys_to_virt((phys_addr_t)pglist_pa);
 	for (i = 0; i < count; i++) {
 		entry = pmm_page[i];
 		if (entry == 0)
@@ -773,7 +762,7 @@ void mtk_smmu_unsecure_v2(struct user_pt_regs *regs)
 		 * Clear secure page content and flush data into dram,
 		 * before return the page to host.
 		 */
-		secure_page_va = pkvm_smmu_ops->hyp_va((phys_addr_t)(pfn * ONE_PAGE_SIZE));
+		secure_page_va = hyp_phys_to_virt((phys_addr_t)(pfn * ONE_PAGE_SIZE));
 		if (!secure_page_va) {
 			pkvm_smmu_ops->puts("secure_page_va translate fail\n");
 			pkvm_smmu_ops->puts("secure_page_va fail pfn:");
@@ -1639,7 +1628,7 @@ void mtk_iommu_init(struct user_pt_regs *regs)
 	}
 
 	pglist_pa = (void *)(pglist_pfn << ONE_PAGE_OFFSET);
-	pmm_page = (void *)pkvm_smmu_ops->hyp_va((phys_addr_t)pglist_pa);
+	pmm_page = (void *)hyp_phys_to_virt((phys_addr_t)pglist_pa);
 
 	memcpy(&in_mpt, pmm_page, sizeof(in_mpt));
 	/* donate smmu mpool memory to hypervisor */
@@ -1729,18 +1718,18 @@ static int mtk_iommu_host_dabt_handler(struct user_pt_regs *regs, u64 esr,
 	return 0;
 }
 
-static int mtk_smmu_init(unsigned long init_arg)
+static int mtk_smmu_init(pkvm_handle_t drv_id)
 {
+	(void)drv_id;
 	return 0;
 }
 
-static struct kvm_hyp_iommu *mtk_smmu_id_to_iommu(pkvm_handle_t smmu_id)
+int mtk_smmu_alloc_domain(pkvm_handle_t iommu_id,
+			  struct kvm_hyp_iommu_domain *domain, int type)
 {
-	return 0;
-}
-
-int mtk_smmu_alloc_domain(struct kvm_hyp_iommu_domain *domain, u32 type)
-{
+	(void)iommu_id;
+	(void)domain;
+	(void)type;
 	return 0;
 }
 
@@ -1748,32 +1737,33 @@ void mtk_smmu_free_domain(struct kvm_hyp_iommu_domain *domain)
 {
 }
 
-static int mtk_smmu_attach_dev(struct kvm_hyp_iommu *iommu, struct kvm_hyp_iommu_domain *domain,
-			   u32 sid, u32 pasid, u32 pasid_bits)
+static int mtk_smmu_attach_dev(pkvm_handle_t iommu, struct kvm_hyp_iommu_domain *domain,
+			       pkvm_handle_t dev, u32 pasid, u32 pasid_bits,
+			       unsigned long flags)
 {
+	(void)iommu;
+	(void)domain;
+	(void)dev;
+	(void)pasid;
+	(void)pasid_bits;
+	(void)flags;
 	return 0;
 }
 
-static int mtk_smmu_detach_dev(struct kvm_hyp_iommu *iommu, struct kvm_hyp_iommu_domain *domain,
-			   u32 sid, u32 pasid)
+static int mtk_smmu_detach_dev(pkvm_handle_t iommu, struct kvm_hyp_iommu_domain *domain,
+			       pkvm_handle_t dev, u32 pasid)
 {
+	(void)iommu;
+	(void)domain;
+	(void)dev;
+	(void)pasid;
 	return 0;
 }
 
-bool mtk_smmu_dabt_handler(struct kvm_cpu_context *host_ctxt, u64 esr, u64 addr)
+bool mtk_smmu_dabt_handler(struct user_pt_regs *regs, u64 esr, u64 addr)
 {
-	mtk_iommu_host_dabt_handler(&host_ctxt->regs, esr, addr);
+	mtk_iommu_host_dabt_handler(regs, esr, addr);
 	return true;
-}
-
-int mtk_smmu_suspend(struct kvm_hyp_iommu *iommu)
-{
-	return 0;
-}
-
-int mtk_smmu_resume(struct kvm_hyp_iommu *iommu)
-{
-	return 0;
 }
 
 static void mtk_smmu_iotlb_sync(struct kvm_hyp_iommu_domain *domain,
@@ -1795,9 +1785,8 @@ bool kvm_iommu_idmap_range_check(phys_addr_t start, phys_addr_t end,
 /* According to snapshot status, change protected VM permission mapping */
 static bool snapshot_done;
 
-static void mtk_smmu_host_stage2_idmap(struct kvm_hyp_iommu_domain *domain,
-				       phys_addr_t start, phys_addr_t end,
-				       int prot)
+static int mtk_smmu_host_stage2_idmap(phys_addr_t start, phys_addr_t end,
+				      int prot)
 {
 	phys_addr_t paddr;
 	uint32_t size;
@@ -1807,7 +1796,7 @@ static void mtk_smmu_host_stage2_idmap(struct kvm_hyp_iommu_domain *domain,
 	size = end - start;
 	if ((kvm_iommu_idmap_range_check(start, end, 0) == false) ||
 	    (kvm_iommu_idmap_range_check(start, end, 1) == false))
-		return;
+		return 0;
 
 	hyp_spin_lock(&smmu_all_vm_lock);
 	smmu_lazy_free();
@@ -1845,27 +1834,24 @@ static void mtk_smmu_host_stage2_idmap(struct kvm_hyp_iommu_domain *domain,
 	hyp_spin_unlock(&smmu_all_vm_lock);
 	if (tlb_sync)
 		mtk_smmu_sync();
+
+	return 0;
 }
 
 void smmu_finalise(struct user_pt_regs *regs)
 {
-	int ret;
-
-	ret = kvm_iommu_snapshot_host_stage2(NULL);
-	regs->regs[0] = ret;
+	/* Host stage2 snapshot is performed by kvm_iommu_register_ops(). */
+	regs->regs[0] = 0;
 	snapshot_done = true;
 }
 
 struct kvm_iommu_ops smmu_ops = {
 	.init				= mtk_smmu_init,
-	.get_iommu_by_id		= mtk_smmu_id_to_iommu,
 	.alloc_domain			= mtk_smmu_alloc_domain,
 	.free_domain			= mtk_smmu_free_domain,
 	.attach_dev			= mtk_smmu_attach_dev,
 	.detach_dev			= mtk_smmu_detach_dev,
 	.dabt_handler			= mtk_smmu_dabt_handler,
-	.suspend			= mtk_smmu_suspend,
-	.resume				= mtk_smmu_resume,
 	.iotlb_sync			= mtk_smmu_iotlb_sync,
 	.host_stage2_idmap		= mtk_smmu_host_stage2_idmap,
 };

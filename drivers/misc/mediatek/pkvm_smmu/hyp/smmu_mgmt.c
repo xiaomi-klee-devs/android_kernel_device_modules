@@ -4,6 +4,7 @@
  */
 
 #include <asm/kvm_pkvm_module.h>
+#include <asm/kvm_mmu.h>
 #include <linux/kernel.h>
 #include <linux/types.h>
 #include "mpool.h"
@@ -489,12 +490,12 @@ void smmu_vms_identity_map(void)
 
 paddr_t mpool_va_to_pa(void *va)
 {
-	return pkvm_smmu_ops->hyp_pa(va);
+	return hyp_virt_to_phys(va);
 }
 
 void *mpool_pa_to_va(paddr_t pa)
 {
-	return pkvm_smmu_ops->hyp_va(pa);
+	return hyp_phys_to_virt(pa);
 }
 
 void add_to_exclusive_map_region(uint16_t vmid, uint64_t base, uint64_t size,
