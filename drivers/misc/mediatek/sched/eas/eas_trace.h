@@ -597,10 +597,10 @@ TRACE_EVENT(sched_rq_load,
 	),
 
 	TP_fast_assign(
-		__entry->nr_running = rq->nr_running;
-		__entry->h_nr_running = rq->h_nr_running;
-		__entry->idle_nr_running = rq->idle_nr_running;
-		__entry->idle_h_nr_running = rq->idle_h_nr_running;
+		__entry->nr_running = rq->h_nr_runnable;
+		__entry->h_nr_runnable = rq->h_nr_runnable;
+		__entry->h_nr_idle = rq->h_nr_idle;
+		__entry->h_nr_idle = rq->h_nr_idle;
 		__entry->last_update_time = rq->avg.last_update_time;
 		__entry->load_sum = rq->avg.load_sum;
 		__entry->runnable_sum = rq->avg.load_sum;
@@ -614,9 +614,9 @@ TRACE_EVENT(sched_rq_load,
 
 	TP_printk("nr_running=%u h_nr_running=%u idle_nr_running=%u idle_h_nr_running=%u last_update_time=%llu load_sum=%llu runnable_sum=%llu util_sum=%u period_contrib=%u load_avg=%lu runnable_avg=%lu util_avg=%lu enqueued=%d",
 		__entry->nr_running,
-		__entry->h_nr_running,
-		__entry->idle_nr_running,
-		__entry->idle_h_nr_running,
+		__entry->h_nr_runnable,
+		__entry->h_nr_idle,
+		__entry->h_nr_idle,
 		__entry->last_update_time,
 		__entry->load_sum,
 		__entry->runnable_sum,
@@ -681,7 +681,7 @@ TRACE_EVENT(sched_cpu_util,
 		__entry->cpu_util	= mtk_sched_cpu_util(cpu);
 		__entry->cpu_max_util	= mtk_sched_max_util(p, cpu, min_cap, max_cap);
 		__entry->capacity	= capacity_of(cpu);
-		__entry->capacity_orig	= capacity_orig_of(cpu);
+		__entry->capacity_orig	= arch_scale_cpu_capacity(cpu);
 		__entry->idle_exit_latency	= mtk_get_idle_exit_latency(cpu, NULL);
 		__entry->online			= cpu_online(cpu);
 		__entry->paused			= cpu_paused(cpu);
@@ -2378,7 +2378,7 @@ TRACE_EVENT(sched_compress_to_cpu,
 		__entry->rq_rt_util_avg        = READ_ONCE(rq->avg_rt.util_avg);
 		__entry->rq_rt_runnable_avg    = READ_ONCE(rq->avg_rt.runnable_avg);
 		__entry->rq_nr_running         = READ_ONCE(rq->nr_running);
-		__entry->rq_cfs_nr_running     = READ_ONCE(rq->cfs.nr_running);
+		__entry->rq_cfs_nr_running     = READ_ONCE(rq->cfs.h_nr_runnable);
 		__entry->rq_rt_nr_running      = READ_ONCE(rq->rt.rt_nr_running);
 		__entry->sched_fair_runnable   = sched_fair_runnable(rq);
 		__entry->sched_rt_runnable     = sched_rt_runnable(rq);

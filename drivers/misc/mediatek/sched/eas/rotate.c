@@ -133,9 +133,9 @@ void task_rotate_init(void)
 
 	/* find min_cap cpu */
 	for_each_possible_cpu(i) {
-		if (capacity_orig_of(i) >= min_orig_cap)
+		if (arch_scale_cpu_capacity(i) >= min_orig_cap)
 			continue;
-		min_orig_cap = capacity_orig_of(i);
+		min_orig_cap = arch_scale_cpu_capacity(i);
 		min_cap_orig_cpu = i;
 	}
 
@@ -257,7 +257,7 @@ void task_check_for_rotation(struct rq *src_rq)
 		if (cpu_paused(i))
 			continue;
 
-		if (capacity_orig_of(i) <= capacity_orig_of(src_cpu))
+		if (arch_scale_cpu_capacity(i) <= arch_scale_cpu_capacity(src_cpu))
 			continue;
 
 		if (READ_ONCE(rq->curr->policy) != SCHED_NORMAL)

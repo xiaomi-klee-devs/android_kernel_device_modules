@@ -15,6 +15,13 @@
 #define RAVG_HIST_SIZE_MAX (5)
 #define FLT_NR_CPUS CONFIG_MAX_NR_CPUS
 
+#ifndef FREQUENCY_UTIL
+enum cpu_util_type {
+	FREQUENCY_UTIL,
+	ENERGY_UTIL,
+};
+#endif
+
 struct task_gear_hints {
 	int gear_start;
 	int num_gear;
@@ -195,7 +202,6 @@ unsigned long mtk_cpu_util(unsigned int cpu, unsigned long util_rq,
 				unsigned long min_cap, unsigned long max_cap);
 int dequeue_idle_cpu(int cpu);
 #endif
-__always_inline
 unsigned long mtk_uclamp_rq_util_with(struct rq *rq, unsigned long util,
 				  struct task_struct *p,
 				  unsigned long min_cap, unsigned long max_cap,
@@ -210,7 +216,7 @@ static inline int rt_rq_throttled(struct rt_rq *rt_rq)
 #else /* !CONFIG_RT_GROUP_SCHED */
 static inline int rt_rq_throttled(struct rt_rq *rt_rq)
 {
-	return rt_rq->rt_throttled;
+	return 0;
 }
 #endif
 
