@@ -1122,20 +1122,24 @@ static int __init mtk_scheduler_init(void)
 	if (ret)
 		return ret;
 
+#if 0 /* android_rvh_find_busiest_group removed in kernel 6.18 */
 	ret = register_trace_android_rvh_find_busiest_group(
 			mtk_find_busiest_group, NULL);
 	if (ret)
 		pr_info("register android_rvh_find_busiest_group failed\n");
+#endif
 
 	ret = register_trace_android_rvh_can_migrate_task(
 			mtk_can_migrate_task, NULL);
 	if (ret)
 		pr_info("register android_rvh_can_migrate_task failed\n");
 
+#if 0 /* android_rvh_find_energy_efficient_cpu removed in kernel 6.18 */
 	ret = register_trace_android_rvh_find_energy_efficient_cpu(
 			mtk_find_energy_efficient_cpu, NULL);
 	if (ret)
 		pr_info("register android_rvh_find_energy_efficient_cpu failed\n");
+#endif
 
 	ret = register_trace_android_rvh_cpu_overutilized(
 			mtk_cpu_overutilized, NULL);

@@ -385,7 +385,7 @@ void rotat_task_stats(void __always_unused *data,
 }
 
 void rotat_task_newtask(void __always_unused *data,
-				struct task_struct *p, unsigned long clone_flags)
+				struct task_struct *p, u64 clone_flags)
 {
 	struct rot_task_struct *rts = &((struct mtk_task *)p->android_vendor_data1)->rot_task;
 

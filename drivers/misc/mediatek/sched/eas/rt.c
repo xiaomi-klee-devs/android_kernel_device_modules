@@ -599,6 +599,7 @@ void mtk_select_task_rq_rt(void *data, struct task_struct *p, int source_cpu,
 	if (!get_eas_hook())
 		return;
 
+	(void)exec_ctx;
 	rt_energy_aware_output_init(&rt_ea_output, p);
 	rt_ea_output.rt_aggre_preempt_enable = rt_aggre_preempt_enable;
 
@@ -677,7 +678,8 @@ out:
 	irq_log_store();
 }
 
-void mtk_find_lowest_rq(void *data, struct task_struct *p, struct cpumask *lowest_mask,
+void mtk_find_lowest_rq(void *data, struct task_struct *p,
+			struct task_struct *exec_ctx, struct cpumask *lowest_mask,
 			int ret, int *lowest_cpu)
 {
 	struct root_domain *rd = cpu_rq(smp_processor_id())->rd;
@@ -833,7 +835,12 @@ void throttled_rt_tasks_debug(void *unused, int cpu, u64 clock,
 	printk_deferred("sched: RT throttling activated for cpu %d\n", cpu);
 	printk_deferred("sched: cpu=%d, expires=%lld now=%llu rt_time=%llu runtime=%llu period=%llu\n",
 			cpu, rt_period_timer_expires, ktime_get_raw_ns(),
-			task_rq(current)->rt.rt_time, rt_runtime, rt_period);
+#ifdef CONFIG_RT_GROUP_SCHED
+			task_rq(current)->rt.rt_time,
+#else
+			0ULL,
+#endif
+			rt_runtime, rt_period);
 #ifdef CONFIG_SCHED_INFO
 	if (sched_info_on())
 		printk_deferred("cpu=%d, current %s (%d) is running for %llu nsec\n",
