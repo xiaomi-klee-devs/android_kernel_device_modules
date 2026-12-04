@@ -993,7 +993,7 @@ void add_smmu_device(struct user_pt_regs *regs)
 
 	pfn = smmu_dev->reg_base_pa_addr >> ONE_PAGE_OFFSET;
 	smmu_size = smmu_dev->reg_size >> ONE_PAGE_OFFSET;
-	ret = pkvm_smmu_ops->host_donate_hyp(pfn, smmu_size, true);
+	ret = pkvm_smmu_ops->host_donate_hyp(pfn, smmu_size);
 	if (ret) {
 		pkvm_smmu_ops->puts(
 			"add_smmu_device : host_donate_hyp : fail");
