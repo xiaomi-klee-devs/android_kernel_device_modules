@@ -641,7 +641,7 @@ static void vhost_vm_handle_guest_cmd_kick(struct vhost_work *work)
 		ret = copy_from_iter(&req, sizeof(req), &out_iter);
 		if (ret != sizeof(req)) {
 			vq_err(vq, "Failed to copy request, ret=%d\n", ret);
-			vhost_discard_vq_desc(vq, 1);
+			vhost_discard_vq_desc(vq, 1, 1);
 			break;
 		}
 
@@ -655,7 +655,7 @@ static void vhost_vm_handle_guest_cmd_kick(struct vhost_work *work)
 			ret = copy_to_iter(&resp, sizeof(resp), &in_iter);
 			if (ret != sizeof(resp)) {
 				vq_err(vq, "Failed to copy result, ret=%d\n", ret);
-				vhost_discard_vq_desc(vq, 1);
+				vhost_discard_vq_desc(vq, 1, 1);
 				break;
 			}
 
