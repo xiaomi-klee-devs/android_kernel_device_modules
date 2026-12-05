@@ -326,6 +326,9 @@ static int emi_icc_probe(struct platform_device *pdev)
 	if (!data)
 		return -ENOMEM;
 
+	/* __counted_by(num_nodes): set the count before filling nodes[] */
+	data->num_nodes = num_nodes;
+
 	provider = &mtk_icc->provider;
 	provider->dev = pdev->dev.parent;
 	provider->set = emi_icc_set;
@@ -354,7 +357,6 @@ static int emi_icc_probe(struct platform_device *pdev)
 
 		data->nodes[i] = node;
 	}
-	data->num_nodes = num_nodes;
 
 	ret = icc_provider_register(provider);
 	if (ret)
