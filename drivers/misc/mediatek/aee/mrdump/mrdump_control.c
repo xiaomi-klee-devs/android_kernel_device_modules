@@ -44,7 +44,7 @@ static struct attribute_group attr_group = {
 #endif
 
 #if IS_ENABLED(CONFIG_KALLSYMS)
-#if !IS_ENABLED(CONFIG_KALLSYMS_BASE_RELATIVE)
+#if !MRDUMP_KALLSYMS_BASE_RELATIVE
 static void mrdump_cblock_kallsyms_init(struct mrdump_ksyms_param *kparam)
 {
 	struct mrdump_ksyms_param tmp_kp;

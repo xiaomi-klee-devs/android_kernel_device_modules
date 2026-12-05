@@ -52,7 +52,7 @@ static unsigned long p_init_begin;
 #define KALLS_ALGN	4
 #endif
 
-#if IS_ENABLED(CONFIG_KALLSYMS_BASE_RELATIVE)
+#if MRDUMP_KALLSYMS_BASE_RELATIVE
 unsigned long aee_get_kns_addr(void);
 
 unsigned long aee_get_kn_off(void)
@@ -183,7 +183,7 @@ tail:
 
 static unsigned long mrdump_idx2addr(int idx)
 {
-	if (!IS_ENABLED(CONFIG_KALLSYMS_BASE_RELATIVE))
+	if (!MRDUMP_KALLSYMS_BASE_RELATIVE)
 		return *(mrdump_ka + idx);
 
 	if (!IS_ENABLED(CONFIG_KALLSYMS_ABSOLUTE_PERCPU))
