@@ -20,6 +20,7 @@
 #include <linux/spinlock.h>
 #include <linux/stacktrace.h>
 #include <linux/uaccess.h>
+#include <linux/version.h>
 #include <linux/vmalloc.h>
 
 #include <asm/irq.h>
@@ -43,6 +44,22 @@ static struct mrdump_mini_elf_header *mrdump_mini_ehdr;
 
 
 #ifdef CONFIG_MODULES
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 18, 0)
+/*
+ * Since v6.18 the module sysfs code stores sections and notes in
+ * NULL-terminated attribute_group::bin_attrs arrays. The section address
+ * and the note pointer are kept in bin_attribute::private.
+ */
+struct module_sect_attrs {
+	struct attribute_group grp;
+	struct bin_attribute attrs[];
+};
+
+struct module_notes_attrs {
+	struct attribute_group grp;
+	struct bin_attribute attrs[];
+};
+#else
 struct module_sect_attr {
 	struct bin_attribute battr;
 	unsigned long address;
@@ -59,6 +76,7 @@ struct module_notes_attrs {
 	unsigned int notes;
 	struct bin_attribute attrs[];
 };
+#endif
 
 #define MAX_KO_NAME_LEN 40
 #define MAX_KO_NUM 800
@@ -90,7 +108,12 @@ static void fill_ko_list(unsigned int idx, struct module *mod)
 	unsigned long init_addr = 0;
 	const void *build_id;
 	struct elf_note *note;
-	int i, search_nm, build_id_sz = 0;
+	int search_nm, build_id_sz = 0;
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 18, 0)
+	const struct bin_attribute *const *bin_attr;
+#else
+	int i;
+#endif
 
 	if (idx >= MAX_KO_NUM)
 		return;
@@ -99,6 +122,35 @@ static void fill_ko_list(unsigned int idx, struct module *mod)
 		return;
 
 	search_nm = 2;
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 18, 0)
+	for (bin_attr = mod->sect_attrs->grp.bin_attrs; *bin_attr;
+	     bin_attr++) {
+		if (!strcmp((*bin_attr)->attr.name, ".text")) {
+			text_addr = (unsigned long)(*bin_attr)->private;
+			search_nm--;
+		} else if (!strcmp((*bin_attr)->attr.name, ".init.text")) {
+			init_addr = (unsigned long)(*bin_attr)->private;
+			search_nm--;
+		}
+		if (!search_nm)
+			break;
+	}
+
+	if (mod->notes_attrs) {
+		for (bin_attr = mod->notes_attrs->grp.bin_attrs; *bin_attr;
+		     bin_attr++) {
+			if (!strcmp((*bin_attr)->attr.name,
+				    ".note.gnu.build-id")) {
+				note = (*bin_attr)->private;
+				build_id = (void *)round_up(
+					((unsigned long)(note + 1)
+					 + note->n_namesz), 4);
+				build_id_sz = note->n_descsz;
+				break;
+			}
+		}
+	}
+#else
 	for (i = 0; i < mod->sect_attrs->nsections; i++) {
 		if (!strcmp(mod->sect_attrs->attrs[i].battr.attr.name,
 			    ".text")) {
@@ -123,6 +175,7 @@ static void fill_ko_list(unsigned int idx, struct module *mod)
 			break;
 		}
 	}
+#endif
 
 	if (snprintf(ko_info_list[idx].name,
 		    MAX_KO_NAME_LEN, "%s", mod->name) > 0) {
@@ -134,7 +187,7 @@ static void fill_ko_list(unsigned int idx, struct module *mod)
 			memcpy(ko_info_list[idx].build_id, build_id,
 					build_id_sz);
 	} else {
-		memset(&ko_info_list[i], 0, sizeof(struct ko_info));
+		memset(&ko_info_list[idx], 0, sizeof(struct ko_info));
 	}
 }
 
