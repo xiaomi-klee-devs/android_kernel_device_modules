@@ -16,6 +16,20 @@
 #include <mt-plat/mrdump.h>
 #include "mrdump_helper.h"
 
+#include <linux/version.h>
+
+/*
+ * CONFIG_KALLSYMS_BASE_RELATIVE was removed in v6.11 and relative-base
+ * kallsyms is now unconditional. Keep supporting older kernels that can
+ * still build with absolute kallsyms.
+ */
+#if IS_ENABLED(CONFIG_KALLSYMS_BASE_RELATIVE) || \
+	(LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0))
+#define MRDUMP_KALLSYMS_BASE_RELATIVE 1
+#else
+#define MRDUMP_KALLSYMS_BASE_RELATIVE 0
+#endif
+
 #define DEBUG_COMPATIBLE "mediatek,aee_debug_kinfo"
 
 #define MBOOT_PARAMS_DRAM_OFF	0x1000
