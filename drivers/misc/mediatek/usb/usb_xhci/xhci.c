@@ -596,7 +596,14 @@ int xhci_run_(struct usb_hcd *hcd)
 	xhci_dbg_trace_(xhci, trace_xhci_dbg_init_,
 			"Finished %s for main hcd", __func__);
 
-	xhci_create_dbc_dev(xhci);
+	/*
+	 * Do not call the mainline xhci DBC helpers from this out-of-tree
+	 * driver. The vendor struct xhci_hcd (6.6-era) is 24 bytes larger
+	 * than mainline 6.18's before ->dbc (vendor 2792 vs mainline 2768),
+	 * so mainline writes the DBC pointer over ->debugfs_slots and later
+	 * treats that dentry as a struct xhci_dbc, deadlocking in
+	 * xhci_dbc_stop(). DBC is a debug feature and is not needed here.
+	 */
 
 	xhci_debugfs_init(xhci);
 
@@ -632,7 +639,7 @@ void xhci_stop_(struct usb_hcd *hcd)
 		return;
 	}
 
-	xhci_remove_dbc_dev(xhci);
+	/* mainline DBC ABI mismatch, see xhci_run_() */
 
 	spin_lock_irq(&xhci->lock);
 	xhci->xhc_state |= XHCI_STATE_HALTED;
@@ -933,7 +940,7 @@ int xhci_suspend_(struct xhci_hcd *xhci, bool do_wakeup)
 	if (!HCD_HW_ACCESSIBLE(hcd))
 		return 0;
 
-	xhci_dbc_suspend(xhci);
+	/* mainline DBC ABI mismatch, see xhci_run_() */
 
 	/* Don't poll the roothubs on bus suspend. */
 	xhci_dbg(xhci, "%s: stopping usb%d port polling.\n",
@@ -1174,7 +1181,7 @@ int xhci_resume_(struct xhci_hcd *xhci, pm_message_t msg)
 
 	spin_unlock_irq(&xhci->lock);
 
-	xhci_dbc_resume(xhci);
+	/* mainline DBC ABI mismatch, see xhci_run_() */
 
  done:
 	if (retval == 0) {
