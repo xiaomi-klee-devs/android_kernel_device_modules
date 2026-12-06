@@ -21,7 +21,7 @@
 
 #include "ufs-mediatek-mbrain.h"
 #include "ufs-mediatek.h"
-#include "ufs/ufshcd.h"
+#include "mi_ufs/include/mi_ufshcd.h"
 
 
 static int ufs_mb_notify(struct ufs_hba *hba, struct ufs_mbrain_event *event)
