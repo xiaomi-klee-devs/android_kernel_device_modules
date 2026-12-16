@@ -3679,6 +3679,7 @@ static int nvt_set_thp_cur_value(int mode, int *values)
 	if (mode == THP_HAL_INIT_READY) {
 		if (values[0] < 0)
 			return -EOPNOTSUPP;
+		ts->touch_raw_enabled = true;
 		NVT_LOG("hal init ready\n");
 		return 0;
 	}
@@ -4422,6 +4423,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 /*P16 code for BUGP16-2768 by xiongdejun at 2025/5/26 start*/
 	ts->gesture_command = 0;
 	ts->ic_state = NVT_STATE_INIT;
+	ts->touch_raw_enabled = true;
   	ts->gesture_command_delay = -1;
   	ts->fod_setting = 0;
 /*P16 code for BUGP16-7431 by liuyupei at 2025/7/8 start*/
