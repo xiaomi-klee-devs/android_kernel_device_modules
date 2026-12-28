@@ -6,7 +6,7 @@
  *
  * Copyright (C) 2023 MediaTek Inc.
  */
-#include <linux/hrtimer.h>
+#include <linux/hrtimer_bases.h>
 #include <linux/timerqueue.h>
 #include <linux/rbtree.h>
 #include <linux/kernel.h>
@@ -23,18 +23,6 @@ static DEFINE_PER_CPU(int, debug_hrtimer_ready) = -1;
 #define MAX_TIMER_LIST_FILE_SIZE SZ_128K
 static char *timer_list_info;
 static int write_timer_list_buf_index;
-
-struct timerqueue_node *timerqueue_iterate_next_mtk(struct timerqueue_node *node)
-{
-	struct rb_node *next;
-
-	if (!node)
-		return NULL;
-	next = rb_next(&node->node);
-	if (!next)
-		return NULL;
-	return container_of(next, struct timerqueue_node, node);
-}
 
 static void log_timer_list_info(char *addr, const char *fmt, ...)
 {
@@ -93,7 +81,7 @@ print_timer(char *m, struct hrtimer *taddr, struct hrtimer *timer,
 	    int idx, u64 now)
 {
 	SEQ_printf_timer(m, " #%d: <%pK>, %ps", idx, taddr, timer->function);
-	SEQ_printf_timer(m, ", S:%02x", timer->state);
+	SEQ_printf_timer(m, ", S:%02x", timer->is_queued);
 	SEQ_printf_timer(m, "\n");
 	SEQ_printf_timer(m, " # expires at %llu-%llu nsecs [in %lld to %lld nsecs]\n",
 		(unsigned long long)ktime_to_ns(hrtimer_get_softexpires(timer)),
@@ -108,7 +96,7 @@ print_active_timers(char *m, struct hrtimer_clock_base *base,
 {
 	struct hrtimer *timer, tmp;
 	unsigned long next = 0, i;
-	struct timerqueue_node *curr;
+	struct timerqueue_linked_node *curr;
 	unsigned long flags;
 
 next_one:
@@ -118,13 +106,13 @@ next_one:
 
 	raw_spin_lock_irqsave(&base->cpu_base->lock, flags);
 
-	curr = timerqueue_getnext(&base->active);
+	curr = timerqueue_linked_first(&base->active);
 	/*
 	 * Crude but we have to do this O(N*N) thing, because
 	 * we have to unlock the base when printing:
 	 */
 	while (curr && i < next) {
-		curr = timerqueue_iterate_next_mtk(curr);
+		curr = timerqueue_linked_next(curr);
 		i++;
 	}
 

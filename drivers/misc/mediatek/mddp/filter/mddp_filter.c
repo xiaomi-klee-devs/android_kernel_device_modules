@@ -16,6 +16,7 @@
 #include <net/route.h>
 #include <linux/in6.h>
 #include <linux/timer.h>
+#include <linux/version.h>
 
 #include "mddp_ctrl.h"
 #include "mddp_debug.h"
@@ -115,7 +116,12 @@ static int mddp_f_e_tag_packet(
 	int tag_len, etag_len;
 
 	if (cb->ip_ver == 4)
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+		neigh = neigh_lookup(arp_table(dev_net(cb->lan)),
+				     &ip_hdr(skb)->daddr, cb->lan);
+#else
 		neigh = neigh_lookup(&arp_tbl, &ip_hdr(skb)->daddr, cb->lan);
+#endif
 	if (cb->ip_ver == 6)
 		neigh = neigh_lookup(&nd_tbl, &ipv6_hdr(skb)->daddr, cb->lan);
 
@@ -453,11 +459,6 @@ static void mddp_netops_tx_timeout(struct net_device *dev, unsigned int txqueue)
 	mddp_wan_netdev_ops_save->ndo_tx_timeout(dev, txqueue);
 }
 
-static int mddp_netops_do_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd)
-{
-	return mddp_wan_netdev_ops_save->ndo_do_ioctl(dev, ifr, cmd);
-}
-
 static int mddp_netops_change_mtu(struct net_device *dev, int new_mtu)
 {
 	return mddp_wan_netdev_ops_save->ndo_change_mtu(dev, new_mtu);
@@ -480,7 +481,6 @@ static const struct net_device_ops mddp_wan_netdev_ops = {
 	.ndo_stop	= mddp_netops_stop,
 	.ndo_start_xmit	= mddp_netops_start_xmit,
 	.ndo_tx_timeout	= mddp_netops_tx_timeout,
-	.ndo_do_ioctl	= mddp_netops_do_ioctl,
 	.ndo_siocdevprivate = mddp_netops_private_ioctl,
 	.ndo_change_mtu	= mddp_netops_change_mtu,
 	.ndo_select_queue = mddp_netops_select_queue,

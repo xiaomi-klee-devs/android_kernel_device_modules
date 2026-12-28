@@ -8,6 +8,8 @@ else
 mitee_incdir := $(srctree)/$(src)
 endif
 subdir-ccflags-y  += -I$(mitee_incdir)/tee
+# The FF-A bus is ffa_v11.ko: its struct ffa_device is not the one in <linux/arm_ffa.h>.
+subdir-ccflags-y  += -I$(mitee_incdir)/../../misc/mediatek/trusted_mem
 
 obj-$(CONFIG_MITEE_SUPPORT) += mitee.o
 mitee-y :=	\

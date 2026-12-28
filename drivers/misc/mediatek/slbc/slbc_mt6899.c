@@ -162,7 +162,6 @@ static struct slbc_gid_data test_gid_d;
 static LIST_HEAD(slbc_ops_list);
 static DEFINE_MUTEX(slbc_ops_lock);
 static DEFINE_MUTEX(slbc_req_lock);
-static DEFINE_MUTEX(slbc_rel_lock);
 static DEFINE_MUTEX(slbc_ref_lock);
 DECLARE_WAIT_QUEUE_HEAD(slbc_wq);
 

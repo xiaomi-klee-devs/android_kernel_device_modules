@@ -82,6 +82,21 @@ __xhci_sideband_remove_endpoint(struct xhci_sideband *sb, struct xhci_virt_ep *e
 
 /* sideband api functions */
 
+/* The virtual device of sb->udev, or NULL if it was freed or allocated again. */
+static struct xhci_virt_device *sideband_to_vdev(struct xhci_sideband *sb)
+{
+	struct xhci_virt_device *vdev;
+
+	if (!sb->udev || !sb->udev->slot_id)
+		return NULL;
+
+	vdev = sb->xhci->devs[sb->udev->slot_id];
+	if (vdev && vdev->sideband == sb)
+		return vdev;
+
+	return NULL;
+}
+
 /**
  * xhci_sideband_add_endpoint - add endpoint to sideband access list
  * @sb: sideband instance for this usb device
@@ -98,12 +113,19 @@ int
 xhci_sideband_add_endpoint_(struct xhci_sideband *sb,
 			   struct usb_host_endpoint *host_ep)
 {
+	struct xhci_virt_device *vdev;
 	struct xhci_virt_ep *ep;
 	unsigned int ep_index;
 
 	mutex_lock(&sb->mutex);
+	vdev = sideband_to_vdev(sb);
+	if (!vdev) {
+		mutex_unlock(&sb->mutex);
+		return -ENODEV;
+	}
+
 	ep_index = xhci_get_endpoint_index_(&host_ep->desc);
-	ep = &sb->vdev->eps[ep_index];
+	ep = &vdev->eps[ep_index];
 
 	if (ep->ep_state & EP_HAS_STREAMS) {
 		mutex_unlock(&sb->mutex);
@@ -394,7 +416,7 @@ xhci_sideband_register_(struct usb_device *udev)
 	}
 
 	sb->xhci = xhci;
-	sb->vdev = vdev;
+	sb->udev = udev;
 	vdev->sideband = sb;
 
 	spin_unlock_irq(&xhci->lock);
@@ -416,6 +438,7 @@ EXPORT_SYMBOL_GPL(xhci_sideband_register_);
 void
 xhci_sideband_unregister_(struct xhci_sideband *sb)
 {
+	struct xhci_virt_device *vdev;
 	struct xhci_hcd *xhci = sb->xhci;
 	int i;
 
@@ -428,9 +451,11 @@ xhci_sideband_unregister_(struct xhci_sideband *sb)
 	xhci_sideband_remove_interrupter_(sb);
 
 	spin_lock_irq(&xhci->lock);
+	vdev = sideband_to_vdev(sb);
+	if (vdev)
+		vdev->sideband = NULL;
+	sb->udev = NULL;
 	sb->xhci = NULL;
-	if (sb->vdev)
-		sb->vdev->sideband = NULL;
 	spin_unlock_irq(&xhci->lock);
 
 	kfree(sb);

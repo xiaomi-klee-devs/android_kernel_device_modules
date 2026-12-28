@@ -5,7 +5,7 @@
 
 #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
 
-#include <linux/arm_ffa.h>
+#include "ffa_v11/arm_ffa.h"
 #include <linux/errno.h>
 #include <linux/io.h>
 #include <linux/module.h>

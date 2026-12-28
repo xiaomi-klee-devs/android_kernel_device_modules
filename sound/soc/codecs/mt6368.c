@@ -560,7 +560,7 @@ static void headset_volume_ramp(struct mt6368_priv *priv,
 static int dmic_used_get(struct snd_kcontrol *kcontrol,
 			 struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
 	struct mt6368_priv *priv = snd_soc_component_get_drvdata(cmpnt);
 
 	ucontrol->value.integer.value[0] =
@@ -661,7 +661,7 @@ static int mt6368_put_volsw(struct snd_kcontrol *kcontrol,
 			    struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_component *component =
-		snd_soc_kcontrol_component(kcontrol);
+		snd_kcontrol_chip(kcontrol);
 	struct mt6368_priv *priv = snd_soc_component_get_drvdata(component);
 	struct soc_mixer_control *mc =
 		(struct soc_mixer_control *)kcontrol->private_value;
@@ -1563,7 +1563,7 @@ static int mt_hp_event(struct snd_soc_dapm_widget *w,
 {
 	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
 	struct mt6368_priv *priv = snd_soc_component_get_drvdata(cmpnt);
-	unsigned int mux = dapm_kcontrol_get_value(w->kcontrols[0]);
+	unsigned int mux = snd_soc_dapm_kcontrol_get_value(w->kcontrols[0]);
 	int device = DEVICE_HP;
 
 	dev_info(priv->dev, "%s(), event 0x%x, dev_counter[DEV_HP] %d, mux %u\n",
@@ -1621,7 +1621,7 @@ static int mt_rcv_event(struct snd_soc_dapm_widget *w,
 	struct mt6368_priv *priv = snd_soc_component_get_drvdata(cmpnt);
 
 	dev_info(priv->dev, "%s(), event 0x%x, mux %u\n",
-		 __func__, event, dapm_kcontrol_get_value(w->kcontrols[0]));
+		 __func__, event, snd_soc_dapm_kcontrol_get_value(w->kcontrols[0]));
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
@@ -1707,7 +1707,7 @@ static int mt_lo_event(struct snd_soc_dapm_widget *w,
 {
 	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
 	struct mt6368_priv *priv = snd_soc_component_get_drvdata(cmpnt);
-	unsigned int mux = dapm_kcontrol_get_value(w->kcontrols[0]);
+	unsigned int mux = snd_soc_dapm_kcontrol_get_value(w->kcontrols[0]);
 
 	dev_info(priv->dev, "%s(), event 0x%x, mux %u\n", __func__, event, mux);
 
@@ -2766,7 +2766,7 @@ static int mt_pga_l_mux_event(struct snd_soc_dapm_widget *w,
 {
 	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
 	struct mt6368_priv *priv = snd_soc_component_get_drvdata(cmpnt);
-	unsigned int mux = dapm_kcontrol_get_value(w->kcontrols[0]);
+	unsigned int mux = snd_soc_dapm_kcontrol_get_value(w->kcontrols[0]);
 
 	dev_dbg(priv->dev, "%s(), mux %d\n", __func__, mux);
 	priv->mux_select[MUX_PGA_L] = mux >> RG_AUDPREAMPLINPUTSEL_SFT;
@@ -2779,7 +2779,7 @@ static int mt_pga_r_mux_event(struct snd_soc_dapm_widget *w,
 {
 	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
 	struct mt6368_priv *priv = snd_soc_component_get_drvdata(cmpnt);
-	unsigned int mux = dapm_kcontrol_get_value(w->kcontrols[0]);
+	unsigned int mux = snd_soc_dapm_kcontrol_get_value(w->kcontrols[0]);
 
 	dev_dbg(priv->dev, "%s(), mux %d\n", __func__, mux);
 	priv->mux_select[MUX_PGA_R] = mux >> RG_AUDPREAMPRINPUTSEL_SFT;
@@ -2792,7 +2792,7 @@ static int mt_pga_3_mux_event(struct snd_soc_dapm_widget *w,
 {
 	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
 	struct mt6368_priv *priv = snd_soc_component_get_drvdata(cmpnt);
-	unsigned int mux = dapm_kcontrol_get_value(w->kcontrols[0]);
+	unsigned int mux = snd_soc_dapm_kcontrol_get_value(w->kcontrols[0]);
 
 	dev_dbg(priv->dev, "%s(), mux %d\n", __func__, mux);
 	priv->mux_select[MUX_PGA_3] = mux >> RG_AUDPREAMP3INPUTSEL_SFT;
@@ -5323,7 +5323,7 @@ static int detect_impedance(struct mt6368_priv *priv)
 static int hp_impedance_get(struct snd_kcontrol *kcontrol,
 			    struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
 	struct mt6368_priv *priv = snd_soc_component_get_drvdata(cmpnt);
 
 	if (priv->dev_counter[DEVICE_HP] <= 0 ||
@@ -5399,7 +5399,7 @@ static void *get_vow_coeff_by_name(struct mt6368_priv *priv,
 static int audio_vow_cfg_get(struct snd_kcontrol *kcontrol,
 			     struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
 	struct mt6368_priv *priv = snd_soc_component_get_drvdata(cmpnt);
 	int *vow_cfg;
 
@@ -5418,7 +5418,7 @@ static int audio_vow_cfg_get(struct snd_kcontrol *kcontrol,
 static int audio_vow_cfg_set(struct snd_kcontrol *kcontrol,
 			     struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
 	struct mt6368_priv *priv = snd_soc_component_get_drvdata(cmpnt);
 	int index = ucontrol->value.integer.value[0];
 	int *vow_cfg;
@@ -5465,7 +5465,7 @@ static const char *const off_on_function[] = {"Off", "On"};
 static int hp_plugged_in_get(struct snd_kcontrol *kcontrol,
 			     struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
 	struct mt6368_priv *priv = snd_soc_component_get_drvdata(cmpnt);
 
 	ucontrol->value.integer.value[0] = priv->hp_plugged;
@@ -5475,7 +5475,7 @@ static int hp_plugged_in_get(struct snd_kcontrol *kcontrol,
 static int hp_plugged_in_set(struct snd_kcontrol *kcontrol,
 			     struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
 	struct mt6368_priv *priv = snd_soc_component_get_drvdata(cmpnt);
 
 	if (ucontrol->value.enumerated.item[0] > ARRAY_SIZE(off_on_function)) {
@@ -5495,7 +5495,7 @@ static const struct soc_enum misc_control_enum[] = {
 static int mt6368_rcv_dcc_set(struct snd_kcontrol *kcontrol,
 			      struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
 	struct mt6368_priv *priv = snd_soc_component_get_drvdata(cmpnt);
 	int status = 0;
 
@@ -5686,7 +5686,7 @@ static int mt6368_rcv_dcc_set(struct snd_kcontrol *kcontrol,
 static int mt6368_codec_dump_get(struct snd_kcontrol *kcontrol,
 			   struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
 	struct mt6368_priv *priv = snd_soc_component_get_drvdata(cmpnt);
 
 	ucontrol->value.integer.value[0] = priv->codec_dump;
@@ -5697,7 +5697,7 @@ static int mt6368_codec_dump_get(struct snd_kcontrol *kcontrol,
 static int mt6368_codec_dump_set(struct snd_kcontrol *kcontrol,
 			   struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
 	struct mt6368_priv *priv = snd_soc_component_get_drvdata(cmpnt);
 
 	if (ucontrol->value.enumerated.item[0] > ARRAY_SIZE(off_on_function)) {
@@ -7455,4 +7455,5 @@ MODULE_DESCRIPTION("MT6368 ALSA SoC codec driver");
 MODULE_AUTHOR("KaiChieh Chuang <kaichieh.chuang@mediatek.com>");
 MODULE_AUTHOR("Eason Yen <eason.yen@mediatek.com>");
 MODULE_AUTHOR("Shane Chien <shane.chien@mediatek.com>");
+MODULE_IMPORT_NS("IIO_CONSUMER");
 MODULE_LICENSE("GPL v2");

@@ -1726,7 +1726,7 @@ static const struct soc_enum ak7709_sd_clock_enum[] = {
 static int get_chipID(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	int i;
@@ -1903,7 +1903,7 @@ static int start_sram(struct snd_soc_component *component,
 static int get_pllinput(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->pllinput;
@@ -1914,7 +1914,7 @@ static int get_pllinput(struct snd_kcontrol *kcontrol,
 static int set_pllinput(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int	   value;
@@ -1935,7 +1935,7 @@ static int set_pllinput(struct snd_kcontrol *kcontrol,
 static int get_xtifs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->xtifs;
@@ -1946,7 +1946,7 @@ static int get_xtifs(struct snd_kcontrol *kcontrol,
 static int set_xtifs(struct snd_kcontrol *kcontrol,
 						struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 
@@ -1963,7 +1963,7 @@ static int set_xtifs(struct snd_kcontrol *kcontrol,
 static int get_pll_ckm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	dev_info(ak7709->dev, "PLL Ref Clock CKM(%d) %s(%d)\n",
@@ -1977,7 +1977,7 @@ static int get_pll_ckm(struct snd_kcontrol *kcontrol,
 static int set_pll_ckm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    pll_ckm = ucontrol->value.enumerated.item[0];
 
@@ -2000,7 +2000,7 @@ static int set_pll_ckm(struct snd_kcontrol *kcontrol,
 static int get_ckramsel(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	dev_info(ak7709->dev, "SRAM Clock Source Sel(%d) %s(%d)\n",
@@ -2014,7 +2014,7 @@ static int get_ckramsel(struct snd_kcontrol *kcontrol,
 static int set_ckramsel(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    ckramsel = ucontrol->value.enumerated.item[0];
 
@@ -2034,7 +2034,7 @@ static int set_ckramsel(struct snd_kcontrol *kcontrol,
 static int get_ckramdiv(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	dev_info(ak7709->dev, "SRAM Clock Frequency Sel(0x%02x) %s(%d)\n",
@@ -2048,7 +2048,7 @@ static int get_ckramdiv(struct snd_kcontrol *kcontrol,
 static int set_ckramdiv(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ak7709->ckramdiv = ucontrol->value.integer.value[0];
@@ -2062,7 +2062,7 @@ static int set_ckramdiv(struct snd_kcontrol *kcontrol,
 static int get_sram_start(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	dev_info(ak7709->dev, "SRAM Start(%d) ckramsel(%d) ckramdiv((0x%02x))%s(%d)\n",
@@ -2076,7 +2076,7 @@ static int get_sram_start(struct snd_kcontrol *kcontrol,
 static int set_sram_start(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ak7709->sram_start = ucontrol->value.enumerated.item[0];
@@ -2092,7 +2092,7 @@ static int set_sram_start(struct snd_kcontrol *kcontrol,
 static int get_sd1_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdcks[0];
@@ -2103,7 +2103,7 @@ static int get_sd1_cks(struct snd_kcontrol *kcontrol,
 static int set_sd1_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 0;
@@ -2122,7 +2122,7 @@ static int set_sd1_cks(struct snd_kcontrol *kcontrol,
 static int get_sd2_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdcks[1];
@@ -2133,7 +2133,7 @@ static int get_sd2_cks(struct snd_kcontrol *kcontrol,
 static int set_sd2_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 1;
@@ -2152,7 +2152,7 @@ static int set_sd2_cks(struct snd_kcontrol *kcontrol,
 static int get_sd3_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdcks[2];
@@ -2163,7 +2163,7 @@ static int get_sd3_cks(struct snd_kcontrol *kcontrol,
 static int set_sd3_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 2;
@@ -2182,7 +2182,7 @@ static int set_sd3_cks(struct snd_kcontrol *kcontrol,
 static int get_sd4_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdcks[3];
@@ -2193,7 +2193,7 @@ static int get_sd4_cks(struct snd_kcontrol *kcontrol,
 static int set_sd4_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 3;
@@ -2212,7 +2212,7 @@ static int set_sd4_cks(struct snd_kcontrol *kcontrol,
 static int get_sd5_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdcks[4];
@@ -2223,7 +2223,7 @@ static int get_sd5_cks(struct snd_kcontrol *kcontrol,
 static int set_sd5_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 4;
@@ -2242,7 +2242,7 @@ static int set_sd5_cks(struct snd_kcontrol *kcontrol,
 static int get_sd6_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdcks[5];
@@ -2253,7 +2253,7 @@ static int get_sd6_cks(struct snd_kcontrol *kcontrol,
 static int set_sd6_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 5;
@@ -2272,7 +2272,7 @@ static int set_sd6_cks(struct snd_kcontrol *kcontrol,
 static int get_sd7_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdcks[6];
@@ -2283,7 +2283,7 @@ static int get_sd7_cks(struct snd_kcontrol *kcontrol,
 static int set_sd7_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 6;
@@ -2302,7 +2302,7 @@ static int set_sd7_cks(struct snd_kcontrol *kcontrol,
 static int get_sd8_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdcks[7];
@@ -2313,7 +2313,7 @@ static int get_sd8_cks(struct snd_kcontrol *kcontrol,
 static int set_sd8_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 7;
@@ -2332,7 +2332,7 @@ static int set_sd8_cks(struct snd_kcontrol *kcontrol,
 static int get_sd9_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdcks[8];
@@ -2343,7 +2343,7 @@ static int get_sd9_cks(struct snd_kcontrol *kcontrol,
 static int set_sd9_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 8;
@@ -2362,7 +2362,7 @@ static int set_sd9_cks(struct snd_kcontrol *kcontrol,
 static int get_sd10_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdcks[9];
@@ -2373,7 +2373,7 @@ static int get_sd10_cks(struct snd_kcontrol *kcontrol,
 static int set_sd10_cks(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 9;
@@ -2392,7 +2392,7 @@ static int set_sd10_cks(struct snd_kcontrol *kcontrol,
 static int get_sd1_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdfs[0];
@@ -2403,7 +2403,7 @@ static int get_sd1_fs(struct snd_kcontrol *kcontrol,
 static int set_sd1_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int	currMode = ucontrol->value.enumerated.item[0];
 	int sdNo = 0;
@@ -2424,7 +2424,7 @@ static int set_sd1_fs(struct snd_kcontrol *kcontrol,
 static int get_sd2_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdfs[1];
@@ -2435,7 +2435,7 @@ static int get_sd2_fs(struct snd_kcontrol *kcontrol,
 static int set_sd2_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int	currMode = ucontrol->value.enumerated.item[0];
 	int sdNo = 1;
@@ -2456,7 +2456,7 @@ static int set_sd2_fs(struct snd_kcontrol *kcontrol,
 static int get_sd3_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdfs[2];
@@ -2467,7 +2467,7 @@ static int get_sd3_fs(struct snd_kcontrol *kcontrol,
 static int set_sd3_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int	currMode = ucontrol->value.enumerated.item[0];
 	int sdNo = 2;
@@ -2487,7 +2487,7 @@ static int set_sd3_fs(struct snd_kcontrol *kcontrol,
 static int get_sd4_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdfs[3];
@@ -2498,7 +2498,7 @@ static int get_sd4_fs(struct snd_kcontrol *kcontrol,
 static int set_sd4_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int	currMode = ucontrol->value.enumerated.item[0];
 	int sdNo = 3;
@@ -2518,7 +2518,7 @@ static int set_sd4_fs(struct snd_kcontrol *kcontrol,
 static int get_sd5_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdfs[4];
@@ -2529,7 +2529,7 @@ static int get_sd5_fs(struct snd_kcontrol *kcontrol,
 static int set_sd5_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int	currMode = ucontrol->value.enumerated.item[0];
 	int sdNo = 4;
@@ -2549,7 +2549,7 @@ static int set_sd5_fs(struct snd_kcontrol *kcontrol,
 static int get_sd6_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdfs[5];
@@ -2560,7 +2560,7 @@ static int get_sd6_fs(struct snd_kcontrol *kcontrol,
 static int set_sd6_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int	currMode = ucontrol->value.enumerated.item[0];
 	int sdNo = 5;
@@ -2581,7 +2581,7 @@ static int set_sd6_fs(struct snd_kcontrol *kcontrol,
 static int get_sd7_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdfs[6];
@@ -2592,7 +2592,7 @@ static int get_sd7_fs(struct snd_kcontrol *kcontrol,
 static int set_sd7_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int	currMode = ucontrol->value.enumerated.item[0];
 	int sdNo = 6;
@@ -2613,7 +2613,7 @@ static int set_sd7_fs(struct snd_kcontrol *kcontrol,
 static int get_sd8_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdfs[7];
@@ -2624,7 +2624,7 @@ static int get_sd8_fs(struct snd_kcontrol *kcontrol,
 static int set_sd8_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int	currMode = ucontrol->value.enumerated.item[0];
 	int sdNo = 7;
@@ -2644,7 +2644,7 @@ static int set_sd8_fs(struct snd_kcontrol *kcontrol,
 static int get_sd9_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdfs[8];
@@ -2655,7 +2655,7 @@ static int get_sd9_fs(struct snd_kcontrol *kcontrol,
 static int set_sd9_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int	currMode = ucontrol->value.enumerated.item[0];
 	int sdNo = 8;
@@ -2675,7 +2675,7 @@ static int set_sd9_fs(struct snd_kcontrol *kcontrol,
 static int get_sd10_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdfs[9];
@@ -2686,7 +2686,7 @@ static int get_sd10_fs(struct snd_kcontrol *kcontrol,
 static int set_sd10_fs(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int	currMode = ucontrol->value.enumerated.item[0];
 	int sdNo = 9;
@@ -2706,7 +2706,7 @@ static int set_sd10_fs(struct snd_kcontrol *kcontrol,
 static int get_sd1_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdbick[0];
@@ -2717,7 +2717,7 @@ static int get_sd1_bick(struct snd_kcontrol *kcontrol,
 static int set_sd1_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 0;
@@ -2736,7 +2736,7 @@ static int set_sd1_bick(struct snd_kcontrol *kcontrol,
 static int get_sd2_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdbick[1];
@@ -2747,7 +2747,7 @@ static int get_sd2_bick(struct snd_kcontrol *kcontrol,
 static int set_sd2_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 1;
@@ -2766,7 +2766,7 @@ static int set_sd2_bick(struct snd_kcontrol *kcontrol,
 static int get_sd3_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdbick[2];
@@ -2777,7 +2777,7 @@ static int get_sd3_bick(struct snd_kcontrol *kcontrol,
 static int set_sd3_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 2;
@@ -2796,7 +2796,7 @@ static int set_sd3_bick(struct snd_kcontrol *kcontrol,
 static int get_sd4_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdbick[3];
@@ -2807,7 +2807,7 @@ static int get_sd4_bick(struct snd_kcontrol *kcontrol,
 static int set_sd4_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 3;
@@ -2826,7 +2826,7 @@ static int set_sd4_bick(struct snd_kcontrol *kcontrol,
 static int get_sd5_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdbick[4];
@@ -2837,7 +2837,7 @@ static int get_sd5_bick(struct snd_kcontrol *kcontrol,
 static int set_sd5_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 4;
@@ -2856,7 +2856,7 @@ static int set_sd5_bick(struct snd_kcontrol *kcontrol,
 static int get_sd6_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdbick[5];
@@ -2867,7 +2867,7 @@ static int get_sd6_bick(struct snd_kcontrol *kcontrol,
 static int set_sd6_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 5;
@@ -2886,7 +2886,7 @@ static int set_sd6_bick(struct snd_kcontrol *kcontrol,
 static int get_sd7_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdbick[6];
@@ -2897,7 +2897,7 @@ static int get_sd7_bick(struct snd_kcontrol *kcontrol,
 static int set_sd7_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 6;
@@ -2916,7 +2916,7 @@ static int set_sd7_bick(struct snd_kcontrol *kcontrol,
 static int get_sd8_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdbick[7];
@@ -2927,7 +2927,7 @@ static int get_sd8_bick(struct snd_kcontrol *kcontrol,
 static int set_sd8_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 7;
@@ -2946,7 +2946,7 @@ static int set_sd8_bick(struct snd_kcontrol *kcontrol,
 static int get_sd9_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdbick[8];
@@ -2957,7 +2957,7 @@ static int get_sd9_bick(struct snd_kcontrol *kcontrol,
 static int set_sd9_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 8;
@@ -2976,7 +2976,7 @@ static int set_sd9_bick(struct snd_kcontrol *kcontrol,
 static int get_sd10_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->sdbick[9];
@@ -2987,7 +2987,7 @@ static int get_sd10_bick(struct snd_kcontrol *kcontrol,
 static int set_sd10_bick(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 9;
@@ -3006,7 +3006,7 @@ static int set_sd10_bick(struct snd_kcontrol *kcontrol,
 static int get_sd1_ms(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->master[0];
@@ -3017,7 +3017,7 @@ static int get_sd1_ms(struct snd_kcontrol *kcontrol,
 static int set_sd1_ms(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 0;
@@ -3036,7 +3036,7 @@ static int set_sd1_ms(struct snd_kcontrol *kcontrol,
 static int get_sd2_ms(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->master[1];
@@ -3047,7 +3047,7 @@ static int get_sd2_ms(struct snd_kcontrol *kcontrol,
 static int set_sd2_ms(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 1;
@@ -3066,7 +3066,7 @@ static int set_sd2_ms(struct snd_kcontrol *kcontrol,
 static int get_sd3_ms(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->master[2];
@@ -3077,7 +3077,7 @@ static int get_sd3_ms(struct snd_kcontrol *kcontrol,
 static int set_sd3_ms(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 2;
@@ -3096,7 +3096,7 @@ static int set_sd3_ms(struct snd_kcontrol *kcontrol,
 static int get_sd4_ms(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->master[3];
@@ -3107,7 +3107,7 @@ static int get_sd4_ms(struct snd_kcontrol *kcontrol,
 static int set_sd4_ms(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 3;
@@ -3126,7 +3126,7 @@ static int set_sd4_ms(struct snd_kcontrol *kcontrol,
 static int get_sd5_ms(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->master[4];
@@ -3137,7 +3137,7 @@ static int get_sd5_ms(struct snd_kcontrol *kcontrol,
 static int set_sd5_ms(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 4;
@@ -3156,7 +3156,7 @@ static int set_sd5_ms(struct snd_kcontrol *kcontrol,
 static int get_sd6_ms(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->master[5];
@@ -3167,7 +3167,7 @@ static int get_sd6_ms(struct snd_kcontrol *kcontrol,
 static int set_sd6_ms(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 5;
@@ -3186,7 +3186,7 @@ static int set_sd6_ms(struct snd_kcontrol *kcontrol,
 static int get_sd7_ms(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->master[6];
@@ -3197,7 +3197,7 @@ static int get_sd7_ms(struct snd_kcontrol *kcontrol,
 static int set_sd7_ms(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 6;
@@ -3216,7 +3216,7 @@ static int set_sd7_ms(struct snd_kcontrol *kcontrol,
 static int get_sd8_ms(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->master[7];
@@ -3227,7 +3227,7 @@ static int get_sd8_ms(struct snd_kcontrol *kcontrol,
 static int set_sd8_ms(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 	int    sdNo = 7;
@@ -3246,7 +3246,7 @@ static int set_sd8_ms(struct snd_kcontrol *kcontrol,
 static int get_sdio1_tdm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->tdmmode[0];
@@ -3257,7 +3257,7 @@ static int get_sdio1_tdm(struct snd_kcontrol *kcontrol,
 static int set_sdio1_tdm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 
@@ -3274,7 +3274,7 @@ static int set_sdio1_tdm(struct snd_kcontrol *kcontrol,
 static int get_sdio2_tdm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->tdmmode[1];
@@ -3285,7 +3285,7 @@ static int get_sdio2_tdm(struct snd_kcontrol *kcontrol,
 static int set_sdio2_tdm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 
@@ -3302,7 +3302,7 @@ static int set_sdio2_tdm(struct snd_kcontrol *kcontrol,
 static int get_sdio3_tdm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->tdmmode[2];
@@ -3313,7 +3313,7 @@ static int get_sdio3_tdm(struct snd_kcontrol *kcontrol,
 static int set_sdio3_tdm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 
@@ -3330,7 +3330,7 @@ static int set_sdio3_tdm(struct snd_kcontrol *kcontrol,
 static int get_sdio4_tdm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->tdmmode[3];
@@ -3341,7 +3341,7 @@ static int get_sdio4_tdm(struct snd_kcontrol *kcontrol,
 static int set_sdio4_tdm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 
@@ -3358,7 +3358,7 @@ static int set_sdio4_tdm(struct snd_kcontrol *kcontrol,
 static int get_sdio5_tdm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->tdmmode[4];
@@ -3369,7 +3369,7 @@ static int get_sdio5_tdm(struct snd_kcontrol *kcontrol,
 static int set_sdio5_tdm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 
@@ -3386,7 +3386,7 @@ static int set_sdio5_tdm(struct snd_kcontrol *kcontrol,
 static int get_sdio6_tdm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->tdmmode[5];
@@ -3397,7 +3397,7 @@ static int get_sdio6_tdm(struct snd_kcontrol *kcontrol,
 static int set_sdio6_tdm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 
@@ -3414,7 +3414,7 @@ static int set_sdio6_tdm(struct snd_kcontrol *kcontrol,
 static int get_sdio7_tdm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->tdmmode[6];
@@ -3425,7 +3425,7 @@ static int get_sdio7_tdm(struct snd_kcontrol *kcontrol,
 static int set_sdio7_tdm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 
@@ -3442,7 +3442,7 @@ static int set_sdio7_tdm(struct snd_kcontrol *kcontrol,
 static int get_sdio8_tdm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->tdmmode[7];
@@ -3453,7 +3453,7 @@ static int get_sdio8_tdm(struct snd_kcontrol *kcontrol,
 static int set_sdio8_tdm(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 
@@ -3473,7 +3473,7 @@ static int set_sdio8_tdm(struct snd_kcontrol *kcontrol,
 static int get_hifi4a_buf1_in_sw(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -3499,7 +3499,7 @@ static int get_hifi4a_buf1_in_sw(struct snd_kcontrol *kcontrol,
 static int set_hifi4a_buf1_in_sw(struct snd_kcontrol *kcontrol,
 				 struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    buf_in_sw = ucontrol->value.integer.value[0];
 
@@ -3517,7 +3517,7 @@ static int set_hifi4a_buf1_in_sw(struct snd_kcontrol *kcontrol,
 static int get_hifi4a_buf2_in_sw(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -3543,7 +3543,7 @@ static int get_hifi4a_buf2_in_sw(struct snd_kcontrol *kcontrol,
 static int set_hifi4a_buf2_in_sw(struct snd_kcontrol *kcontrol,
 				 struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    buf_in_sw = ucontrol->value.integer.value[0];
 
@@ -3560,7 +3560,7 @@ static int set_hifi4a_buf2_in_sw(struct snd_kcontrol *kcontrol,
 static int get_hifi4a_buf3_in_sw(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -3586,7 +3586,7 @@ static int get_hifi4a_buf3_in_sw(struct snd_kcontrol *kcontrol,
 static int set_hifi4a_buf3_in_sw(struct snd_kcontrol *kcontrol,
 				 struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    buf_in_sw = ucontrol->value.integer.value[0];
 
@@ -3603,7 +3603,7 @@ static int set_hifi4a_buf3_in_sw(struct snd_kcontrol *kcontrol,
 static int get_hifi4a_buf4_in_sw(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -3629,7 +3629,7 @@ static int get_hifi4a_buf4_in_sw(struct snd_kcontrol *kcontrol,
 static int set_hifi4a_buf4_in_sw(struct snd_kcontrol *kcontrol,
 				 struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    buf_in_sw = ucontrol->value.integer.value[0];
 
@@ -3647,7 +3647,7 @@ static int set_hifi4a_buf4_in_sw(struct snd_kcontrol *kcontrol,
 static int get_hifi4a_buf1_out_sw(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -3673,7 +3673,7 @@ static int get_hifi4a_buf1_out_sw(struct snd_kcontrol *kcontrol,
 static int set_hifi4a_buf1_out_sw(struct snd_kcontrol *kcontrol,
 				 struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    buf_out_sw = ucontrol->value.integer.value[0];
 
@@ -3691,7 +3691,7 @@ static int set_hifi4a_buf1_out_sw(struct snd_kcontrol *kcontrol,
 static int get_hifi4a_buf2_out_sw(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -3717,7 +3717,7 @@ static int get_hifi4a_buf2_out_sw(struct snd_kcontrol *kcontrol,
 static int set_hifi4a_buf2_out_sw(struct snd_kcontrol *kcontrol,
 				 struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    buf_out_sw = ucontrol->value.integer.value[0];
 
@@ -3734,7 +3734,7 @@ static int set_hifi4a_buf2_out_sw(struct snd_kcontrol *kcontrol,
 static int get_hifi4a_buf3_out_sw(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -3760,7 +3760,7 @@ static int get_hifi4a_buf3_out_sw(struct snd_kcontrol *kcontrol,
 static int set_hifi4a_buf3_out_sw(struct snd_kcontrol *kcontrol,
 				 struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    buf_out_sw = ucontrol->value.integer.value[0];
 
@@ -3777,7 +3777,7 @@ static int set_hifi4a_buf3_out_sw(struct snd_kcontrol *kcontrol,
 static int get_hifi4a_buf4_out_sw(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -3803,7 +3803,7 @@ static int get_hifi4a_buf4_out_sw(struct snd_kcontrol *kcontrol,
 static int set_hifi4a_buf4_out_sw(struct snd_kcontrol *kcontrol,
 				 struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    buf_out_sw = ucontrol->value.integer.value[0];
 
@@ -3821,7 +3821,7 @@ static int set_hifi4a_buf4_out_sw(struct snd_kcontrol *kcontrol,
 static int get_hifi4b_buf1_in_sw(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -3847,7 +3847,7 @@ static int get_hifi4b_buf1_in_sw(struct snd_kcontrol *kcontrol,
 static int set_hifi4b_buf1_in_sw(struct snd_kcontrol *kcontrol,
 				 struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    buf_in_sw = ucontrol->value.integer.value[0];
 
@@ -3865,7 +3865,7 @@ static int set_hifi4b_buf1_in_sw(struct snd_kcontrol *kcontrol,
 static int get_hifi4b_buf2_in_sw(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -3891,7 +3891,7 @@ static int get_hifi4b_buf2_in_sw(struct snd_kcontrol *kcontrol,
 static int set_hifi4b_buf2_in_sw(struct snd_kcontrol *kcontrol,
 				 struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    buf_in_sw = ucontrol->value.integer.value[0];
 
@@ -3908,7 +3908,7 @@ static int set_hifi4b_buf2_in_sw(struct snd_kcontrol *kcontrol,
 static int get_hifi4b_buf3_in_sw(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -3934,7 +3934,7 @@ static int get_hifi4b_buf3_in_sw(struct snd_kcontrol *kcontrol,
 static int set_hifi4b_buf3_in_sw(struct snd_kcontrol *kcontrol,
 				 struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    buf_in_sw = ucontrol->value.integer.value[0];
 
@@ -3951,7 +3951,7 @@ static int set_hifi4b_buf3_in_sw(struct snd_kcontrol *kcontrol,
 static int get_hifi4b_buf4_in_sw(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -3977,7 +3977,7 @@ static int get_hifi4b_buf4_in_sw(struct snd_kcontrol *kcontrol,
 static int set_hifi4b_buf4_in_sw(struct snd_kcontrol *kcontrol,
 				 struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    buf_in_sw = ucontrol->value.integer.value[0];
 
@@ -3995,7 +3995,7 @@ static int set_hifi4b_buf4_in_sw(struct snd_kcontrol *kcontrol,
 static int get_hifi4b_buf1_out_sw(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -4021,7 +4021,7 @@ static int get_hifi4b_buf1_out_sw(struct snd_kcontrol *kcontrol,
 static int set_hifi4b_buf1_out_sw(struct snd_kcontrol *kcontrol,
 				 struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    buf_out_sw = ucontrol->value.integer.value[0];
 
@@ -4039,7 +4039,7 @@ static int set_hifi4b_buf1_out_sw(struct snd_kcontrol *kcontrol,
 static int get_hifi4b_buf2_out_sw(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -4065,7 +4065,7 @@ static int get_hifi4b_buf2_out_sw(struct snd_kcontrol *kcontrol,
 static int set_hifi4b_buf2_out_sw(struct snd_kcontrol *kcontrol,
 				 struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    buf_out_sw = ucontrol->value.integer.value[0];
 
@@ -4082,7 +4082,7 @@ static int set_hifi4b_buf2_out_sw(struct snd_kcontrol *kcontrol,
 static int get_hifi4b_buf3_out_sw(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -4108,7 +4108,7 @@ static int get_hifi4b_buf3_out_sw(struct snd_kcontrol *kcontrol,
 static int set_hifi4b_buf3_out_sw(struct snd_kcontrol *kcontrol,
 				 struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    buf_out_sw = ucontrol->value.integer.value[0];
 
@@ -4125,7 +4125,7 @@ static int set_hifi4b_buf3_out_sw(struct snd_kcontrol *kcontrol,
 static int get_hifi4b_buf4_out_sw(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -4151,7 +4151,7 @@ static int get_hifi4b_buf4_out_sw(struct snd_kcontrol *kcontrol,
 static int set_hifi4b_buf4_out_sw(struct snd_kcontrol *kcontrol,
 				 struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    buf_out_sw = ucontrol->value.integer.value[0];
 
@@ -5822,7 +5822,7 @@ static const struct soc_enum ak7709_master_i2c_pm_enum[] = {
 static int get_sdio1_slot(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->slotlen_bit[0];
@@ -5833,7 +5833,7 @@ static int get_sdio1_slot(struct snd_kcontrol *kcontrol,
 static int set_sdio1_slot(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 
@@ -5849,7 +5849,7 @@ static int set_sdio1_slot(struct snd_kcontrol *kcontrol,
 static int get_sdio2_slot(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->slotlen_bit[1];
@@ -5860,7 +5860,7 @@ static int get_sdio2_slot(struct snd_kcontrol *kcontrol,
 static int set_sdio2_slot(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 
@@ -5876,7 +5876,7 @@ static int set_sdio2_slot(struct snd_kcontrol *kcontrol,
 static int get_sdio3_slot(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->slotlen_bit[2];
@@ -5887,7 +5887,7 @@ static int get_sdio3_slot(struct snd_kcontrol *kcontrol,
 static int set_sdio3_slot(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 
@@ -5903,7 +5903,7 @@ static int set_sdio3_slot(struct snd_kcontrol *kcontrol,
 static int get_sdio4_slot(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->slotlen_bit[3];
@@ -5914,7 +5914,7 @@ static int get_sdio4_slot(struct snd_kcontrol *kcontrol,
 static int set_sdio4_slot(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 
@@ -5930,7 +5930,7 @@ static int set_sdio4_slot(struct snd_kcontrol *kcontrol,
 static int get_sdio5_slot(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->slotlen_bit[4];
@@ -5941,7 +5941,7 @@ static int get_sdio5_slot(struct snd_kcontrol *kcontrol,
 static int set_sdio5_slot(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 
@@ -5957,7 +5957,7 @@ static int set_sdio5_slot(struct snd_kcontrol *kcontrol,
 static int get_sdio6_slot(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->slotlen_bit[5];
@@ -5968,7 +5968,7 @@ static int get_sdio6_slot(struct snd_kcontrol *kcontrol,
 static int set_sdio6_slot(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 
@@ -5984,7 +5984,7 @@ static int set_sdio6_slot(struct snd_kcontrol *kcontrol,
 static int get_sdio7_slot(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->slotlen_bit[6];
@@ -5995,7 +5995,7 @@ static int get_sdio7_slot(struct snd_kcontrol *kcontrol,
 static int set_sdio7_slot(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 
@@ -6011,7 +6011,7 @@ static int set_sdio7_slot(struct snd_kcontrol *kcontrol,
 static int get_sdio8_slot(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	ucontrol->value.enumerated.item[0] = ak7709->slotlen_bit[7];
@@ -6022,7 +6022,7 @@ static int get_sdio8_slot(struct snd_kcontrol *kcontrol,
 static int set_sdio8_slot(struct snd_kcontrol *kcontrol,
 			struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    currMode = ucontrol->value.enumerated.item[0];
 
@@ -6038,7 +6038,7 @@ static int set_sdio8_slot(struct snd_kcontrol *kcontrol,
 static int get_cram_offset_77dsp1(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -6063,7 +6063,7 @@ static int get_cram_offset_77dsp1(struct snd_kcontrol *kcontrol,
 static int set_cram_offset_77dsp1(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    offset = ucontrol->value.integer.value[0];
 
@@ -6080,7 +6080,7 @@ static int set_cram_offset_77dsp1(struct snd_kcontrol *kcontrol,
 static int get_cram_offset_77dsp2(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -6105,7 +6105,7 @@ static int get_cram_offset_77dsp2(struct snd_kcontrol *kcontrol,
 static int set_cram_offset_77dsp2(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    offset = ucontrol->value.integer.value[0];
 
@@ -6122,7 +6122,7 @@ static int set_cram_offset_77dsp2(struct snd_kcontrol *kcontrol,
 static int get_cram_offset_77dsp3(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -6147,7 +6147,7 @@ static int get_cram_offset_77dsp3(struct snd_kcontrol *kcontrol,
 static int set_cram_offset_77dsp3(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    offset = ucontrol->value.integer.value[0];
 
@@ -6164,7 +6164,7 @@ static int set_cram_offset_77dsp3(struct snd_kcontrol *kcontrol,
 static int get_cram_offset_77dsp4(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	unsigned int upper_value;
 	unsigned int lower_value;
@@ -6189,7 +6189,7 @@ static int get_cram_offset_77dsp4(struct snd_kcontrol *kcontrol,
 static int set_cram_offset_77dsp4(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int    offset = ucontrol->value.integer.value[0];
 
@@ -6625,7 +6625,7 @@ static int ak7709_hifi_firmware_write(
 static int get_hifi_write_ram(struct snd_kcontrol *kcontrol,
 				struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	/* Get the current output routing */
@@ -6638,7 +6638,7 @@ static int get_hifi_write_ram(struct snd_kcontrol *kcontrol,
 static int set_hifi_write_ram(struct snd_kcontrol *kcontrol,
 				struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int	currMode = ucontrol->value.enumerated.item[0];
 	int	ret;
@@ -6775,7 +6775,7 @@ static int ak7709_77dsp_firmware_write(
 static int get_77dsp_write_ram(struct snd_kcontrol *kcontrol,
 				struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	/* Get the current output routing */
@@ -6788,7 +6788,7 @@ static int get_77dsp_write_ram(struct snd_kcontrol *kcontrol,
 static int set_77dsp_write_ram(struct snd_kcontrol *kcontrol,
 				struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	int	currMode = ucontrol->value.enumerated.item[0];
 	int	ret;
@@ -6843,7 +6843,7 @@ static int set_test_reg(
 struct snd_kcontrol	   *kcontrol,
 struct snd_ctl_elem_value  *ucontrol)
 {
-	struct snd_soc_component *component = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 	u32	currMode = ucontrol->value.enumerated.item[0];
 	int	i, value, ret;
@@ -52397,7 +52397,7 @@ static struct miscdevice ak7709_misc = {
 static int ak7709_set_bias_level(struct snd_soc_component *component,
 		enum snd_soc_bias_level level)
 {
-	struct snd_soc_dapm_context *dapm = snd_soc_component_get_dapm(component);
+	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
 	struct ak7709_priv *ak7709 = snd_soc_component_get_drvdata(component);
 
 	dev_info(ak7709->dev, "%s(), level:%d\n", __func__, level);

@@ -304,8 +304,10 @@ struct task_struct *next_vip_runnable_in_cpu(struct rq *rq, int type)
 			continue;
 
 		p = vts_to_ts(tmp_vts);
+		if (!mtk_task_migratable(p))
+			continue;
 		/* we should pull runnable here, so don't pull curr*/
-		if (!rq->curr || p->pid != rq->curr->pid)
+		if (!task_current(rq, p) && !task_current_donor(rq, p) && !task_on_cpu(rq, p))
 			return p;
 	}
 
@@ -1251,6 +1253,10 @@ void vip_replace_next_task_fair(void *unused, struct rq *rq, struct task_struct 
 	vts = list_first_entry(&vrq->vip_tasks, struct vip_task_struct, vip_list);
 	vip = vts_to_ts(vts);
 
+	/* Never hand out a task that is not runnable on this runqueue. */
+	if (task_cpu(vip) != cpu_of(rq) || !mtk_task_on_rq_active(vip))
+		return;
+
 	*p = vip;
 }
 
@@ -1258,11 +1264,14 @@ __no_kcsan
 void vip_dequeue_task(void *unused, struct rq *rq, struct task_struct *p, int flags,
 		      bool *dequeue_task_result)
 {
-	(void)dequeue_task_result;
 	struct vip_task_struct *vts = &((struct mtk_task *) p->android_vendor_data1)->vip_task;
-	
+	bool delayed;
+
 	if (unlikely(!vip_enable))
 		return;
+
+	/* A delayed dequeue leaves the task queued: it has not slept yet. */
+	delayed = !dequeue_task_result || !*dequeue_task_result || p->se.sched_delayed;
 
 	if (link_with_others(&vts->vip_list))
 		deactivate_vip_task(p, rq);
@@ -1274,7 +1283,7 @@ void vip_dequeue_task(void *unused, struct rq *rq, struct task_struct *p, int fl
 	 * runqueue.
 	 */
 
-	if (READ_ONCE(p->__state) != TASK_RUNNING)
+	if (!delayed && READ_ONCE(p->__state) != TASK_RUNNING)
 		vts->total_exec = 0;
 }
 
@@ -1348,6 +1357,10 @@ void vip_push_runnable(struct rq *src_rq)
 	struct vip_task_struct *vts;
 	struct rq *dst_rq;
 
+	per_cpu(runnable_vip, src_rq->cpu) = NULL;
+	if (unlikely(!task_to_pushed))
+		return;
+
 	if (in_interrupt())
 		goto put_task;
 
@@ -1371,8 +1384,10 @@ void vip_push_runnable(struct rq *src_rq)
 		goto unlock;
 
 	if ((task_rq(task_to_pushed) != src_rq) ||
-		(cpu_rq(task_cpu(task_to_pushed))->curr->pid == task_to_pushed->pid) ||
-		(!task_on_rq_queued(task_to_pushed)))
+		task_current(src_rq, task_to_pushed) ||
+		task_current_donor(src_rq, task_to_pushed) ||
+		task_on_cpu(src_rq, task_to_pushed) ||
+		(!mtk_task_migratable(task_to_pushed)))
 		goto unlock;
 
 	/* de-queue from curr rq */
@@ -1401,22 +1416,33 @@ put_task:
 DEFINE_PER_CPU(struct balance_callback, vip_push_head);
 void vip_sched_switch(struct task_struct *prev, struct task_struct *next, struct rq *rq)
 {
+	struct balance_callback *head = &per_cpu(vip_push_head, rq->cpu);
+
 	if (in_interrupt())
 		return;
 
 	if (!task_is_vip(prev, NOT_VIP))
 		return;
 
-	if (READ_ONCE(prev->__state) != TASK_RUNNING)
+	if (!mtk_task_migratable(prev))
 		return;
 
 	if (next->prio == 0)
 		return;
 
+	/*
+	 * queue_balance_callback() does nothing in these cases. The reference
+	 * below would leak, or replace the task that is still waiting.
+	 */
+	if (per_cpu(runnable_vip, rq->cpu) || head->next ||
+	    rq->balance_callback == head ||
+	    rq->balance_callback == &balance_push_callback)
+		return;
+
 	/* VIP task is runnable, push it. */
 	get_task_struct(prev);
 	per_cpu(runnable_vip, rq->cpu) = prev;
-	queue_balance_callback(rq, &per_cpu(vip_push_head, rq->cpu), vip_push_runnable);
+	queue_balance_callback(rq, head, vip_push_runnable);
 }
 
 void register_vip_hooks(void)

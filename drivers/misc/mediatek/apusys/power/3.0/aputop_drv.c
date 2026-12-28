@@ -115,6 +115,8 @@ static int aputop_pwr_off_rpm_cb(struct device *dev)
 
 static int apu_top_probe(struct platform_device *pdev)
 {
+	int ret;
+
 	dev_info(&pdev->dev, "%s +\n", __func__);
 	pwr_data = of_device_get_match_data(&pdev->dev);
 
@@ -130,7 +132,14 @@ static int apu_top_probe(struct platform_device *pdev)
 
 	pm_runtime_enable(&pdev->dev);
 
-	return pwr_data->plat_aputop_pb(pdev);
+	ret = pwr_data->plat_aputop_pb(pdev);
+	if (ret) {
+		dev_info(&pdev->dev, "%s: init failed %d, retry later\n", __func__, ret);
+		pm_runtime_disable(&pdev->dev);
+		return -EPROBE_DEFER;
+	}
+
+	return 0;
 }
 
 static void apu_top_remove(struct platform_device *pdev)
@@ -242,8 +251,10 @@ static int set_aputop_func_param(const char *buf,
 
 	mutex_lock(&aputop_func_mtx);
 
-	if (check_pwr_data())
+	if (check_pwr_data()) {
+		mutex_unlock(&aputop_func_mtx);
 		return -ENODEV;
+	}
 
 	memset(&aputop, 0, sizeof(struct aputop_func_param));
 
@@ -255,6 +266,7 @@ static int set_aputop_func_param(const char *buf,
 	if (arg_cnt > 5) {
 		pr_notice("%s invalid input: %s, arg_cnt(%d)\n",
 				__func__, buf, arg_cnt);
+		mutex_unlock(&aputop_func_mtx);
 		return -EINVAL;
 	}
 

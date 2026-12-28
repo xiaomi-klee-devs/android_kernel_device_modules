@@ -9,6 +9,26 @@
 	BUILD_BUG_ON(sizeof(mstruct) > (sizeof(u64) *		\
 		ARRAY_SIZE(((kstruct *)0)->android_vendor_data1)))
 
+/*
+ * 6.18 keeps a sleeping fair task on the runqueue until it is picked again
+ * (se.sched_delayed). It is still TASK_ON_RQ_QUEUED but no longer runnable, so
+ * the accounting in this directory must not count it.
+ */
+static inline bool mtk_task_on_rq_active(const struct task_struct *p)
+{
+	return READ_ONCE(p->on_rq) == TASK_ON_RQ_QUEUED && !p->se.sched_delayed;
+}
+
+/*
+ * A task may be moved by hand only if it is really runnable and not part of a
+ * proxy execution chain; can_migrate_task() refuses the same two cases.
+ */
+static inline bool mtk_task_migratable(const struct task_struct *p)
+{
+	/* No printk here: the callers hold a runqueue lock. */
+	return !READ_ONCE(p->blocked_on.lock) && mtk_task_on_rq_active(p);
+}
+
 #define GEAR_HINT_UNSET -1
 #define MTK_TASK_GROUP_FLAG 1
 #define MTK_TASK_FLAG 9

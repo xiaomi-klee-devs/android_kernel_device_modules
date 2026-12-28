@@ -336,7 +336,7 @@ err_mutex:
 static int cs40l26_i2s_vmon_get(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 	int ret;
 	u32 val;
@@ -369,7 +369,7 @@ static int cs40l26_dsp_bypass_get(struct snd_kcontrol *kcontrol,
 		struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 
 	mutex_lock(&cs40l26->lock);
@@ -388,7 +388,7 @@ static int cs40l26_dsp_bypass_put(struct snd_kcontrol *kcontrol,
 		struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 
 	mutex_lock(&cs40l26->lock);
@@ -406,7 +406,7 @@ static int cs40l26_dsp_bypass_put(struct snd_kcontrol *kcontrol,
 static int cs40l26_svc_en_get(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 	struct regmap *regmap = cs40l26->regmap;
 	unsigned int algo_id, val = 0, reg;
@@ -446,9 +446,9 @@ pm_err:
 static int cs40l26_svc_en_put(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_dapm_context *dapm =
-			snd_soc_component_get_dapm(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_to_dapm(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 	struct regmap *regmap = cs40l26->regmap;
 	struct device *dev = cs40l26->dev;
@@ -487,7 +487,7 @@ pm_err:
 static int cs40l26_dvl_en_get(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 	struct regmap *regmap = cs40l26->regmap;
 	struct device *dev = cs40l26->dev;
@@ -525,9 +525,9 @@ pm_err:
 static int cs40l26_dvl_en_put(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_dapm_context *dapm =
-			snd_soc_component_get_dapm(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_to_dapm(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 	struct regmap *regmap = cs40l26->regmap;
 	struct device *dev = cs40l26->dev;
@@ -563,7 +563,7 @@ static int cs40l26_invert_streaming_data_get(struct snd_kcontrol *kcontrol,
 		struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 	struct regmap *regmap = cs40l26->regmap;
 	unsigned int algo_id, val = 0, reg;
@@ -604,9 +604,9 @@ static int cs40l26_invert_streaming_data_put(struct snd_kcontrol *kcontrol,
 		struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_dapm_context *dapm =
-			snd_soc_component_get_dapm(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_to_dapm(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 	struct regmap *regmap = cs40l26->regmap;
 	struct device *dev = cs40l26->dev;
@@ -643,7 +643,7 @@ pm_err:
 static int cs40l26_tuning_get(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 
 	ucontrol->value.enumerated.item[0] = codec->tuning;
 
@@ -653,7 +653,7 @@ static int cs40l26_tuning_get(struct snd_kcontrol *kcontrol, struct snd_ctl_elem
 static int cs40l26_tuning_put(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 
 	if (ucontrol->value.enumerated.item[0] == codec->tuning)
@@ -678,7 +678,7 @@ static int cs40l26_tuning_put(struct snd_kcontrol *kcontrol, struct snd_ctl_elem
 static int cs40l26_a2h_level_get(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 	struct regmap *regmap = cs40l26->regmap;
 	struct device *dev = cs40l26->dev;
@@ -711,9 +711,9 @@ pm_err:
 static int cs40l26_a2h_level_put(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_dapm_context *dapm =
-			snd_soc_component_get_dapm(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_to_dapm(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 	struct regmap *regmap = cs40l26->regmap;
 	struct device *dev = cs40l26->dev;
@@ -752,7 +752,7 @@ static int cs40l26_a2h_level_put(struct snd_kcontrol *kcontrol, struct snd_ctl_e
 static int cs40l26_i2s_atten_get(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 	struct regmap *regmap = cs40l26->regmap;
 	struct device *dev = cs40l26->dev;
@@ -782,8 +782,8 @@ pm_err:
 
 static int cs40l26_i2s_atten_put(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *comp = snd_soc_kcontrol_component(kcontrol);
-	struct snd_soc_dapm_context *dapm = snd_soc_component_get_dapm(comp);
+	struct snd_soc_component *comp = snd_kcontrol_chip(kcontrol);
+	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(comp);
 	struct cs40l26_codec *codec = snd_soc_component_get_drvdata(comp);
 	struct cs40l26_private *cs40l26 = codec->core;
 	struct regmap *regmap = cs40l26->regmap;
@@ -821,7 +821,7 @@ pm_err:
 static int cs40l26_a2h_delay_get(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 	struct regmap *regmap = cs40l26->regmap;
 	struct device *dev = cs40l26->dev;
@@ -854,9 +854,9 @@ err:
 static int cs40l26_a2h_delay_put(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_dapm_context *dapm =
-			snd_soc_component_get_dapm(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_to_dapm(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 	struct regmap *regmap = cs40l26->regmap;
 	struct device *dev = cs40l26->dev;
@@ -896,7 +896,7 @@ static int cs40l26_boost_disable_delay_get(struct snd_kcontrol *kcontrol,
 		struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 	u32 algo_id, delay, reg;
 	int ret;
@@ -929,8 +929,8 @@ pm_err:
 static int cs40l26_boost_disable_delay_put(struct snd_kcontrol *kcontrol,
 		struct snd_ctl_elem_value *ucontrol)
 {
-	struct snd_soc_component *comp = snd_soc_kcontrol_component(kcontrol);
-	struct snd_soc_dapm_context *dapm = snd_soc_component_get_dapm(comp);
+	struct snd_soc_component *comp = snd_kcontrol_chip(kcontrol);
+	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(comp);
 	struct cs40l26_codec *codec = snd_soc_component_get_drvdata(comp);
 	struct cs40l26_private *cs40l26 = codec->core;
 	u32 algo_id, delay, reg;
@@ -967,7 +967,7 @@ pm_err:
 static int cs40l26_reg_addr_get(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 	struct device *dev = cs40l26->dev;
 
@@ -981,7 +981,7 @@ static int cs40l26_reg_addr_get(struct snd_kcontrol *kcontrol, struct snd_ctl_el
 static int cs40l26_reg_addr_put(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 	struct device *dev = cs40l26->dev;
 
@@ -994,7 +994,7 @@ static int cs40l26_reg_addr_put(struct snd_kcontrol *kcontrol, struct snd_ctl_el
 static int cs40l26_reg_val_get(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 	struct regmap *regmap = cs40l26->regmap;
 	struct device *dev = cs40l26->dev;
@@ -1022,7 +1022,7 @@ err:
 static int cs40l26_reg_val_put(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct cs40l26_private *cs40l26 = codec->core;
 	struct regmap *regmap = cs40l26->regmap;
 	struct device *dev = cs40l26->dev;
@@ -1113,7 +1113,7 @@ static int cs40l26_asp_params(struct snd_soc_dapm_widget *w, struct snd_kcontrol
 static int cs40l26_asp_mode_get(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 
 	ucontrol->value.enumerated.item[0] = (codec->daifmt & GENMASK(10, 8)) ? 0 : 1;
 
@@ -1123,10 +1123,10 @@ static int cs40l26_asp_mode_get(struct snd_kcontrol *kcontrol, struct snd_ctl_el
 static int cs40l26_asp_mode_put(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct snd_soc_dai *dai = NULL;
 
-	for_each_component_dais(snd_soc_kcontrol_component(kcontrol), dai)
+	for_each_component_dais(snd_kcontrol_chip(kcontrol), dai)
 		if ((NULL != dai) && !strcmp("cs40l26-pcm", dai->name))
 			break;
 		else {
@@ -1147,7 +1147,7 @@ static int cs40l26_asp_mode_put(struct snd_kcontrol *kcontrol, struct snd_ctl_el
 static int cs40l26_asp_pcm_slot_get(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 
 	ucontrol->value.enumerated.item[0] = codec->tdm_slot[0];
 
@@ -1157,10 +1157,10 @@ static int cs40l26_asp_pcm_slot_get(struct snd_kcontrol *kcontrol, struct snd_ct
 static int cs40l26_asp_pcm_slot_put(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct snd_soc_dai *dai = NULL;
 
-	for_each_component_dais(snd_soc_kcontrol_component(kcontrol), dai)
+	for_each_component_dais(snd_kcontrol_chip(kcontrol), dai)
 		if ((NULL != dai) && !strcmp("cs40l26-pcm", dai->name))
 			break;
 		else {
@@ -1193,7 +1193,7 @@ static int cs40l26_asp_pcm_slot_put(struct snd_kcontrol *kcontrol, struct snd_ct
 static int cs40l26_asp_a2h_slot_get(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 
 	ucontrol->value.enumerated.item[0] = codec->tdm_slot_a2h[0] / 2;
 
@@ -1203,11 +1203,11 @@ static int cs40l26_asp_a2h_slot_get(struct snd_kcontrol *kcontrol, struct snd_ct
 static int cs40l26_asp_a2h_slot_put(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
 {
 	struct cs40l26_codec *codec =
-			snd_soc_component_get_drvdata(snd_soc_kcontrol_component(kcontrol));
+			snd_soc_component_get_drvdata(snd_kcontrol_chip(kcontrol));
 	struct snd_soc_dai *dai = NULL;
 	unsigned int rx_mask;
 
-	for_each_component_dais(snd_soc_kcontrol_component(kcontrol), dai)
+	for_each_component_dais(snd_kcontrol_chip(kcontrol), dai)
 		if ((NULL != dai) && !strcmp("cs40l26-pcm", dai->name))
 			break;
 		else {

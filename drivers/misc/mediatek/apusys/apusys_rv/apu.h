@@ -242,6 +242,7 @@ struct mtk_apu {
 	uint32_t ipi_wake_lock_ref_cnt[APU_IPI_MAX];
 
 	bool disable_ke;
+	bool boot_failed;
 };
 
 #define CONFIG_SIZE (round_up(sizeof(struct config_v1), PAGE_SIZE))
@@ -268,7 +269,7 @@ int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu);
 int apu_ipi_register(struct mtk_apu *apu, u32 id,
 		ipi_top_handler_t top_handler, ipi_handler_t handler, void *priv);
 void apu_ipi_unregister(struct mtk_apu *apu, u32 id);
-int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
+int apu_ipi_send(struct mtk_apu *apu, u32 id, const void *data, u32 len,
 		 u32 wait_ms);
 
 int apu_procfs_init(struct platform_device *pdev);

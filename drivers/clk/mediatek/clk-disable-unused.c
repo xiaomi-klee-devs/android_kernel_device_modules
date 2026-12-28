@@ -13,6 +13,8 @@
 #include <linux/pm_runtime.h>
 
 #define DUMP_UNUSED_CLKS		1
+#define AUDIOSYS_NODE			0x8f
+#define AUDIOSYS_ASRC_FIRST		44
 
 static const struct of_device_id disable_unused_id_table[] = {
 	{ .compatible = "mediatek,clk-disable-unused",},
@@ -26,12 +28,17 @@ static int disable_unused_probe(struct platform_device *pdev)
 	int clk_con, i = 0;
 	int pp1, en1, pp2, en2;
 	int retval = 0;
+	u32 node = ~0;
+
+	of_property_read_u32(pdev->dev.of_node, "reg", &node);
 
 	clk_con = of_count_phandle_with_args(pdev->dev.of_node, "clocks",
 			"#clock-cells");
 
 	if (!clk_con)
 		return 0;
+
+	pr_info("disable_unused: %s, %d clks\n", dev_name(&pdev->dev), clk_con);
 
 	pm_runtime_enable(&pdev->dev);
 	pm_runtime_get_sync(&pdev->dev);
@@ -46,6 +53,16 @@ static int disable_unused_probe(struct platform_device *pdev)
 				pr_notice("get clk [%d] fail, ret=%d, clk_con=%d\n",
 						i,  (int)ret, clk_con);
 		} else {
+			/*
+			 * The audiosys clocks from 44 on sit in AUDIO_TOP_CON3 (ASRC) and
+			 * AUDIO_TOP_CON4 (their sources). With the audio 26M request off,
+			 * an access to CON3 never completes and the bus hangs. They are
+			 * virtual gates and nothing has enabled them, so leave them alone.
+			 */
+			if (node == AUDIOSYS_NODE && i >= AUDIOSYS_ASRC_FIRST) {
+				clk_put(clk);
+				continue;
+			}
 #if DUMP_UNUSED_CLKS
 			/* enable parent clk first because of clk dependency */
 			retval = clk_prepare_enable(clk_get_parent(clk));

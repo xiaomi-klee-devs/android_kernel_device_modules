@@ -13690,8 +13690,8 @@ static void mtk_dsi_get_panels_info(struct mtk_dsi *dsi, struct mtk_drm_panels_i
 					&panel_name);
 
 			if (panel_name) {
-				strncpy(panel_ctx->panel_name[dsi_cnt], panel_name,
-					GET_PANELS_STR_LEN - 1);
+				strscpy_pad(panel_ctx->panel_name[dsi_cnt], panel_name,
+					    GET_PANELS_STR_LEN);
 				panel_ctx->connector_obj_id[dsi_cnt] = mtk_dsi->conn.base.id;
 				panel_ctx->possible_crtc[dsi_cnt][0] = encoder->possible_crtcs;
 				panel_ctx->dsi_mode[dsi_cnt] = mtk_dsi_is_cmd_mode(&mtk_dsi->ddp_comp) ?
@@ -16106,8 +16106,14 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 				goto error;
 			}
 
-			dsi->bridge = of_drm_find_bridge(remote_node);
+			/*
+			 * The DRM core may also register a panel as a bridge.
+			 * Panels are driven directly here, so only look for a
+			 * bridge when there is no panel.
+			 */
 			dsi->panel = of_drm_find_panel(remote_node);
+			if (IS_ERR_OR_NULL(dsi->panel))
+				dsi->bridge = of_drm_find_bridge(remote_node);
 			of_node_put(remote_node);
 			if (IS_ERR_OR_NULL(dsi->bridge) && IS_ERR_OR_NULL(dsi->panel)) {
 				dev_info(dev, "Waiting for bridge or panel driver\n");

@@ -1045,7 +1045,7 @@ static void mtk_charger_start_timer(struct mtk_charger *info)
 
 	chr_err("%s: alarm timer start:%d, %lld %ld\n", __func__, ret,
 		info->endtime.tv_sec, info->endtime.tv_nsec);
-	alarm_start(&info->charger_timer, ktime);
+	alarm_start_timer(&info->charger_timer, ktime, false);
 }
 
 static void check_battery_exist(struct mtk_charger *info)
@@ -1411,7 +1411,7 @@ void manual_set_cc_toggle(bool en)
 
 		chr_err("%s: alarm timer start:%d, %lld %ld\n", __func__, ret,
 			end_time.tv_sec, end_time.tv_nsec);
-		alarm_start(&pinfo->rust_det_work_timer, ktime);
+		alarm_start_timer(&pinfo->rust_det_work_timer, ktime, false);
 		chr_err("ui set cc toggle : start hrtimer\n");
 	} else {
 		ret = alarm_try_to_cancel(&pinfo->rust_det_work_timer);
@@ -4091,7 +4091,7 @@ static int mtk_charger_plug_in(struct mtk_charger *info,
 				end_time.tv_sec = time_now.tv_sec + 10;
 				end_time.tv_nsec = time_now.tv_nsec + 0;
 				ktime = ktime_set(end_time.tv_sec,end_time.tv_nsec);
-				alarm_start(&info->wls_fw_update_report_timer, ktime);
+				alarm_start_timer(&info->wls_fw_update_report_timer, ktime, false);
 				chr_err("boot up only %lld s, report fw update delay 10s\n", time_now.tv_sec);
 			} else {
 				len = snprintf(event, MCA_EVENT_NOTIFY_SIZE, "POWER_SUPPLY_WLS_FW_STATE=%d", info->wls_fw_state);
@@ -4361,7 +4361,7 @@ static int rust_det_notifier_call(struct notifier_block *nb,
 
 				chr_err("%s: lpd_flag reset alarm timer start:%d, %lld %ld\n", __func__, ret,
 						end_time.tv_sec, end_time.tv_nsec);
-				alarm_start(&pinfo->lpd_plug_det_work_timer, ktime);
+				alarm_start_timer(&pinfo->lpd_plug_det_work_timer, ktime, false);
 			}
 		} else if (old_state != TYPEC_UNATTACHED &&
 				new_state == TYPEC_UNATTACHED &&
@@ -4392,7 +4392,7 @@ static int rust_det_notifier_call(struct notifier_block *nb,
 
 				chr_err("%s: alarm timer start:%d, %lld %ld\n", __func__, ret,
 						end_time.tv_sec, end_time.tv_nsec);
-				alarm_start(&pinfo->rust_det_work_timer, ktime);
+				alarm_start_timer(&pinfo->rust_det_work_timer, ktime, false);
 				chr_info("typec plug out, start   hrtimer\n");
 			}
 		}
@@ -4884,9 +4884,9 @@ void mtk_charger_get_atm_mode(struct mtk_charger *info)
 			goto end;
 
 		size = ptr_e - (ptr + strlen(keyword));
-		if (size <= 0)
+		if (size <= 0 || size >= sizeof(atm_str))
 			goto end;
-		strncpy(atm_str, ptr + strlen(keyword), size);
+		memcpy(atm_str, ptr + strlen(keyword), size);
 		atm_str[size] = '\0';
 		chr_err("%s: atm_str: %s\n", __func__, atm_str);
 
@@ -9370,7 +9370,12 @@ static int mtk_charger_probe(struct platform_device *pdev)
 	info->battery_psy = power_supply_get_by_name("battery");
 
 	if (!info->battery_psy) {
-		info->smart_chg = devm_kzalloc(&pdev->dev, sizeof(info->smart_chg)*(SMART_CHG_FEATURE_MAX_NUM+1), GFP_KERNEL);
+		info->smart_chg = devm_kcalloc(&pdev->dev,
+					       SMART_CHG_FEATURE_MAX_NUM + 1,
+					       sizeof(*info->smart_chg),
+					       GFP_KERNEL);
+		if (!info->smart_chg)
+			return -ENOMEM;
 		chr_err("%s No battery_psy!\n", __func__);
 	} else if (!info->smart_chg){
 		bm = power_supply_get_drvdata(info->battery_psy);
@@ -9799,3 +9804,4 @@ module_exit(mtk_charger_exit);
 MODULE_AUTHOR("wy.chuang <wy.chuang@mediatek.com>");
 MODULE_DESCRIPTION("MTK Charger Driver");
 MODULE_LICENSE("GPL");
+MODULE_IMPORT_NS("IIO_CONSUMER");

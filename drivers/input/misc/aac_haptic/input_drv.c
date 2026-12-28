@@ -525,7 +525,7 @@ static void ics_input_rtp_work_routine(struct work_struct *work)
 
 static enum hrtimer_restart input_vibrator_timer_func(struct hrtimer *timer)
 {
-    struct ics_haptic_data *haptic_data = container_of(timer, struct ics_haptic_data, timer);
+    struct ics_haptic_data *haptic_data = container_of(timer, struct ics_haptic_data, input_timer);
     ics_dbg("%s: enter\n", __func__);
     haptic_data->state = 0;
     schedule_work(&haptic_data->input_vibrator_work);

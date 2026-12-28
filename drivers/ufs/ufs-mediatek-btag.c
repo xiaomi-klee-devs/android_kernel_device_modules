@@ -14,6 +14,7 @@
 #include <scsi/scsi_cmnd.h>
 #include "mi_ufs/include/mi_ufshcd.h"
 #include "ufs-mediatek.h"
+#include "ufs-mediatek-btag.h"
 #include "ufs-mediatek-sysfs.h"
 #include <mt-plat/mtk_blocktag.h>
 #if IS_ENABLED(CONFIG_SCSI_UFS_HPB)
@@ -46,10 +47,9 @@ static struct ufs_hw_queue *ufs_mtk_mcq_req_to_hwq(struct ufs_hba *hba,
 	return &hba->uhq[hwq];
 }
 
-void ufs_mtk_btag_send_command(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
+void ufs_mtk_btag_send_command(struct ufs_hba *hba, struct scsi_cmnd *cmd)
 {
 	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
-	struct scsi_cmnd *cmd = lrbp->cmd;
 	struct ufs_hw_queue *hq;
 	__u16 qid = 0;
 
@@ -61,14 +61,13 @@ void ufs_mtk_btag_send_command(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
 		hq = ufs_mtk_mcq_req_to_hwq(hba, scsi_cmd_to_rq(cmd));
 		qid = hq->id;
 	}
-	mtk_btag_ufs_send_command(host->btag, lrbp->task_tag, qid, cmd);
+	mtk_btag_ufs_send_command(host->btag, scsi_cmd_to_rq(cmd)->tag, qid, cmd);
 }
 EXPORT_SYMBOL_GPL(ufs_mtk_btag_send_command);
 
-void ufs_mtk_btag_compl_command(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
+void ufs_mtk_btag_compl_command(struct ufs_hba *hba, struct scsi_cmnd *cmd)
 {
 	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
-	struct scsi_cmnd *cmd = lrbp->cmd;
 	struct ufs_hw_queue *hq;
 	__u16 qid = 0;
 
@@ -80,7 +79,7 @@ void ufs_mtk_btag_compl_command(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
 		hq = ufs_mtk_mcq_req_to_hwq(hba, scsi_cmd_to_rq(cmd));
 		qid = hq->id;
 	}
-	mtk_btag_ufs_transfer_req_compl(host->btag, lrbp->task_tag, qid);
+	mtk_btag_ufs_transfer_req_compl(host->btag, scsi_cmd_to_rq(cmd)->tag, qid);
 }
 EXPORT_SYMBOL_GPL(ufs_mtk_btag_compl_command);
 

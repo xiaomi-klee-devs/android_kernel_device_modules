@@ -54,7 +54,7 @@ static struct frsm_dev *frsm_get_drvdata_from_kctrl(struct snd_kcontrol *kctrl)
 		return NULL;
 	}
 
-	cmpnt = snd_soc_kcontrol_component(kctrl);
+	cmpnt = snd_kcontrol_chip(kctrl);
 	if (cmpnt == NULL) {
 		pr_err("frsm_dev cmpnt is null");
 		return NULL;
@@ -85,7 +85,7 @@ static struct frsm_dev *frsm_get_drvdata_from_widget(
 static struct snd_soc_dapm_context *frsm_get_dapm_from_cmpnt(
 		struct snd_soc_component *cmpnt)
 {
-	return snd_soc_component_get_dapm(cmpnt);
+	return snd_soc_component_to_dapm(cmpnt);
 }
 
 static int frsm_append_name_prefix(struct frsm_dev *frsm_dev, const char **name)
@@ -1085,7 +1085,7 @@ static int frsm_codec_probe(struct snd_soc_component *cmpnt)
 	}
 
 	frsm_dev->cmpnt = cmpnt;
-	dapm = snd_soc_component_get_dapm(cmpnt);
+	dapm = snd_soc_component_to_dapm(cmpnt);
 	if (dapm == NULL)
 		return -EINVAL;
 

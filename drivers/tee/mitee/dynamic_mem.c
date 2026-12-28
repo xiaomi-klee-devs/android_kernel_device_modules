@@ -14,7 +14,7 @@
  */
 
 #include <linux/device.h>
-#include <linux/arm_ffa.h>
+#include "ffa_v11/arm_ffa.h"
 #include <linux/err.h>
 #include <linux/errno.h>
 #include <linux/mm.h>

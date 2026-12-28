@@ -28,7 +28,6 @@
 #include "gpueb_common.h"
 #endif
 #include <linux/math64.h>
-#include <trace/hooks/thermal.h>
 
 /*==================================================
  * LVTS debug patch

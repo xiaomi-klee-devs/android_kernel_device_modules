@@ -26,6 +26,7 @@
 #include <linux/sched.h>
 #include <linux/sched/clock.h>
 #include <linux/serial_core.h>
+#include <linux/version.h>
 
 #include "8250.h"
 #include "8250_mtk.h"
@@ -177,6 +178,7 @@ struct mtk8250_reg_data {
 
 struct mtk8250_data {
 	int			line;
+	struct uart_8250_port	*port;
 	unsigned int		rx_pos;
 	struct clk		*uart_clk;
 	struct clk		*bus_clk;
@@ -2323,7 +2325,7 @@ mtk8250_set_termios(struct uart_port *port, struct ktermios *termios,
 static int __maybe_unused mtk8250_runtime_suspend(struct device *dev)
 {
 	struct mtk8250_data *data = dev_get_drvdata(dev);
-	struct uart_8250_port *up = serial8250_get_port(data->line);
+	struct uart_8250_port *up = data->port;
 
 	if (up == NULL) {
 		pr_info("%s: up is null!!\n", __func__);
@@ -2378,6 +2380,10 @@ mtk8250_do_pm(struct uart_port *port, unsigned int state, unsigned int old)
 {
 	unsigned char efr = 0;
 	struct uart_8250_port *up = up_to_u8250p(port);
+	struct mtk8250_data *data = dev_get_drvdata(port->dev);
+
+	/* Also called during registration, before probe knows the port. */
+	data->port = up;
 
 	if (!state)
 		if (!mtk8250_runtime_resume(port->dev))
@@ -2429,7 +2435,7 @@ static irqreturn_t wakeup_irq_handler_bottom_half(int irq, void *dev_id)
 	pdev= (struct platform_device *)dev_id;
 	data = platform_get_drvdata(pdev);
 	if (data != NULL)
-		up = serial8250_get_port(data->line);
+		up = data->port;
 
 	if (up == NULL || up->dma == NULL) {
 		pr_info("[%s] dma para is NULL\n", __func__);
@@ -2532,7 +2538,7 @@ static irqreturn_t wakeup_irq_handler(int irq, void *dev_id)
 	data = platform_get_drvdata(pdev);
 	wakeup_irq_time = sched_clock();
 	if (data != NULL)
-		up = serial8250_get_port(data->line);
+		up = data->port;
 
 	if (up == NULL || up->dma == NULL) {
 		pr_info("[%s] para error. data is NULL\n", __func__);
@@ -3046,7 +3052,11 @@ static void mtk8250_remove(struct platform_device *pdev)
 			iounmap(data->peri_wakeup_sta);
 	}
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+	serial8250_unregister_port(data->port);
+#else
 	serial8250_unregister_port(data->line);
+#endif
 
 	pm_runtime_disable(&pdev->dev);
 	pm_runtime_put_noidle(&pdev->dev);
@@ -3064,7 +3074,11 @@ static int __maybe_unused mtk8250_suspend(struct device *dev)
 	int err;
 
 	atomic_set(&data->uart_state, MTK_UART_SUSPENDING);
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+	serial8250_suspend_port(data->port);
+#else
 	serial8250_suspend_port(data->line);
+#endif
 
 	pinctrl_pm_select_sleep_state(dev);
 	if (irq >= 0) {
@@ -3074,7 +3088,11 @@ static int __maybe_unused mtk8250_suspend(struct device *dev)
 				"failed to enable irq wake on IRQ %d: %d\n",
 				irq, err);
 			pinctrl_pm_select_default_state(dev);
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+			serial8250_resume_port(data->port);
+#else
 			serial8250_resume_port(data->line);
+#endif
 			return err;
 		}
 	}
@@ -3091,7 +3109,11 @@ static int __maybe_unused mtk8250_resume(struct device *dev)
 		disable_irq_wake(irq);
 	pinctrl_pm_select_default_state(dev);
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+	serial8250_resume_port(data->port);
+#else
 	serial8250_resume_port(data->line);
+#endif
 	atomic_set(&data->uart_state, MTK_UART_RESUMED);
 
 	return 0;

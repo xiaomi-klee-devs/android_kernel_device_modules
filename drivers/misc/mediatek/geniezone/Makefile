@@ -19,6 +19,8 @@ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/geniezone/public
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/memory-ssmr
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/trusted_mem/public
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/trusted_mem/ssmr
+# The FF-A bus is ffa_v11.ko: its struct ffa_device is not the one in <linux/arm_ffa.h>.
+ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/trusted_mem
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/dma-buf/heaps
 
 $(info ************  drivers/trusty/mtee-kree mk ************)

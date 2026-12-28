@@ -748,7 +748,7 @@ static int mt6375_auxadc_check_vbat_event(struct mt6375_priv *priv, u8 *status_b
 	/* start alarm */
 	now = ktime_get_boottime();
 	add = ktime_set(VBAT0_POLL_TIME_SEC, 0);
-	alarm_start(&priv->vbat0_alarm, ktime_add(now, add));
+	alarm_start_timer(&priv->vbat0_alarm, ktime_add(now, add), false);
 
 	return ret;
 }
@@ -921,7 +921,7 @@ static int mt6375_auxadc_add_irq_chip(struct mt6375_priv *priv)
 	priv->irq_chip.irq_disable = auxadc_irq_disable;
 	priv->irq_chip.irq_enable = auxadc_irq_enable;
 
-	priv->domain = irq_domain_add_linear(priv->dev->of_node, NUM_IRQ_REG * 8,
+	priv->domain = irq_domain_create_linear(of_fwnode_handle(priv->dev->of_node), NUM_IRQ_REG * 8,
 					     &auxadc_domain_ops, priv);
 	if (!priv->domain) {
 		dev_info(priv->dev, "%s, Failed to create IRQ domain\n", __func__);
@@ -1343,3 +1343,4 @@ module_platform_driver(mt6375_auxadc_driver);
 MODULE_AUTHOR("ChiYuan Huang <cy_huang@richtek.com>");
 MODULE_DESCRIPTION("MT6375/MT6379 AUXADC Driver");
 MODULE_LICENSE("GPL");
+MODULE_IMPORT_NS("IIO_CONSUMER");

@@ -822,14 +822,11 @@ static void kwdt_dump_func(void)
 					struct hrtimer *wdt_timer = slp->timer;
 
 					if (IS_ERR_OR_NULL(wdt_timer) ||
-						IS_ERR_OR_NULL(wdt_timer->base) ||
-						IS_ERR_OR_NULL(wdt_timer->base->cpu_base))
+						IS_ERR_OR_NULL(wdt_timer->base) )
 						pr_info("wdt sleeper is invalid\n");
 					else
-						pr_info("%d %lld timer on cpu %d softexpires %lld\n",
+						pr_info("%d %lld timer softexpires %lld\n",
 						slp->cpu, slp->sc,
-						IS_ERR_OR_NULL(wdt_timer) ? 100 :
-						 wdt_timer->base->cpu_base->cpu,
 						IS_ERR_OR_NULL(wdt_timer) ? 100 :
 						 wdt_timer->_softexpires);
 				}

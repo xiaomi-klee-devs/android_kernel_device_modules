@@ -13,7 +13,7 @@
 int i3c_i2c_transfer(struct i3c_i2c_device *i3c_i2c_dev,
 	struct i3c_i2c_xfer *xfers, int nxfers)
 {
-	struct i3c_priv_xfer *i3c_xfer;
+	struct i3c_xfer *i3c_xfer;
 	struct i2c_msg *i2c_xfer;
 	int idx = 0;
 	int ret = 0;
@@ -37,7 +37,8 @@ int i3c_i2c_transfer(struct i3c_i2c_device *i3c_i2c_dev,
 			i3c_xfer[idx].len = xfers[idx].len;
 			i3c_xfer[idx].data.in = xfers[idx].buf;
 		}
-		ret = i3c_device_do_priv_xfers(i3c_i2c_dev->i3c_dev, i3c_xfer, nxfers);
+		ret = i3c_device_do_xfers(i3c_i2c_dev->i3c_dev, i3c_xfer,
+					  nxfers, I3C_SDR);
 		for (idx = 0; idx < nxfers; idx++)
 			xfers[idx].err = i3c_xfer[idx].err;
 
@@ -304,7 +305,7 @@ int mtk_i3c_i2c_device_add_i3c_dev(
 			return -EINVAL;
 		}
 		down_write(&master->bus.lock);
-		ret = i3c_master_add_i3c_dev_locked(master, addr);
+		i3c_master_add_i3c_dev_locked(master, addr);
 		up_write(&master->bus.lock);
 	}
 	return ret;

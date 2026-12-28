@@ -182,7 +182,7 @@ static int fan_cooling_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	cdev = thermal_of_cooling_device_register(np, fan_cdev->name,
+	cdev = thermal_of_cooling_device_register(np, 0, fan_cdev->name,
 		fan_cdev, &fan_cooling_ops);
 	if (IS_ERR(cdev))
 		return -EINVAL;

@@ -15,7 +15,7 @@
 #include <linux/mutex.h>
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
-#include "governor.h"
+#include <linux/devfreq-governor.h>
 
 #include "mtk-pm-qos.h"
 #include "helio-dvfsrc.h"

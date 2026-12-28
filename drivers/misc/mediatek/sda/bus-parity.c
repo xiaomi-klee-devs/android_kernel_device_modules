@@ -603,7 +603,7 @@ static int bus_parity_probe(struct platform_device *pdev)
 		return -EINVAL;
 	}
 
-	ret = devm_request_irq(dev, mcu_bp.irq, mcu_bp_isr, IRQF_ONESHOT |
+	ret = devm_request_irq(dev, mcu_bp.irq, mcu_bp_isr,
 			IRQF_TRIGGER_NONE, "mcu-bus-parity", NULL);
 	if (ret) {
 		dev_err(dev, "can't request mcu-bus-parity irq(%d)\n", ret);

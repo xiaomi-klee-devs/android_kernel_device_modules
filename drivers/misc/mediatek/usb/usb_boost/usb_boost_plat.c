@@ -256,6 +256,9 @@ static const struct of_device_id usb_boost_of_match[] = {
 	{},
 };
 
+/* Built into two modules: the name from Kbuild is not one identifier. */
+#undef __KBUILD_MODNAME
+#define __KBUILD_MODNAME usb_boost
 MODULE_DEVICE_TABLE(of, usb_boost_of_match);
 static struct platform_driver usb_boost_driver = {
 	.remove = usb_boost_remove,

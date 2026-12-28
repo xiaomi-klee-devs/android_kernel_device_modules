@@ -9,7 +9,13 @@ struct platform_device;
 #ifndef MTK_DRM_DRV_H
 #define MTK_DRM_DRV_H
 
+#include <linux/version.h>
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+#include <drm/clients/drm_fbdev_helper.h>
+#else
 #include <drm/drm_fb_helper.h>
+#endif
+#include <drm/drm_print.h>
 #include <uapi/drm/mediatek_drm.h>
 #include <linux/types.h>
 #include <linux/io.h>
@@ -54,7 +60,7 @@ struct drm_property;
 struct regmap;
 
 struct mtk_atomic_state {
-	struct drm_atomic_state base;
+	struct drm_atomic_commit base;
 	struct list_head list;
 	struct kref kref;
 };
@@ -259,12 +265,12 @@ struct mtk_drm_private {
 	const struct mtk_mmsys_driver_data *data;
 
 	struct {
-		struct drm_atomic_state *state;
+		struct drm_atomic_commit *state;
 		struct work_struct work;
 		struct mutex lock;
 	} commit;
 
-	struct drm_atomic_state *suspend_state;
+	struct drm_atomic_commit *suspend_state;
 
 	struct {
 		struct work_struct work;
@@ -569,7 +575,7 @@ extern int mtkfb_set_backlight_level(unsigned int level, unsigned int panel_ext_
 				 unsigned int cfg_flag);
 extern int mtkfb_set_backlight_level_AOD(unsigned int level);
 extern void mtk_ovl_set_aod_scp_hrt(void);
-void mtk_atomic_state_put_queue(struct drm_atomic_state *state);
+void mtk_atomic_state_put_queue(struct drm_atomic_commit *state);
 void mtk_drm_fence_update(unsigned int fence_idx, unsigned int index);
 void drm_trigger_repaint(enum DRM_REPAINT_TYPE type,
 			 struct drm_device *drm_dev);

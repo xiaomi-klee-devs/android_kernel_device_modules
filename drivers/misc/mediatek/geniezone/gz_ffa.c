@@ -6,7 +6,7 @@
 #define GZ_FFA_DEV_NAME	"gz_ffa_dev"
 #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
 
-#include <linux/arm_ffa.h>
+#include "ffa_v11/arm_ffa.h"
 #include <linux/device.h>
 #include <linux/kdev_t.h>
 #include <linux/of_address.h>

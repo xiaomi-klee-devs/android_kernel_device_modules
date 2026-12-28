@@ -522,7 +522,7 @@ int set_bm_shutdown_cond(struct mtk_battery_manager *bm, int shutdown_cond)
 
 	if (enable_timer) {
 		now = ktime_get_boottime();
-		alarm_start(&sdc->kthread_fgtimer[bmsdu->type], now);
+		alarm_start_timer(&sdc->kthread_fgtimer[bmsdu->type], now, false);
 	}
 
 	return 0;
@@ -701,7 +701,7 @@ int set_shutdown_cond(struct mtk_battery *gm, int shutdown_cond)
 
 	if (enable_timer) {
 		now = ktime_get_boottime();
-		alarm_start(&sdc->kthread_fgtimer[sdu->type], now);
+		alarm_start_timer(&sdc->kthread_fgtimer[sdu->type], now, false);
 	}
 
 	return 0;

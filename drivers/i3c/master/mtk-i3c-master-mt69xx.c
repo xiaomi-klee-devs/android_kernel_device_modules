@@ -2239,12 +2239,7 @@ static int mtk_i3c_master_daa(struct i3c_master_controller *m)
 	}
 
 	for (pos = 0; pos < i3c->entdaa_count; pos++) {
-		ret = i3c_master_add_i3c_dev_locked(m, i3c->entdaa_addr[pos]);
-		if (ret) {
-			dev_info(i3c->dev, "[%s] add_i3c_dev error! pos=%d,addr=0x%x,count=%d\n",
-				__func__, pos, i3c->entdaa_addr[pos], i3c->entdaa_count);
-			return ret;
-		}
+		i3c_master_add_i3c_dev_locked(m, i3c->entdaa_addr[pos]);
 	}
 
 	return ret;
@@ -2407,18 +2402,21 @@ static int mtk_i3c_master_send_ccc_cmd(struct i3c_master_controller *m,
 	return ret;
 }
 
-static int mtk_i3c_master_priv_xfers(struct i3c_dev_desc *dev,
-				    struct i3c_priv_xfer *i3c_xfers,
-				    int i3c_nxfers)
+static int mtk_i3c_master_i3c_xfers(struct i3c_dev_desc *dev,
+				    struct i3c_xfer *i3c_xfers,
+				    int i3c_nxfers, enum i3c_xfer_mode mode)
 {
 	struct i3c_master_controller *m = i3c_dev_get_master(dev);
 	struct mtk_i3c_master *i3c = to_mtk_i3c_master(m);
-	struct i3c_priv_xfer *msg = i3c_xfers;
+	struct i3c_xfer *msg = i3c_xfers;
 	unsigned long multi_msg_len = 0;
 	int left_num = i3c_nxfers;
 	int ret = 0;
 	int idx = 0;
 	u8 *con_wr_buf;
+
+	if (mode != I3C_SDR)
+		return -EOPNOTSUPP;
 
 	mtk_i3c_lock_bus(i3c);
 	ret = mtk_i3c_check_suspended(i3c);
@@ -2739,7 +2737,7 @@ static const struct i3c_master_controller_ops mtk_i3c_master_ops = {
 	.do_daa = mtk_i3c_master_daa,
 	.supports_ccc_cmd = mtk_i3c_master_supports_ccc_cmd,
 	.send_ccc_cmd = mtk_i3c_master_send_ccc_cmd,
-	.priv_xfers = mtk_i3c_master_priv_xfers,
+	.i3c_xfers = mtk_i3c_master_i3c_xfers,
 	.attach_i2c_dev = mtk_i3c_master_attach_i2c_dev,
 	.detach_i2c_dev = mtk_i3c_master_detach_i2c_dev,
 	.i2c_xfers = mtk_i3c_master_i2c_xfers,

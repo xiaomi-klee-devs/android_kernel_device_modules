@@ -1444,7 +1444,7 @@ static void msdc_start_data(struct msdc_host *host, struct mmc_request *mrq,
 	host->data = data;
 	read = data->flags & MMC_DATA_READ;
 
-	mod_delayed_work(system_wq, &host->req_timeout, DAT_TIMEOUT);
+	mod_delayed_work(system_percpu_wq, &host->req_timeout, DAT_TIMEOUT);
 	msdc_dma_setup(host, &host->dma, data);
 	sdr_set_field(host->base + MSDC_DMA_CTRL, MSDC_DMA_CTRL_START, 1);
 	udelay(1);
@@ -1748,7 +1748,7 @@ static void msdc_start_command(struct msdc_host *host,
 
 	WARN_ON(host->cmd);
 	host->cmd = cmd;
-	mod_delayed_work(system_wq, &host->req_timeout, DAT_TIMEOUT);
+	mod_delayed_work(system_percpu_wq, &host->req_timeout, DAT_TIMEOUT);
 	if (!msdc_cmd_is_ready(host, mrq, cmd))
 		return;
 
@@ -2297,7 +2297,7 @@ static irqreturn_t msdc_cmdq_irq(struct msdc_host *host, u32 intsts)
 		msdc_dump_info(NULL, 0, NULL, host);
 	}
 
-	return cqhci_irq(mmc, 0, cmd_err, dat_err);
+	return cqhci_irq(mmc, cmd_err, dat_err);
 }
 
 static irqreturn_t msdc_thread_irq(int irq, void *dev_id)
@@ -2893,14 +2893,14 @@ static int autok_simple_score64(char *res_str64, u64 result64)
 	unsigned int old = 0;
 
 	if (result64 == 0xFFFFFFFFFFFFFFFF) {
-		strncpy(res_str64,
+		strscpy_pad(res_str64,
 	"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
 			65);
 		return 64;
 	}
 	if (result64 == 0) {
 		/* maybe result is 0 */
-		strncpy(res_str64,
+		strscpy_pad(res_str64,
 	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
 			65);
 		return 0;
@@ -4438,7 +4438,7 @@ static int msdc_drv_probe(struct platform_device *pdev)
 	}
 
 	/* Allocate MMC host for this device */
-	mmc = mmc_alloc_host(sizeof(struct msdc_host), &pdev->dev);
+	mmc = devm_mmc_alloc_host(&pdev->dev, sizeof(struct msdc_host));
 	if (!mmc)
 		return -ENOMEM;
 
@@ -4704,7 +4704,7 @@ skip_hwcq:
 	ret = mmc_dbg_register(mmc);
 #endif
 
-#if IS_ENABLED(CONFIG_RPMB)
+#if IS_ENABLED(CONFIG_MTK_RPMB)
 	ret = mmc_rpmb_register(mmc);
 #endif
 	msdc_install_tracepoints(host);
@@ -4732,7 +4732,6 @@ host_free:
 	if (host->dev_comp->infra_check.enable &&
 		host->infra_ack_vaddr != NULL)
 		iounmap(host->infra_ack_vaddr);
-	mmc_free_host(mmc);
 	dev_info(&pdev->dev, "[%s %d]ret=%d\n", __func__, __LINE__, ret);
 	return ret;
 }
@@ -4764,7 +4763,6 @@ static void msdc_drv_remove(struct platform_device *pdev)
 		host->infra_ack_vaddr != NULL)
 		iounmap(host->infra_ack_vaddr);
 
-	mmc_free_host(mmc);
 	msdc_uninstall_tracepoints();
 	mmc_mtk_biolog_exit();
 

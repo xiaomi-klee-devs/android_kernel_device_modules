@@ -249,11 +249,12 @@ void init_ko_addr_list_late(void)
 	if (!ko_info_list)
 		return;
 
-	if (!p_modules) {
+	if (!p_modules || !READ_ONCE(p_modules->next)) {
 		pr_info("%s failed", __func__);
 		return;
 	}
 
+	rcu_read_lock();
 	list_for_each_entry_rcu(mod, p_modules, list) {
 		if (mod->state == MODULE_STATE_UNFORMED)
 			continue;
@@ -265,6 +266,7 @@ void init_ko_addr_list_late(void)
 		}
 		load_ko_addr_list(mod);
 	}
+	rcu_read_unlock();
 }
 #endif
 
@@ -311,7 +313,8 @@ static noinline void fill_note(struct elf_note *note, const char *name,
 	note->n_namesz = namesz;
 	note->n_type = type;
 	note->n_descsz = sz;
-	strncpy(n_name, name, note->n_namesz);
+	memcpy_and_pad(n_name, note->n_namesz, name,
+		       strnlen(name, note->n_namesz), 0);
 }
 
 static void fill_note_L(struct elf_note *note, const char *name, int type,
@@ -343,12 +346,12 @@ static int fill_psinfo(struct elf_prpsinfo *psinfo)
 {
 	unsigned int i;
 
-	strncpy(psinfo->pr_psargs, "proc_cmdline", ELF_PRARGSZ - 1);
+	strscpy_pad(psinfo->pr_psargs, "proc_cmdline", ELF_PRARGSZ - 1);
 	for (i = 0; i < ELF_PRARGSZ - 1; i++)
 		if (psinfo->pr_psargs[i] == 0)
 			psinfo->pr_psargs[i] = ' ';
 	psinfo->pr_psargs[ELF_PRARGSZ - 1] = 0;
-	strncpy(psinfo->pr_fname, "vmlinux", sizeof(psinfo->pr_fname));
+	strscpy_pad(psinfo->pr_fname, "vmlinux", sizeof(psinfo->pr_fname));
 	return 0;
 }
 
@@ -914,7 +917,7 @@ int __init mrdump_mini_init(const struct mrdump_params *mparams)
 	return 0;
 }
 
-int mini_rdump_reserve_memory(struct reserved_mem *rmem)
+static int mini_rdump_reserve_memory(unsigned long node, struct reserved_mem *rmem)
 {
 	pr_info("[memblock]%s: 0x%llx - 0x%llx (0x%llx)\n",
 		"mediatek,minirdump",
@@ -925,6 +928,10 @@ int mini_rdump_reserve_memory(struct reserved_mem *rmem)
 	return 0;
 }
 
+static struct reserved_mem_ops minirdump_rmem_ops = {
+	.node_init = mini_rdump_reserve_memory,
+};
+
 RESERVEDMEM_OF_DECLARE(reserve_memory_minirdump, "mediatek,minirdump",
-		       mini_rdump_reserve_memory);
+		       &minirdump_rmem_ops);
 MODULE_IMPORT_NS("VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver");

@@ -93,7 +93,7 @@ static int cpu_isolate_probe(struct platform_device *pdev)
 		if (ret)
 			pr_notice("%s:%d snprintf error\n", __func__, __LINE__);
 
-		cpu_isolate_devs[i].cdev = thermal_of_cooling_device_register(np, 
+		cpu_isolate_devs[i].cdev = thermal_of_cooling_device_register(np, 0, 
 			cpu_isolate_devs[i].cooler_name, &cpu_isolate_devs[i],  &cpu_isolate_cooling_ops);
 
 		if (IS_ERR(cpu_isolate_devs[i].cdev)) {

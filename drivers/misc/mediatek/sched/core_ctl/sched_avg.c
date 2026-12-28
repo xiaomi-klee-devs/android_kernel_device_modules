@@ -781,6 +781,10 @@ void inc_nr_over_thres_running(void *data, struct rq *rq, struct task_struct *p,
 	if (!core_ctl_get_policy())
 		return;
 
+	/* A delayed task that is only moved or restored has not become runnable. */
+	if (!(flags & ENQUEUE_WAKEUP) && p->se.sched_delayed)
+		return;
+
 	irq_log_store();
 
 #if IS_ENABLED(CONFIG_CFS_BANDWIDTH)

@@ -2060,7 +2060,7 @@ static int mt6375_wd0_irq_handler(struct mt6375_tcpc_data *ddata)
 
 static int mt6375_vbus_to_cc_irq_handler(struct mt6375_tcpc_data *ddata)
 {
-	mod_delayed_work(system_wq, &ddata->vbus_to_cc_dwork,
+	mod_delayed_work(system_percpu_wq, &ddata->vbus_to_cc_dwork,
 			 msecs_to_jiffies(VBUS_TO_CC_DEBOUNCE));
 	return 0;
 }
@@ -2668,3 +2668,4 @@ MODULE_DESCRIPTION("MT6375 USB Type-C Port Controller Interface Driver");
 MODULE_VERSION("1.0.3");
 #endif	/* CONFIG_TCPC_CLASS */
 MODULE_LICENSE("GPL");
+MODULE_IMPORT_NS("IIO_CONSUMER");

@@ -176,6 +176,7 @@ char *core_ids[SCP_CORE_TOTAL] = {"SCP A"};
 DEFINE_SPINLOCK(scp_awake_spinlock);
 /* set flag after driver initial done */
 static bool driver_init_done;
+static bool scp_probe_done;
 struct scp_ipi_irq {
 	const char *name;
 	int order;
@@ -1646,7 +1647,7 @@ static int create_files(void)
 
 #if SCP_RESERVED_MEM && defined(CONFIG_OF_RESERVED_MEM)
 #define SCP_MEM_RESERVED_KEY "mediatek,reserve-memory-scp_share"
-int scp_reserve_mem_of_init(struct reserved_mem *rmem)
+static int scp_reserve_mem_of_init(unsigned long node, struct reserved_mem *rmem)
 {
 	pr_usrdebug("[SCP]%s %pa %pa\n", __func__, &rmem->base, &rmem->size);
 	scp_mem_base_phys = (phys_addr_t) rmem->base;
@@ -1655,8 +1656,12 @@ int scp_reserve_mem_of_init(struct reserved_mem *rmem)
 	return 0;
 }
 
+static struct reserved_mem_ops scp_rmem_ops = {
+	.node_init = scp_reserve_mem_of_init,
+};
+
 RESERVEDMEM_OF_DECLARE(scp_reserve_mem_init
-			, SCP_MEM_RESERVED_KEY, scp_reserve_mem_of_init);
+			, SCP_MEM_RESERVED_KEY, &scp_rmem_ops);
 #endif  // SCP_RESERVED_MEM && defined(CONFIG_OF_RESERVED_MEM)
 
 phys_addr_t scp_get_reserve_mem_phys(enum scp_reserve_mem_id_t id)
@@ -2372,6 +2377,12 @@ int scp_check_resource(void)
 void scp_region_info_init(void)
 {
 	/*get scp loader/firmware info from scp sram*/
+	/* rodin 6.18 (2026-11-10): validate at the point of use; the sram
+	 * pointer has been observed to be corrupted after earlier checks */
+	if (!is_vmalloc_addr(SCP_TCM)) {
+		pr_notice("[SCP] scp sram pointer invalid, skip region info copy\n");
+		return;
+	}
 	scp_region_info = (SCP_TCM + SCP_REGION_INFO_OFFSET);
 	pr_debug("[SCP] scp_region_info = %px\n", scp_region_info);
 	memcpy_from_scp(&scp_region_info_copy,
@@ -3283,6 +3294,8 @@ static int scp_device_probe(struct platform_device *pdev)
 		}
 	}
 
+	if (!ret)
+		scp_probe_done = true;
 	return ret;
 }
 
@@ -3432,6 +3445,18 @@ static int __init scp_init(void)
 		goto err_without_unregister;
 	}
 
+	/*
+	 * rodin 6.18 (2026-11-10): probe failure (-EINVAL, e.g. missing
+	 * scp-mem-key reserved node) leaves the device unbound while
+	 * platform_driver_register() still returns 0; the reserve memory
+	 * table stays empty and the loader data is invalid, so skip the
+	 * platform bring-up entirely.
+	 */
+	if (!scp_probe_done) {
+		pr_notice("[SCP] scp probe not completed, skip platform init\n");
+		goto err;
+	}
+
 	if (!scpreg.scpsys_regmap_en) {
 		ret = platform_driver_register(&mtk_scpsys_device);
 		if (ret) {
@@ -3443,6 +3468,19 @@ static int __init scp_init(void)
 	/* skip initial if dts status = "disable" */
 	if (!scp_enable[SCP_A_ID]) {
 		pr_notice("[SCP] scp disabled!!\n");
+		goto err;
+	}
+
+	/*
+	 * rodin 6.18 (2026-11-10): SCP_TCM comes from devm_ioremap_resource()
+	 * and must stay in the vmalloc range. A linear-map address means the
+	 * sram pointer was corrupted by something outside this driver and may
+	 * land in a no-map reserved region; every consumer below (region info,
+	 * awake loader, exception dump, params) would fault on it, so bail out
+	 * before initializing any of them.
+	 */
+	if (!is_vmalloc_addr(SCP_TCM)) {
+		pr_notice("[SCP] scp sram pointer invalid, skip platform init\n");
 		goto err;
 	}
 

@@ -18,7 +18,7 @@
 #include <asm/page.h>
 #include <linux/log2.h>
 #include <linux/notifier.h>
-#include <linux/arm_ffa.h>
+#include "ffa_v11/arm_ffa.h"
 #include <linux/platform_device.h>
 
 #define MITEE_MEMLOG_SIZE (PAGE_SIZE * 64)

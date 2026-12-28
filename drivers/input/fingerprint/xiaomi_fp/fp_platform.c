@@ -244,7 +244,10 @@ void fp_hw_reset_delay(struct fp_device *fp_dev, u32 low_ms, u32 high_ms)
 
 void fp_enable_irq(struct fp_device *fp_dev)
 {
-	if (1 == fp_dev->irq_enabled) {
+	if (!fp_dev->irq_requested) {
+		/* The HAL may ask before it has requested the interrupt. */
+		pr_debug("irq not requested\n");
+	} else if (1 == fp_dev->irq_enabled) {
 		pr_debug("irq already enabled\n");
 	} else {
 		enable_irq(fp_dev->irq_num);

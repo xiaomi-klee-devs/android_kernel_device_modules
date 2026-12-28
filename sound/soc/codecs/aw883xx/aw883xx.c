@@ -1541,7 +1541,7 @@ static int aw883xx_add_widgets(struct aw883xx *aw883xx)
 	struct snd_soc_dapm_widget *aw_widgets = NULL;
 	struct snd_soc_dapm_route *aw_route = NULL;
 #ifdef AW_KERNEL_VER_OVER_4_19_1
-	struct snd_soc_dapm_context *dapm = snd_soc_component_get_dapm(aw883xx->codec);
+	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(aw883xx->codec);
 #else
 	struct snd_soc_dapm_context *dapm = snd_soc_codec_get_dapm(aw883xx->codec);
 #endif

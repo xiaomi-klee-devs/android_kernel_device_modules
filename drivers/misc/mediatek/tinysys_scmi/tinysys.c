@@ -264,7 +264,7 @@ static int scmi_tinysys_protocol_init(const struct scmi_protocol_handle *ph)
 	u32 version;
 	struct scmi_tinysys_info *pinfo;
 
-	ph->xops->version_get(ph, &version);
+	version = ph->version;
 
 	dev_dbg(ph->dev, "Tinysys Protocol Version %d.%d\n",
 		PROTOCOL_REV_MAJOR(version), PROTOCOL_REV_MINOR(version));
@@ -277,7 +277,7 @@ static int scmi_tinysys_protocol_init(const struct scmi_protocol_handle *ph)
 
 	pinfo->version = version;
 
-	return ph->set_priv(ph, pinfo, version);
+	return ph->set_priv(ph, pinfo);
 }
 
 const struct scmi_protocol scmi_tinysys_protocol = {
@@ -286,6 +286,7 @@ const struct scmi_protocol scmi_tinysys_protocol = {
 	.instance_init = &scmi_tinysys_protocol_init,
 	.ops = &tinysys_proto_ops,
 	.events = &tinysys_protocol_events,
+	.vendor_id = "mtk",
 };
 
 int scmi_tinysys_register(void)

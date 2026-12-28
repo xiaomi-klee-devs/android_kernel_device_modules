@@ -432,7 +432,7 @@ void lpm_dbg_plat_info_set(struct lpm_dbg_plat_info lpm_dbg_plat_info)
 }
 EXPORT_SYMBOL(lpm_dbg_plat_info_set);
 
-static void lpm_suspend_save_sleep_info_func(void)
+static void lpm_suspend_save_sleep_info_func(void *data)
 {
 	if (_lpm_dbg_plat_ops.lpm_save_sleep_info)
 		_lpm_dbg_plat_ops.lpm_save_sleep_info();
@@ -476,8 +476,12 @@ struct notifier_block lpm_idle_save_sleep_info_nb = {
 	.notifier_call = lpm_idle_save_sleep_info_nb_func,
 };
 
-static struct syscore_ops lpm_suspend_save_sleep_info_syscore_ops = {
+static const struct syscore_ops lpm_suspend_save_sleep_info_syscore_ops = {
 	.resume = lpm_suspend_save_sleep_info_func,
+};
+
+static struct syscore lpm_suspend_save_sleep_info_syscore_ops_syscore = {
+	.ops = &lpm_suspend_save_sleep_info_syscore_ops,
 };
 
 static void lpm_logger_work_func(struct work_struct *work)
@@ -914,7 +918,7 @@ int lpm_logger_init(void)
 
 	get_md_sleep_time_addr();
 
-	register_syscore_ops(&lpm_suspend_save_sleep_info_syscore_ops);
+	register_syscore(&lpm_suspend_save_sleep_info_syscore_ops_syscore);
 
 	return 0;
 }

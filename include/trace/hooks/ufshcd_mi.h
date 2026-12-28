@@ -13,6 +13,7 @@
  * Xiaomi vendor extensions used by the MI UFS driver. These tracepoints
  * are local to the MI UFS module and are not part of the GKI hook set.
  */
+struct scsi_device;
 struct ufs_hba;
 struct ufshcd_lrb;
 
@@ -43,6 +44,15 @@ DECLARE_HOOK(android_vh_ufs_err_print_ctrl,
 DECLARE_HOOK(android_vh_ufs_err_check_ctrl,
 	TP_PROTO(struct ufs_hba *hba, bool *err_check),
 	TP_ARGS(hba, err_check));
+
+/* No longer in the vendor hook set of 7.3 */
+DECLARE_HOOK(android_vh_ufs_update_sdev,
+	TP_PROTO(struct scsi_device *sdev),
+	TP_ARGS(sdev));
+
+DECLARE_RESTRICTED_HOOK(android_rvh_ufs_complete_init,
+			TP_PROTO(struct ufs_hba *hba),
+			TP_ARGS(hba), 1);
 
 #endif /* _TRACE_HOOK_UFSHCD_MI_H */
 /* This part must be outside protection */

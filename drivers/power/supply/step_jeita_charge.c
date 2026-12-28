@@ -3095,7 +3095,7 @@ void start_smart_bypass_hold_timer(struct mtk_charger *info)
 	ktime = ktime_set(end_time.tv_sec, end_time.tv_nsec);
 
 	chr_err("%s: alarm timer start:%d, now=%lld, next=%lld\n", __func__, ret, time_now.tv_sec, end_time.tv_sec);
-	alarm_start(&info->smart_bypass_hold_timer, ktime);
+	alarm_start_timer(&info->smart_bypass_hold_timer, ktime, false);
 }
 
 static void smart_bypass_hold_timer_handler(struct alarm *alarm, ktime_t now)
@@ -3954,7 +3954,7 @@ void start_dfx_report_timer(struct mtk_charger *info)
 	ktime = ktime_set(end_time.tv_sec, end_time.tv_nsec);
 
 	chr_err("%s: alarm timer start:%d, now=%lld, next=%lld\n", __func__, ret, time_now.tv_sec, end_time.tv_sec);
-	alarm_start(&info->dfx_report_timer, ktime);
+	alarm_start_timer(&info->dfx_report_timer, ktime, false);
 }
 
 static void dfx_report_det_work_func(struct work_struct *work)

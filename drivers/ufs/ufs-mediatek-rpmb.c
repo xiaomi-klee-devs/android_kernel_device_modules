@@ -146,7 +146,7 @@ static int ufs_mtk_rpmb_cmd_seq(struct device *dev,
 
 	host = ufshcd_get_variant(hba);
 
-	spin_lock_irqsave(hba->host->host_lock, flags);
+	spin_lock_irqsave(ufs_mtk_host_lock(hba), flags);
 	sdev = host->sdev_rpmb;
 	if (sdev) {
 		ret = scsi_device_get(sdev);
@@ -157,7 +157,7 @@ static int ufs_mtk_rpmb_cmd_seq(struct device *dev,
 	} else {
 		ret = -ENODEV;
 	}
-	spin_unlock_irqrestore(hba->host->host_lock, flags);
+	spin_unlock_irqrestore(ufs_mtk_host_lock(hba), flags);
 	if (ret)
 		return ret;
 
@@ -217,9 +217,8 @@ static void ufs_mtk_rpmb_purge_tmr_update(struct ufs_hba *hba, bool activate)
 	spin_unlock(&host->purge_lock);
 }
 
-void ufs_rpmb_vh_compl_command(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
+void ufs_rpmb_vh_compl_command(struct ufs_hba *hba, struct scsi_cmnd *cmd)
 {
-	struct scsi_cmnd *cmd = lrbp->cmd;
 	struct request *rq = scsi_cmd_to_rq(cmd);
 	struct bio_vec bvec;
 	struct bvec_iter iter;

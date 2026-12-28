@@ -36,7 +36,6 @@ static u32 mrdump_ka_done;
 
 static unsigned long *mrdump_ka;
 static int *mrdump_ko;
-static unsigned long _mrdump_krb;
 static unsigned int _mrdump_kns;
 static u8 *mrdump_kn;
 static unsigned int *mrdump_km;
@@ -121,7 +120,6 @@ static void mrdump_ka_work_func(struct work_struct *work)
 	kinfo = &(dbg_kinfo->info);
 	if (dbg_kinfo->magic_number == DEBUG_KINFO_MAGIC) {
 		_mrdump_kns = kinfo->num_syms;
-		_mrdump_krb = kinfo->_relative_pa + kimage_voffset;
 		mrdump_ko = (void *)(kinfo->_offsets_pa + kimage_voffset);
 		mrdump_kn = (void *)(kinfo->_names_pa + kimage_voffset);
 		mrdump_ktt = (void *)(kinfo->_token_table_pa + kimage_voffset);
@@ -154,7 +152,20 @@ static unsigned int mrdump_checking_names(unsigned int off,
 	data = mrdump_kn + off;
 	len = *data;
 	data++;
-	off += len + 1;
+	off++;
+
+	/*
+	 * Linux 6.2+/6.18 encodes compressed symbol lengths >= 128 bytes
+	 * (such as mangled Rust symbols) using 2-byte ULEB128; match
+	 * kernel/kallsyms.c:kallsyms_expand_symbol() so indices stay synced.
+	 */
+	if ((len & 0x80) != 0) {
+		len = (len & 0x7F) | (*data << 7);
+		data++;
+		off++;
+	}
+
+	off += len;
 
 	while (len) {
 		tptr = mrdump_ktt + *(mrdump_kti + *data);
@@ -186,13 +197,7 @@ static unsigned long mrdump_idx2addr(int idx)
 	if (!MRDUMP_KALLSYMS_BASE_RELATIVE)
 		return *(mrdump_ka + idx);
 
-	if (!IS_ENABLED(CONFIG_KALLSYMS_ABSOLUTE_PERCPU))
-		return _mrdump_krb + (u32)(*(mrdump_ko + idx));
-
-	if (*(mrdump_ko + idx) >= 0)
-		return *(mrdump_ko + idx);
-
-	return _mrdump_krb - 1 - *(mrdump_ko + idx);
+	return (unsigned long)offset_to_ptr(mrdump_ko + idx);
 }
 
 static unsigned long aee_addr_find(const char *name)

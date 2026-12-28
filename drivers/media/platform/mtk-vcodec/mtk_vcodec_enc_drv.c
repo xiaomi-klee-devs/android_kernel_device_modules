@@ -708,6 +708,9 @@ static const struct of_device_id mtk_vcodec_enc_match[] = {
 	{.compatible = "mediatek,venc_gcon",},
 	{},
 };
+/* Built into two modules: the name from Kbuild is not one identifier. */
+#undef __KBUILD_MODNAME
+#define __KBUILD_MODNAME mtk_vcodec_enc
 MODULE_DEVICE_TABLE(of, mtk_vcodec_enc_match);
 
 static void mtk_vcodec_enc_remove(struct platform_device *pdev)

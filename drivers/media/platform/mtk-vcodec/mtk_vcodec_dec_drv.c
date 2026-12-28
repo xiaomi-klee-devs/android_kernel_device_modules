@@ -784,6 +784,9 @@ static const struct of_device_id mtk_vcodec_match[] = {
 	{},
 };
 
+/* Built into two modules: the name from Kbuild is not one identifier. */
+#undef __KBUILD_MODNAME
+#define __KBUILD_MODNAME mtk_vcodec_dec
 MODULE_DEVICE_TABLE(of, mtk_vcodec_match);
 
 static void mtk_vcodec_dec_remove(struct platform_device *pdev)

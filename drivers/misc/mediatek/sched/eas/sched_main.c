@@ -121,12 +121,50 @@ static void sched_task_uclamp_hook(void *data, struct sched_entity *se)
 	}
 }
 
+/*
+ * The find_energy_efficient_cpu hook is gone since 6.18, so the EAS+ placement is
+ * called from select_task_rq_fair. Off until it is switched on at runtime.
+ */
+static bool eas_plus_wakeup;
+module_param(eas_plus_wakeup, bool, 0644);
+MODULE_PARM_DESC(eas_plus_wakeup, "Place waking tasks with the MediaTek EAS+ algorithm");
+
+static void eas_plus_record_wakee(struct task_struct *p)
+{
+	/* What the scheduler does itself when no hook picks the CPU. */
+	if (time_after(jiffies, current->wakee_flip_decay_ts + HZ)) {
+		current->wakee_flips >>= 1;
+		current->wakee_flip_decay_ts = jiffies;
+	}
+
+	if (current->last_wakee != p) {
+		current->last_wakee = p;
+		current->wakee_flips++;
+	}
+}
+
 static void sched_select_task_rq_fair_hook(void *ignore, struct task_struct *p,
 							int prev_cpu, int sd_flag,
 							int wake_flags, int *target_cpu)
 {
 	if (trace_sched_domain_flags_enabled())
 		trace_sched_domain_flags(p, prev_cpu, sd_flag, wake_flags, *target_cpu);
+
+#if IS_ENABLED(CONFIG_MTK_EAS)
+	if (READ_ONCE(eas_plus_wakeup) && *target_cpu < 0 && (wake_flags & WF_TTWU) &&
+	    !((wake_flags & WF_CURRENT_CPU) &&
+	      cpumask_test_cpu(smp_processor_id(), p->cpus_ptr))) {
+		int sync = (wake_flags & WF_SYNC) && !(current->flags & PF_EXITING);
+		int new_cpu = INT_MAX;	/* untouched: the scheduler chooses */
+
+		mtk_find_energy_efficient_cpu(NULL, p, prev_cpu, sync, &new_cpu);
+		if (new_cpu >= 0 && new_cpu < nr_cpu_ids &&
+		    cpumask_test_cpu(new_cpu, p->cpus_ptr)) {
+			eas_plus_record_wakee(p);
+			*target_cpu = new_cpu;
+		}
+	}
+#endif
 }
 
 static void sched_rq_load_hook(void *data, struct cfs_rq *rq)
@@ -1223,10 +1261,6 @@ static int __init mtk_scheduler_init(void)
 	ret = register_trace_android_vh_sched_pelt_multiplier(mtk_sched_pelt_multiplier, NULL);
 	if (ret)
 		pr_info("register mtk_sched_pelt_multiplier hooks failed, returned %d\n", ret);
-
-	ret = register_trace_android_vh_dump_throttled_rt_tasks(throttled_rt_tasks_debug, NULL);
-	if (ret)
-		pr_info("register dump_throttled_rt_tasks hooks failed, returned %d\n", ret);
 
 	ret = register_trace_android_rvh_post_init_entity_util_avg(
 		mtk_post_init_entity_util_avg, NULL);

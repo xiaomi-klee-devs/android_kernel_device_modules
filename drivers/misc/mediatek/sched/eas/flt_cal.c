@@ -587,6 +587,9 @@ void flt_rvh_enqueue_task(void *data, struct rq *rq,
 
 	lockdep_assert_rq_held(rq);
 
+	if (p->se.sched_delayed && !(flags & ENQUEUE_DELAYED))
+		return;
+
 	if (task_cpu(p) != cpu_of(rq))
 		FLT_LOGI("enqueuing on rq %d when task->cpu is %d\n",
 				cpu_of(rq), task_cpu(p));
@@ -622,6 +625,9 @@ void flt_rvh_dequeue_task(void *data, struct rq *rq,
 		return;
 
 	lockdep_assert_rq_held(rq);
+
+	if (p->se.sched_delayed)
+		return;
 
 	if (fts->prev_on_rq_cpu >= 0 && fts->prev_on_rq_cpu != cpu_of(rq))
 		FLT_LOGI("dequeue cpu %d not same as enqueue %d\n",

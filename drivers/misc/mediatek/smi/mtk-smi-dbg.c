@@ -549,7 +549,7 @@ static int mtk_smi_put(struct mtk_smi_dbg_node *node)
 
 	switch (dbg_version) {
 	case SMI_DBG_VER_1:
-		ret = pm_runtime_put(node->dev);
+		pm_runtime_put(node->dev);
 		break;
 	default:
 		break;

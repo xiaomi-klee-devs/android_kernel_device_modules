@@ -1,7 +1,7 @@
 #ifndef _MITEE_SMC_NOTIFY_H_
 #define _MITEE_SMC_NOTIFY_H_
 
-#include <linux/arm_ffa.h>
+#include "ffa_v11/arm_ffa.h"
 
 #define MITEE_NOTIFICATION_TYPE_CONNECT     0x01
 #define MITEE_NOTIFICATION_TYPE_SIGNAL      0x02

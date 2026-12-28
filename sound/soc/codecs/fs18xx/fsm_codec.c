@@ -287,7 +287,7 @@ static struct snd_soc_dapm_context *snd_soc_fsm_get_dapm(
 #elif (LINUX_VERSION_CODE < KERNEL_VERSION(4, 19, 0))
 	return snd_soc_codec_get_dapm(codec);
 #else
-	return snd_soc_component_get_dapm(codec);
+	return snd_soc_component_to_dapm(codec);
 #endif
 }
 

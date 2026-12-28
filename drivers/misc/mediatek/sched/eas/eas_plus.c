@@ -78,7 +78,7 @@ static inline bool check_has_overutilize_cpu(struct cpumask *grp)
 	int cpu;
 
 	for_each_cpu(cpu, grp) {
-		if (cpu_rq(cpu)->nr_running >= 2 &&
+		if (cpu_rq(cpu)->cfs.h_nr_runnable >= 2 &&
 			!fits_capacity(mtk_cpu_util_cfs(cpu), capacity_of(cpu),
 				get_adaptive_margin(cpu)))
 			return true;
@@ -842,15 +842,16 @@ void check_for_migration(struct task_struct *p)
 	irq_log_store();
 }
 
+/* The heavy-task count spans all possible CPUs. */
+bool mtk_many_heavy_tasks;
+
 void hook_scheduler_tick(void *data, struct rq *rq)
 {
 	if (!get_eas_hook())
 		return;
 
-	struct root_domain *rd = rq->rd;
-
 	rcu_read_lock();
-	rd->android_vendor_data1 = system_has_many_heavy_task();
+	WRITE_ONCE(mtk_many_heavy_tasks, system_has_many_heavy_task());
 	rcu_read_unlock();
 
 	if (rq->curr->policy == SCHED_NORMAL)

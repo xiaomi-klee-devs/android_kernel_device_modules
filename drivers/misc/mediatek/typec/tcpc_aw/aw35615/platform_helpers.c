@@ -1509,7 +1509,7 @@ void aw_StartTimer(struct alarm *alarm, AW_U32 time_ms)
 	/* Set time in (seconds, nanoseconds) */
 	ktime = ktime_set(time_ms / 1000, time_ms * 1000000);
 	//hrtimer_start(timer, ktime, HRTIMER_MODE_REL);
-	alarm_start_relative(alarm, ktime);
+	alarm_start_timer(alarm, ktime, true);
 }
 
 void aw_StopTimer(struct alarm *alarm)

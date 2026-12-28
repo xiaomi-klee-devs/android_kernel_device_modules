@@ -8,6 +8,8 @@
 struct platform_device;
 #include <sound/soc.h>
 
+struct i2c_device_id;
+
 struct mtk_spk_i2c_ctrl {
 	int (*i2c_probe)(struct i2c_client *client,
 			 const struct i2c_device_id *device_id);

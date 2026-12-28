@@ -1675,7 +1675,7 @@ static void cs_start_timer(struct max1720x_priv *info)
 
 	dev_info(&(info->chg_dev->dev), "%s: alarm timer start:%d, %ld %ld\n", __func__, ret,
 		info->endtime.tv_sec, info->endtime.tv_nsec);
-	alarm_start(&info->cs_timer, ktime);
+	alarm_start_timer(&info->cs_timer, ktime, false);
 }
 
 static void cs_init_timer(struct max1720x_priv *info)

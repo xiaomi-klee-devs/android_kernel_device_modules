@@ -84,6 +84,11 @@ int __init sspm_plt_init(void)
 	unsigned int *mark;
 	unsigned char *b;
 
+	if (!tinfo) {
+		pr_err("SSPM: SCMI is not ready\n");
+		goto error;
+	}
+
 	ret = sspm_sysfs_create_file(&dev_attr_sspm_alive);
 	if (unlikely(ret != 0))
 		goto error;

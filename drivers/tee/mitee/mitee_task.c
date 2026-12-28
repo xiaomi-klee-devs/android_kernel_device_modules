@@ -21,7 +21,7 @@
 
 #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
 
-#include <linux/arm_ffa.h>
+#include "ffa_v11/arm_ffa.h"
 #include <linux/build_bug.h>
 #include <linux/cpumask.h>
 #include <linux/delay.h>

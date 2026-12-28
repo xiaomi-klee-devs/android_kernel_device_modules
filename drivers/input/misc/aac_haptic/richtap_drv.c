@@ -29,7 +29,6 @@
 #include <linux/vmalloc.h>
 #include <linux/regmap.h>
 #include <linux/mman.h>
-#include <linux/page_size_compat.h>
 
 #include "richtap_drv.h"
 #include "haptic_drv.h"

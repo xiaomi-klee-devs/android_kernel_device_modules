@@ -26,7 +26,7 @@
 #include <linux/tracepoint.h>
 #include <linux/vmalloc.h>
 #include <sched/sched.h>
-#include "governor.h"
+#include <linux/devfreq-governor.h>
 #include "mi_ufs/core/mi_ufshcd-priv.h"
 #include "mi_ufs/include/mi_ufshcd.h"
 #if IS_ENABLED(CONFIG_MTK_AEE_IPANIC)
@@ -507,7 +507,6 @@ static void probe_android_vh_ufs_send_tm_command(void *data, struct ufs_hba *hba
 }
 
 static void cmd_hist_add_dev_cmd(struct ufs_hba *hba,
-				 struct ufshcd_lrb *lrbp,
 				 enum cmd_hist_event event)
 {
 	int ptr;
@@ -520,7 +519,7 @@ static void cmd_hist_add_dev_cmd(struct ufs_hba *hba,
 	if (hba->dev_cmd.type == DEV_CMD_TYPE_NOP)
 		return;
 
-	cmd_hist[ptr].cmd.dev.tag = lrbp->task_tag;
+	cmd_hist[ptr].cmd.dev.tag = hba->reserved_slot;
 	cmd_hist[ptr].seq_no = cmd_hist_cnt;
 	cmd_hist[ptr].cmd.dev.opcode =
 		hba->dev_cmd.query.request.upiu_req.opcode;
@@ -538,30 +537,31 @@ static void cmd_hist_add_dev_cmd(struct ufs_hba *hba,
 }
 
 static void probe_android_vh_ufs_send_command(void *data, struct ufs_hba *hba,
-					      struct ufshcd_lrb *lrbp)
+					      struct scsi_cmnd *cmd)
 {
 	if (!cmd_hist_enabled)
 		return;
 
-	if (lrbp->cmd)
+	if (ufshcd_is_scsi_cmd(cmd))
 		return;
 
-	cmd_hist_add_dev_cmd(hba, lrbp, CMD_DEV_SEND);
+	cmd_hist_add_dev_cmd(hba, CMD_DEV_SEND);
 }
 
 static void probe_android_vh_ufs_compl_command(void *data, struct ufs_hba *hba,
-					      struct ufshcd_lrb *lrbp)
+					      struct scsi_cmnd *cmd)
 {
 	if (!cmd_hist_enabled)
 		return;
 
-	if (lrbp->cmd)
+	if (ufshcd_is_scsi_cmd(cmd))
 		return;
 
-	cmd_hist_add_dev_cmd(hba, lrbp, CMD_DEV_COMPLETED);
+	cmd_hist_add_dev_cmd(hba, CMD_DEV_COMPLETED);
 }
 
-static void probe_ufshcd_command(void *data, const char *dev_name,
+static void probe_ufshcd_command(void *data, struct scsi_device *sdev,
+				 struct ufs_hba *hba,
 				 enum ufs_trace_str_t str_t, unsigned int tag,
 				 u32 doorbell, u32 hwq_id, int transfer_len,
 				 u32 intr, u64 lba, u8 opcode, u8 group_id)
@@ -615,7 +615,7 @@ static void probe_ufshcd_command(void *data, const char *dev_name,
 	}
 }
 
-static void probe_ufshcd_uic_command(void *data, const char *dev_name,
+static void probe_ufshcd_uic_command(void *data, struct ufs_hba *hba,
 				     enum ufs_trace_str_t str_t, u32 cmd,
 				     u32 arg1, u32 arg2, u32 arg3)
 {
@@ -1511,7 +1511,7 @@ out:
 EXPORT_SYMBOL_GPL(ufs_mtk_dbg_phy_enable);
 #endif
 
-static void probe_ufshcd_clk_gating(void *data, const char *dev_name,
+static void probe_ufshcd_clk_gating(void *data, struct ufs_hba *hba,
 				    int state)
 {
 	int ptr;
@@ -1582,7 +1582,7 @@ static void probe_ufshcd_clk_gating(void *data, const char *dev_name,
 #endif
 }
 
-static void probe_ufshcd_profile_clk_scaling(void *data, const char *dev_name,
+static void probe_ufshcd_profile_clk_scaling(void *data, struct ufs_hba *hba,
 	const char *profile_info, s64 time_us, int err)
 {
 	int ptr;
@@ -1607,7 +1607,7 @@ static void probe_ufshcd_profile_clk_scaling(void *data, const char *dev_name,
 	}
 }
 
-static void probe_ufshcd_pm(void *data, const char *dev_name,
+static void probe_ufshcd_pm(void *data, struct ufs_hba *hba,
 			    int err, s64 time_us,
 			    int pwr_mode, int link_state,
 			    enum ufsdbg_pm_state state)
@@ -1633,35 +1633,35 @@ static void probe_ufshcd_pm(void *data, const char *dev_name,
 	}
 }
 
-static void probe_ufshcd_runtime_suspend(void *data, const char *dev_name,
+static void probe_ufshcd_runtime_suspend(void *data, struct ufs_hba *hba,
 			    int err, s64 time_us,
 			    int pwr_mode, int link_state)
 {
-	probe_ufshcd_pm(data, dev_name, err, time_us, pwr_mode, link_state,
+	probe_ufshcd_pm(data, hba, err, time_us, pwr_mode, link_state,
 			UFSDBG_RUNTIME_SUSPEND);
 }
 
-static void probe_ufshcd_runtime_resume(void *data, const char *dev_name,
+static void probe_ufshcd_runtime_resume(void *data, struct ufs_hba *hba,
 			    int err, s64 time_us,
 			    int pwr_mode, int link_state)
 {
-	probe_ufshcd_pm(data, dev_name, err, time_us, pwr_mode, link_state,
+	probe_ufshcd_pm(data, hba, err, time_us, pwr_mode, link_state,
 			UFSDBG_RUNTIME_RESUME);
 }
 
-static void probe_ufshcd_system_suspend(void *data, const char *dev_name,
+static void probe_ufshcd_system_suspend(void *data, struct ufs_hba *hba,
 			    int err, s64 time_us,
 			    int pwr_mode, int link_state)
 {
-	probe_ufshcd_pm(data, dev_name, err, time_us, pwr_mode, link_state,
+	probe_ufshcd_pm(data, hba, err, time_us, pwr_mode, link_state,
 			UFSDBG_SYSTEM_SUSPEND);
 }
 
-static void probe_ufshcd_system_resume(void *data, const char *dev_name,
+static void probe_ufshcd_system_resume(void *data, struct ufs_hba *hba,
 			    int err, s64 time_us,
 			    int pwr_mode, int link_state)
 {
-	probe_ufshcd_pm(data, dev_name, err, time_us, pwr_mode, link_state,
+	probe_ufshcd_pm(data, hba, err, time_us, pwr_mode, link_state,
 			UFSDBG_SYSTEM_RESUME);
 }
 
@@ -1730,12 +1730,12 @@ static void ufs_mtk_scsi_block_requests(struct ufs_hba *hba)
 
 static u32 ufs_mtk_pending_cmds(struct ufs_hba *hba)
 {
-	const struct scsi_device *sdev;
+	struct scsi_device *sdev;
 	u32 pending = 0;
 
-	lockdep_assert_held(hba->host->host_lock);
+	lockdep_assert_held(ufs_mtk_host_lock(hba));
 	__shost_for_each_device(sdev, hba->host)
-		pending += sbitmap_weight(&sdev->budget_map);
+		pending += scsi_device_busy(sdev);
 
 	return pending;
 }
@@ -1751,7 +1751,7 @@ static int ufs_mtk_wait_for_doorbell_clr(struct ufs_hba *hba,
 	ktime_t start;
 
 	ufshcd_hold(hba);
-	spin_lock_irqsave(hba->host->host_lock, flags);
+	spin_lock_irqsave(ufs_mtk_host_lock(hba), flags);
 	/*
 	 * Wait for all the outstanding tasks/transfer requests.
 	 * Verify by checking the doorbell registers are clear.
@@ -1772,7 +1772,7 @@ static int ufs_mtk_wait_for_doorbell_clr(struct ufs_hba *hba,
 			break;
 		}
 
-		spin_unlock_irqrestore(hba->host->host_lock, flags);
+		spin_unlock_irqrestore(ufs_mtk_host_lock(hba), flags);
 		schedule();
 		if (ktime_to_us(ktime_sub(ktime_get(), start)) >
 		    wait_timeout_us) {
@@ -1784,7 +1784,7 @@ static int ufs_mtk_wait_for_doorbell_clr(struct ufs_hba *hba,
 			 */
 			do_last_check = true;
 		}
-		spin_lock_irqsave(hba->host->host_lock, flags);
+		spin_lock_irqsave(ufs_mtk_host_lock(hba), flags);
 	} while (tm_doorbell || tr_pending);
 
 	if (timeout) {
@@ -1794,7 +1794,7 @@ static int ufs_mtk_wait_for_doorbell_clr(struct ufs_hba *hba,
 		ret = -EBUSY;
 	}
 out:
-	spin_unlock_irqrestore(hba->host->host_lock, flags);
+	spin_unlock_irqrestore(ufs_mtk_host_lock(hba), flags);
 	ufshcd_release(hba);
 	return ret;
 }

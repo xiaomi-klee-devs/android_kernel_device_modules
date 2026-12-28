@@ -182,7 +182,8 @@ static int ise_rpmb_unprepare_kp(struct ufs_hba *hba)
 	ufshcd_unblock_io(hba);
 	ufshcd_release(hba);
 	/* AH8 timer will be restored in next runtime pm cycle */
-	return ufshcd_rpm_put(hba);
+	ufshcd_rpm_put(hba);
+	return 0;
 }
 
 #define IOR_ISE_RPMB_PROGRAM_KEY _IOR(ISE_RPMB_PROGRAM_KEY,'a', int *)

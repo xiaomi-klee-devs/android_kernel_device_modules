@@ -70,7 +70,6 @@ static struct ctl_table devalloc_threshold_table[] = {
 		.mode		= 0644,
 		.proc_handler	= proc_dointvec_minmax,
 	},
-	{}
 };
 
 static struct ctl_table_header *sysctl_header;

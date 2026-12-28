@@ -211,9 +211,7 @@ int mt6899_enable_dc_compensation(bool enable)
 			   AFE_ADDA_DL_SDM_DCCOMP_CON,
 			   AFE_DL_AUD_DC_COMP_EN_MASK_SFT,
 			   (enable ? 1 : 0) << AFE_DL_AUD_DC_COMP_EN_SFT);
-	ret = pm_runtime_put(local_afe->dev);
-	if (!ret)
-		dev_info(local_afe->dev, "%s(), pm_runtime_put error", __func__);
+	pm_runtime_put(local_afe->dev);
 
 	return 0;
 }
@@ -250,9 +248,7 @@ int mt6899_set_lch_dc_compensation(int value)
 			   AFE_DL_DCCOMP_SYNC_TOGGLE_MASK_SFT,
 			   0x1 << AFE_DL_DCCOMP_SYNC_TOGGLE_SFT);
 
-	ret = pm_runtime_put(local_afe->dev);
-	if (!ret)
-		dev_info(local_afe->dev, "%s(), pm_runtime_put error", __func__);
+	pm_runtime_put(local_afe->dev);
 
 	return 0;
 }
@@ -289,9 +285,7 @@ int mt6899_set_rch_dc_compensation(int value)
 			   AFE_DL_DCCOMP_SYNC_TOGGLE_MASK_SFT,
 			   0x1 << AFE_DL_DCCOMP_SYNC_TOGGLE_SFT);
 
-	ret = pm_runtime_put(local_afe->dev);
-	if (!ret)
-		dev_info(local_afe->dev, "%s(), pm_runtime_put error", __func__);
+	pm_runtime_put(local_afe->dev);
 
 	return 0;
 }

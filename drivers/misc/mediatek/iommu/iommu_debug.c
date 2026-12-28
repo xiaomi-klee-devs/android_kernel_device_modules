@@ -1206,6 +1206,9 @@ static void dump_ste_cd_info(struct seq_file *s,
 #define MTK_LPAE_PTE_TYPE_PAGE		3
 #define MTK_LPAE_PTE_ADDR_MASK		GENMASK_ULL(47, 12)
 
+/* Private to io-pgtable-arm.c since 7.3. */
+typedef u64 arm_lpae_iopte;
+
 struct mtk_lpae_pgtable {
 	int pgd_bits;
 	int start_level;

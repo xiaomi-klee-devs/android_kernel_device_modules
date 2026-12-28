@@ -2,6 +2,7 @@
 /*
  * Copyright (c) 2023 MediaTek Inc.
  */
+#include <linux/version.h>
 #include <linux/sched/cputime.h>
 #include <sched/sched.h>
 #include <linux/cpuidle.h>

@@ -30,7 +30,7 @@
 /*#include "aw882xx_afe.h"*/
 
 static DEFINE_MUTEX(g_aw_dsp_msg_lock);
-static DEFINE_MUTEX(g_aw_dsp_lock);
+static __maybe_unused DEFINE_MUTEX(g_aw_dsp_lock);
 
 #define AW_MSG_ID_ENABLE_CALI		(0x00000001)
 #define AW_MSG_ID_ENABLE_HMUTE		(0x00000002)

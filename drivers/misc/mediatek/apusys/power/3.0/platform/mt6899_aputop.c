@@ -135,7 +135,7 @@ static int init_apu_cooling_device(struct device *dev, struct apu_cooling_device
 	apu_cdev->throttle = apu_throttle;
 	apu_cdev->dev = dev;
 
-	cdev = thermal_of_cooling_device_register(dev->of_node, apu_cdev->name,
+	cdev = thermal_of_cooling_device_register(dev->of_node, 0, apu_cdev->name,
 			apu_cdev, &apu_cooling_ops);
 	if (IS_ERR(cdev))
 		goto init_fail;

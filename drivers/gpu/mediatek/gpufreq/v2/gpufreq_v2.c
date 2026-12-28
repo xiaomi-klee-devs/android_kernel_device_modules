@@ -1784,6 +1784,17 @@ static void gpufreq_init_external_callback(void)
 #endif /* CONFIG_DEVAPC_ARCH_MULTI */
 }
 
+/*
+ * rodin 6.18 (2026-11-10): readiness probe for platform drivers whose
+ * probe path would dereference the shared status set by the wrapper
+ * driver; NULL means the wrapper has not completed (e.g. recovery boot).
+ */
+bool gpufreq_shared_status_ready(void)
+{
+	return g_shared_status != NULL;
+}
+EXPORT_SYMBOL(gpufreq_shared_status_ready);
+
 void gpufreq_register_gpufreq_fp(struct gpufreq_platform_fp *platform_fp)
 {
 	if (!platform_fp) {
@@ -1913,8 +1924,13 @@ static int gpufreq_gpueb_init(void)
 	gpueb_gpr_addr = gpueb_get_gpr_addr(GPUEB_SRAM_GPR13);
 	g_ipi_magic = readl(gpueb_gpr_addr);
 	if (unlikely(!g_ipi_magic)) {
+		/*
+		 * rodin 6.18 (2026-11-10): a zero magic means the GPUEB
+		 * firmware never ran (e.g. recovery boot, where the firmware
+		 * load is skipped); fail the probe instead of aborting the
+		 * whole system, the caller already handles the error return.
+		 */
 		GPUFREQ_LOGE("fail to init ipi magic number");
-		gpufreq_abort();
 		ret = GPUFREQ_EINVAL;
 		goto done;
 	}

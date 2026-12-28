@@ -311,10 +311,10 @@ static int ufs_mtk_hce_enable_notify(struct ufs_hba *hba,
 			ufs_mtk_crypto_enable(hba);
 
 		if (host->caps & UFS_MTK_CAP_DISABLE_AH8) {
-			spin_lock_irqsave(hba->host->host_lock, flags);
+			spin_lock_irqsave(ufs_mtk_host_lock(hba), flags);
 			ufshcd_writel(hba, 0,
 				      REG_AUTO_HIBERNATE_IDLE_TIMER);
-			spin_unlock_irqrestore(hba->host->host_lock,
+			spin_unlock_irqrestore(ufs_mtk_host_lock(hba),
 					       flags);
 
 			hba->capabilities &= ~MASK_AUTO_HIBERN8_SUPPORT;
@@ -971,27 +971,25 @@ struct tracepoints_table {
 	unsigned int vend;
 };
 
-static void ufs_mtk_trace_vh_send_command(void *data, struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
+static void ufs_mtk_trace_vh_send_command(void *data, struct ufs_hba *hba, struct scsi_cmnd *cmd)
 {
-	if (!lrbp->cmd)
+	if (!ufshcd_is_scsi_cmd(cmd))
 		return;
 
-	ufs_mtk_btag_send_command(hba, lrbp);
+	ufs_mtk_btag_send_command(hba, cmd);
 
 }
 
-static void ufs_mtk_trace_vh_compl_command(void *data, struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
+static void ufs_mtk_trace_vh_compl_command(void *data, struct ufs_hba *hba, struct scsi_cmnd *cmd)
 {
-	struct scsi_cmnd *cmd = lrbp->cmd;
-
-	if (!cmd)
+	if (!ufshcd_is_scsi_cmd(cmd))
 		return;
 
-#if IS_ENABLED(CONFIG_RPMB)
-	ufs_rpmb_vh_compl_command(hba, lrbp);
+#if IS_ENABLED(CONFIG_MTK_RPMB)
+	ufs_rpmb_vh_compl_command(hba, cmd);
 #endif
 
-	ufs_mtk_btag_compl_command(hba, lrbp);
+	ufs_mtk_btag_compl_command(hba, cmd);
 
 }
 
@@ -1382,9 +1380,9 @@ static void ufs_mtk_setup_clk_gating(struct ufs_hba *hba)
 				ah_ms = ah_timer * scale_us[ah_scale] / 1000;
 		}
 
-		spin_lock_irqsave(hba->host->host_lock, flags);
+		spin_lock_irqsave(ufs_mtk_host_lock(hba), flags);
 		hba->clk_gating.delay_ms = max(ah_ms, 10U);
-		spin_unlock_irqrestore(hba->host->host_lock, flags);
+		spin_unlock_irqrestore(ufs_mtk_host_lock(hba), flags);
 	}
 }
 
@@ -2076,12 +2074,12 @@ static void ufs_mtk_scsi_block_requests(struct ufs_hba *hba)
 
 static u32 ufs_mtk_pending_cmds(struct ufs_hba *hba)
 {
-	const struct scsi_device *sdev;
+	struct scsi_device *sdev;
 	u32 pending = 0;
 
-	lockdep_assert_held(hba->host->host_lock);
+	lockdep_assert_held(ufs_mtk_host_lock(hba));
 	__shost_for_each_device(sdev, hba->host)
-		pending += sbitmap_weight(&sdev->budget_map);
+		pending += scsi_device_busy(sdev);
 
 	return pending;
 }
@@ -2097,7 +2095,7 @@ static int ufs_mtk_wait_for_doorbell_clr(struct ufs_hba *hba,
 	ktime_t start;
 
 	ufshcd_hold(hba);
-	spin_lock_irqsave(hba->host->host_lock, flags);
+	spin_lock_irqsave(ufs_mtk_host_lock(hba), flags);
 	/*
 	 * Wait for all the outstanding tasks/transfer requests.
 	 * Verify by checking the doorbell registers are clear.
@@ -2118,7 +2116,7 @@ static int ufs_mtk_wait_for_doorbell_clr(struct ufs_hba *hba,
 			break;
 		}
 
-		spin_unlock_irqrestore(hba->host->host_lock, flags);
+		spin_unlock_irqrestore(ufs_mtk_host_lock(hba), flags);
 		io_schedule_timeout(msecs_to_jiffies(20));
 		if (ktime_to_us(ktime_sub(ktime_get(), start)) >
 		    wait_timeout_us) {
@@ -2130,7 +2128,7 @@ static int ufs_mtk_wait_for_doorbell_clr(struct ufs_hba *hba,
 			 */
 			do_last_check = true;
 		}
-		spin_lock_irqsave(hba->host->host_lock, flags);
+		spin_lock_irqsave(ufs_mtk_host_lock(hba), flags);
 	} while (tm_doorbell || tr_pending);
 
 	if (timeout) {
@@ -2140,7 +2138,7 @@ static int ufs_mtk_wait_for_doorbell_clr(struct ufs_hba *hba,
 		ret = -EBUSY;
 	}
 out:
-	spin_unlock_irqrestore(hba->host->host_lock, flags);
+	spin_unlock_irqrestore(ufs_mtk_host_lock(hba), flags);
 	ufshcd_release(hba);
 	return ret;
 }
@@ -2284,12 +2282,12 @@ void ufs_mtk_dynamic_clock_scaling(struct ufs_hba *hba, int mode)
 				scale_allow);
 
 		if (scale_allow) {
-			spin_lock_irqsave(hba->host->host_lock, flags);
+			spin_lock_irqsave(ufs_mtk_host_lock(hba), flags);
 			if (hba->clk_scaling.is_suspended) {
 				scale_resume = true;
 				hba->clk_scaling.is_suspended = false;
 			}
-			spin_unlock_irqrestore(hba->host->host_lock, flags);
+			spin_unlock_irqrestore(ufs_mtk_host_lock(hba), flags);
 
 			if (scale_resume)
 				devfreq_resume_device(hba->devfreq);
@@ -2303,13 +2301,13 @@ void ufs_mtk_dynamic_clock_scaling(struct ufs_hba *hba, int mode)
 		if (!is_forced) {
 			if (scale_allow) {
 				hba->caps &= ~UFSHCD_CAP_CLK_SCALING;
-				spin_lock_irqsave(hba->host->host_lock, flags);
+				spin_lock_irqsave(ufs_mtk_host_lock(hba), flags);
 				if (!hba->clk_scaling.is_suspended) {
 					scale_suspend = true;
 					hba->clk_scaling.is_suspended = true;
 					hba->clk_scaling.window_start_t = 0;
 				}
-				spin_unlock_irqrestore(hba->host->host_lock, flags);
+				spin_unlock_irqrestore(ufs_mtk_host_lock(hba), flags);
 
 				if (scale_suspend)
 					devfreq_suspend_device(hba->devfreq);
@@ -2838,9 +2836,9 @@ int ufs_mtk_auto_hibern8_disable(struct ufs_hba *hba)
 	int ret;
 
 	/* disable auto-hibern8 */
-	spin_lock_irqsave(hba->host->host_lock, flags);
+	spin_lock_irqsave(ufs_mtk_host_lock(hba), flags);
 	ufshcd_writel(hba, 0, REG_AUTO_HIBERNATE_IDLE_TIMER);
-	spin_unlock_irqrestore(hba->host->host_lock, flags);
+	spin_unlock_irqrestore(ufs_mtk_host_lock(hba), flags);
 
 	/* wait host return to idle state when auto-hibern8 off */
 	ufs_mtk_wait_idle_state(hba, 5);
@@ -2849,11 +2847,11 @@ int ufs_mtk_auto_hibern8_disable(struct ufs_hba *hba)
 	if (ret) {
 		dev_warn(hba->dev, "exit h8 state fail, ret=%d\n", ret);
 
-		spin_lock_irqsave(hba->host->host_lock, flags);
+		spin_lock_irqsave(ufs_mtk_host_lock(hba), flags);
 		hba->force_reset = true;
 		hba->ufshcd_state = UFSHCD_STATE_EH_SCHEDULED_FATAL;
 		schedule_work(&hba->eh_work);
-		spin_unlock_irqrestore(hba->host->host_lock, flags);
+		spin_unlock_irqrestore(ufs_mtk_host_lock(hba), flags);
 
 		/* trigger error handler and break suspend */
 		ret = -EBUSY;

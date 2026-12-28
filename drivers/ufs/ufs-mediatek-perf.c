@@ -1164,7 +1164,7 @@ static void ufs_mtk_trace_vh_compl_command(void *data, struct ufs_hba *hba, stru
 
 	ufs_mtk_perf_heurisic_req_done(hba, cmd);
 
-#if IS_ENABLED(CONFIG_RPMB)
+#if IS_ENABLED(CONFIG_MTK_RPMB)
 	ufs_rpmb_vh_compl_command(hba, lrbp);
 #endif
 
@@ -2564,12 +2564,12 @@ static void ufs_mtk_scsi_block_requests(struct ufs_hba *hba)
 
 static u32 ufs_mtk_pending_cmds(struct ufs_hba *hba)
 {
-	const struct scsi_device *sdev;
+	struct scsi_device *sdev;
 	u32 pending = 0;
 
 	lockdep_assert_held(hba->host->host_lock);
 	__shost_for_each_device(sdev, hba->host)
-		pending += sbitmap_weight(&sdev->budget_map);
+		pending += scsi_device_busy(sdev);
 
 	return pending;
 }
