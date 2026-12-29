@@ -21,6 +21,7 @@ for d in "$KERNEL" "$DM" "$TOP/$VENDOR"; do [ -d "$d" ] || die "$d is missing, r
 mkdir -p "$OUT"/{kernel,modules,device,vendor-modules,log,vendor}
 # The vendor Makefiles look for each other in $(OUT_DIR)/../vendor/mediatek.
 ln -sfn "$TOP/vendor/mediatek" "$OUT/vendor/mediatek"
+ln -sfn "$TOP/vendor/mediatek/kernel_modules" "$OUT/klee-mediatek-modules"
 
 if [ ! -x "$TC/bin/clang" ]; then
 	say "fetching $LLVM_VER"
@@ -48,7 +49,7 @@ kmake() { GIT_DIR=/nonexistent make -C "$KERNEL" O="$OUT/kernel" -j"$JOBS" "${VA
 mmake() {
 	DEVICE_MODULES_DIR=kernel_device_modules-7.3 DEVICE_MODULES_REL_DIR=../kernel_device_modules-7.3 \
 	KCONFIG_EXT_PREFIX=$DM/ GIT_DIR=/nonexistent make -C "$KERNEL" O="$OUT/modules" -j"$JOBS" "${VARS[@]}" \
-		DEVICE_MODULES_PATH="$DM" DEVCIE_MODULES_INCLUDE="-I$DM/include" \
+		TOP="$TOP" DEVICE_MODULES_PATH="$DM" DEVCIE_MODULES_INCLUDE="-I$DM/include" \
 		KERNELRELEASE="$(cat "$OUT/kernel/include/config/kernel.release")" "$@"
 }
 
@@ -87,7 +88,7 @@ build_vendor() {
 		DEVICE_MODULES_DIR=kernel_device_modules-7.3 DEVICE_MODULES_REL_DIR=../kernel_device_modules-7.3 \
 		KCONFIG_EXT_PREFIX=$DM/ GIT_DIR=/nonexistent EXTRA_SYMBOLS="$sym" KBUILD_EXTRA_SYMBOLS="$sym" \
 		make -C "$dir" KERNEL_SRC="$KERNEL" O="$OUT/modules" OUT_DIR="$OUT/modules" M="../$VENDOR/$p" MO="$OUT/vendor-modules/$p" \
-			"${VARS[@]}" DEVICE_MODULES_PATH="$DM" DEVCIE_MODULES_INCLUDE="-I$DM/include" -j"$JOBS" modules > "$log" 2>&1 || fail "$log"
+			"${VARS[@]}" TOP="$TOP" DEVICE_MODULES_PATH="$DM" DEVCIE_MODULES_INCLUDE="-I$DM/include" -j"$JOBS" modules > "$log" 2>&1 || fail "$log"
 		if [ -f "$OUT/vendor-modules/$p/Module.symvers" ]; then
 			cp "$OUT/vendor-modules/$p/Module.symvers" "$VENDOR/$p/"; sym="$sym $OUT/vendor-modules/$p/Module.symvers"
 		fi
