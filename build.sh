@@ -64,7 +64,8 @@ build_kernel() {
 build_device() {
 	local cfg=$DM/kernel/configs log=$OUT/log
 	say "device modules"
-	mkdir -p "$OUT/modules/arch/arm64/configs" "$OUT/modules/certs"
+	mkdir -p "$OUT/modules/arch/arm64/configs" "$OUT/modules/certs" "$OUT/modules/security/selinux"
+	[ -d "$OUT/kernel/security/selinux" ] && cp -f "$OUT/kernel/security/selinux/"*.h "$OUT/modules/security/selinux/" 2>/dev/null || true
 	(cd "$OUT" && KCONFIG_CONFIG=modules/.config "$KERNEL/scripts/kconfig/merge_config.sh" -m -r \
 		"$KERNEL/arch/arm64/configs/gki_defconfig" "$DM/arch/arm64/configs/mgk_64_k66_defconfig" \
 		"$cfg/klee.config" "$cfg/sign.config" "$cfg/klee_73.config") > "$log/config.log" 2>&1
