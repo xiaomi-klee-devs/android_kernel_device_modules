@@ -14,5 +14,7 @@ else
 DEVICE_MODULES_SYMBOL_FALLBACK := $(OUT_DIR)/$(subst kernel/,,$(DEVICE_MODULES_REL_DIR))/Module.symvers
 ifneq ($(wildcard $(DEVICE_MODULES_SYMBOL_FALLBACK)),)
 EXTRA_SYMBOLS += $(DEVICE_MODULES_SYMBOL_FALLBACK)
+else ifneq ($(wildcard $(DEVICE_MODULES_PATH)/Module.symvers),)
+EXTRA_SYMBOLS += $(DEVICE_MODULES_PATH)/Module.symvers
 endif
 endif
