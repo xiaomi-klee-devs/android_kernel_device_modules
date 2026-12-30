@@ -2,7 +2,9 @@
 
 # Device modules are built as external modules, where $(src) is already an
 # absolute path; in an in-tree build it is relative to $(srctree).
-ifneq ($(filter /%,$(src)),)
+ifneq ($(DEVICE_MODULES_PATH),)
+mitee_incdir := $(DEVICE_MODULES_PATH)/drivers/tee/mitee
+else ifneq ($(filter /%,$(src)),)
 mitee_incdir := $(src)
 else
 mitee_incdir := $(srctree)/$(src)
