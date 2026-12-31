@@ -445,6 +445,12 @@ static void insert_vip_task(struct rq *rq, struct vip_task_struct *vts,
 	struct list_head *pos;
 	struct vip_rq *vrq = &per_cpu(vip_rq, cpu_of(rq));
 
+	if (unlikely(vts->vip_list.next == NULL))
+		INIT_LIST_HEAD(&vts->vip_list);
+
+	if (unlikely(link_with_others(&vts->vip_list)))
+		return;
+
 	/* change vip_prio inside lock to prevent NOT_VIP inserted.
 	 * it could happened if we set vip_prio outside lock, and user unset,
 	 * then insert VIP.
@@ -1039,6 +1045,12 @@ void vip_enqueue_task(struct rq *rq, struct task_struct *p)
 	if (vts->total_exec > vip_task_limit(p))
 		return;
 
+	if (unlikely(vts->vip_list.next == NULL))
+		INIT_LIST_HEAD(&vts->vip_list);
+
+	if (unlikely(link_with_others(&vts->vip_list)))
+		return;
+
 	insert_vip_task(rq, vts, task_on_cpu(rq, p), false, vip_prio);
 
 	/*
@@ -1273,7 +1285,7 @@ void vip_dequeue_task(void *unused, struct rq *rq, struct task_struct *p, int fl
 	/* A delayed dequeue leaves the task queued: it has not slept yet. */
 	delayed = !dequeue_task_result || !*dequeue_task_result || p->se.sched_delayed;
 
-	if (link_with_others(&vts->vip_list))
+	if (vts->vip_list.next && link_with_others(&vts->vip_list))
 		deactivate_vip_task(p, rq);
 
 	/*
