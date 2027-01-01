@@ -1254,7 +1254,7 @@ static void probe_android_vh_rwsem_wait_start(void *ignore, struct rw_semaphore 
 	rwsem_start_turbo_inherit(sem);
 }
 
-#if IS_ENABLED(CONFIG_ANDROID_BINDER_IPC)
+#if IS_ENABLED(CONFIG_ANDROID_BINDER_IPC) && 0
 static void probe_android_vh_binder_transaction_init(void *ignore, struct binder_transaction *t)
 {
 	t->android_vendor_data1 = 0;
@@ -3139,7 +3139,7 @@ static int __init init_task_turbo(void)
 	goto failed;
 	}
 
-#if IS_ENABLED(CONFIG_ANDROID_BINDER_IPC)
+#if IS_ENABLED(CONFIG_ANDROID_BINDER_IPC) && 0
 	ret = register_trace_android_vh_binder_transaction_init(
 			probe_android_vh_binder_transaction_init, NULL);
 	if (ret) {
